@@ -39,3 +39,28 @@ After the context is configured, trigger a pipeline with `run_ios_build` set to 
 OpenCode CLI is installed on the Windows machine. From this project folder, run `opencode`. The project config uses OpenRouter's Nemotron 3.5 Lightning for the default coding model; use `/models` to switch the session to `openrouter/nvidia/nemotron-3-ultra-550b-a55b` for more demanding work. You can also ask the default agent to use the `nemotron-ultra` subagent for a separate Ultra analysis.
 
 OpenCode reads `OPENROUTER_API_KEY` from the Windows user environment. Start a new terminal after setting or changing the variable. The key is intentionally not stored in this repository. The configured model IDs are the paid OpenRouter endpoints; the free endpoint pages advise against sending confidential project data to those variants.
+# Cloudflare R2 OTA publishing
+
+The CircleCI `package-and-smoke-test-ios` job can publish the signed IPA and an
+OTA install page to R2 after signing and simulator smoke testing. Add the
+following variables to the existing CircleCI context named `korridor`:
+
+| Name | Value |
+| --- | --- |
+| `R2_ACCOUNT_ID` | Cloudflare account ID that owns the bucket |
+| `R2_BUCKET` | R2 bucket name |
+| `R2_ACCESS_KEY_ID` | R2 S3 API access key ID |
+| `R2_SECRET_ACCESS_KEY` | R2 S3 API secret access key (mark as secret) |
+| `R2_PUBLIC_BASE_URL` | Public bucket URL, with no trailing slash |
+
+Create an R2 S3 API token scoped to this bucket with Object Read & Write. This
+is different from a Cloudflare dashboard/API token. Enable public access for
+the bucket and set `R2_PUBLIC_BASE_URL` to its public URL. For production CDN
+caching and controls, connect a domain you own to the bucket and use that
+domain; Cloudflare's `r2.dev` public URL is rate-limited and intended for
+development.
+
+When all five variables are present, CircleCI uploads a versioned IPA,
+`manifest.plist`, and `index.html`. The install page is served from
+`R2_PUBLIC_BASE_URL/`. If any variable is absent, the publish step skips and
+the IPA remains available as a CircleCI artifact.
