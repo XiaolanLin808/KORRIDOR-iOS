@@ -50,13 +50,17 @@ jobs:
             echo "Could not locate the installed Unity editor for the simulator build" >&2
             exit 1
           fi
-          "$unity_path" \
+          simulator_log="$RUNNER_TEMP/unity-ios-simulator.log"
+          if ! "$unity_path" \
             -batchmode \
             -nographics \
             -quit \
             -projectPath "$GITHUB_WORKSPACE" \
             -executeMethod CIiOSSimulatorBuild.Build \
-            -logFile "$RUNNER_TEMP/unity-ios-simulator.log"
+            -logFile "$simulator_log"; then
+            tail -n 100 "$simulator_log" || true
+            exit 1
+          fi
 
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
