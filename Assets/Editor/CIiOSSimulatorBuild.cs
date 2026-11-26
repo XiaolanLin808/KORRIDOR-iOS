@@ -16,7 +16,7 @@ public sealed class CIiOSSimulatorBuild : IPostprocessBuildWithReport
             return;
         }
 
-        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
+        UnityEditor.PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
         var scenes = EditorBuildSettings.scenes
             .Where(scene => scene.enabled)
             .Select(scene => scene.path)
