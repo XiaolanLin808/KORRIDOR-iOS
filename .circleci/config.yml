@@ -43,10 +43,10 @@ workflows:
           name: export-ios-projects
           step-name: Export device and simulator Xcode projects
           executor:
-            name: unity/macos
+            name: unity/ubuntu
+            target_platform: ios
             editor_version: 6000.2.14f1
-            resource_class: m4pro.medium
-            xcode_version: "26.4.1"
+            resource_class: large
           project-path: .
           build-target: iOS
           build-name: KORRIDOR
