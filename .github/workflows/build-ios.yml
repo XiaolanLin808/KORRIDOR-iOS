@@ -234,6 +234,47 @@ jobs:
           fi
           mv "$ipa_path" "$GITHUB_WORKSPACE/build/KORRIDOR-signed.ipa"
 
+      - name: Smoke test in iOS Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          project_path="$(find build/iOS -maxdepth 3 -name '*.xcodeproj' -print -quit)"
+          scheme="$(basename "$project_path" .xcodeproj)"
+          simulator_udid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for group in data["devices"].values() for d in group if d["name"].startswith("iPhone")))')"
+          derived_data="$RUNNER_TEMP/korridor-simulator-build"
+
+          xcodebuild \
+            -project "$project_path" \
+            -scheme "$scheme" \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=$simulator_udid" \
+            -derivedDataPath "$derived_data" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+          app_path="$derived_data/Build/Products/Release-iphonesimulator/KORRIDOR.app"
+          if [[ ! -d "$app_path" ]]; then
+            echo "Xcode did not produce the simulator app bundle" >&2
+            exit 1
+          fi
+
+          xcrun simctl boot "$simulator_udid" 2>/dev/null || true
+          xcrun simctl bootstatus "$simulator_udid" -b
+          xcrun simctl install "$simulator_udid" "$app_path"
+          xcrun simctl launch "$simulator_udid" app.tomato7991.lime1486
+          sleep 20
+          xcrun simctl io "$simulator_udid" screenshot "$GITHUB_WORKSPACE/build/KORRIDOR-simulator.png"
+
+      - name: Upload simulator screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: KORRIDOR-simulator-smoke-${{ github.run_number }}
+          path: build/KORRIDOR-simulator.png
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Upload signed IPA
         uses: actions/upload-artifact@v4
         with:
