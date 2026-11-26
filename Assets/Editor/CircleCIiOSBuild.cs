@@ -34,9 +34,7 @@ public static class CircleCIiOSBuild
 
     internal static void SetIosSdkVersion(iOSSdkVersion sdkVersion)
     {
-#pragma warning disable CS0618
-        PlayerSettings.SetPropertyInt("iPhoneSdkVersion", (int)sdkVersion, BuildTargetGroup.iOS);
-#pragma warning restore CS0618
+        PlayerSettings.iOS.sdkVersion = sdkVersion;
     }
 
     private static void BuildAndCheck(BuildPlayerOptions options, string label)
