@@ -1,11 +1,20 @@
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
+using UnityEditor.Callbacks;
 
-public static class CIiOSSimulatorBuild
+public sealed class CIiOSSimulatorBuild : IPostprocessBuildWithReport
 {
-    public static void Build()
+    public int callbackOrder => 1000;
+
+    public void OnPostprocessBuild(BuildReport report)
     {
+        if (report.summary.platform != BuildTarget.iOS ||
+            report.summary.outputPath.Replace('\\', '/').Contains("build/iOS-Simulator"))
+        {
+            return;
+        }
+
         PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
         var scenes = EditorBuildSettings.scenes
             .Where(scene => scene.enabled)
@@ -20,10 +29,10 @@ public static class CIiOSSimulatorBuild
             options = BuildOptions.None
         };
 
-        var report = BuildPipeline.BuildPlayer(options);
-        if (report.summary.result != BuildResult.Succeeded)
+        var simulatorReport = BuildPipeline.BuildPlayer(options);
+        if (simulatorReport.summary.result != BuildResult.Succeeded)
         {
-            throw new System.Exception($"iOS Simulator build failed: {report.summary.result}");
+            throw new System.Exception($"iOS Simulator build failed: {simulatorReport.summary.result}");
         }
     }
 }
