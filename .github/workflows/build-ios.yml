@@ -52,6 +52,7 @@ jobs:
           buildName: KORRIDOR-Simulator
           buildsPath: build
           buildMethod: CIiOSSimulatorBuild.Build
+          allowDirtyBuild: true
 
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
