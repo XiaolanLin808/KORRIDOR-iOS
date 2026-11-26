@@ -131,7 +131,7 @@ jobs:
           target_id = None
           for candidate in targets:
               _, _, block = object_block(candidate.group(1))
-              if "isa = PBXNativeTarget;" in block and "name = Unity-iPhone;" in block:
+              if "isa = PBXNativeTarget;" in block:
                   target_id = candidate.group(1)
                   break
           if not target_id:
