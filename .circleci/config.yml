@@ -13,6 +13,8 @@ functions:
 
 jobs:
   export-ios-projects:
+    environment:
+      UNITY_EDITOR_VERSION: 6000.2.14f1
     macos:
       xcode: "26.4.1"
     resource_class: m4pro.medium
