@@ -6,7 +6,7 @@ public static class CIiOSSimulatorBuild
 {
     public static void Build()
     {
-        UnityEditor.PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
+        CircleCIiOSBuild.SetIosSdkVersion(iOSSdkVersion.SimulatorSDK);
         var scenes = EditorBuildSettings.scenes
             .Where(scene => scene.enabled)
             .Select(scene => scene.path)

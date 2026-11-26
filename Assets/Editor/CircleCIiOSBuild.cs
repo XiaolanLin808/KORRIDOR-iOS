@@ -21,15 +21,22 @@ public static class CircleCIiOSBuild
             options = BuildOptions.None
         };
 
-        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
+        SetIosSdkVersion(iOSSdkVersion.DeviceSDK);
         BuildAndCheck(options, "iOS device");
 
         options.locationPathName = "Builds/iOS/Simulator";
-        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
+        SetIosSdkVersion(iOSSdkVersion.SimulatorSDK);
         BuildAndCheck(options, "iOS Simulator");
 
         Directory.CreateDirectory("Builds/iOS/CircleCI");
         File.Copy("scripts/ci/package-ios.sh", "Builds/iOS/CircleCI/package-ios.sh", true);
+    }
+
+    internal static void SetIosSdkVersion(iOSSdkVersion sdkVersion)
+    {
+#pragma warning disable CS0618
+        PlayerSettings.SetPropertyInt("iPhoneSdkVersion", (int)sdkVersion, BuildTargetGroup.iOS);
+#pragma warning restore CS0618
     }
 
     private static void BuildAndCheck(BuildPlayerOptions options, string label)
