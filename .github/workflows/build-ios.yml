@@ -38,6 +38,26 @@ jobs:
           buildName: KORRIDOR
           buildsPath: build
 
+      - name: Generate iOS Simulator Xcode project
+        shell: bash
+        run: |
+          set -euo pipefail
+          unity_path="/Applications/Unity/Hub/Editor/6000.2.14f1/Unity.app/Contents/MacOS/Unity"
+          if [[ ! -x "$unity_path" ]]; then
+            unity_path="$(command -v Unity || command -v unity-editor || true)"
+          fi
+          if [[ -z "$unity_path" || ! -x "$unity_path" ]]; then
+            echo "Could not locate the installed Unity editor for the simulator build" >&2
+            exit 1
+          fi
+          "$unity_path" \
+            -batchmode \
+            -nographics \
+            -quit \
+            -projectPath "$GITHUB_WORKSPACE" \
+            -executeMethod CIiOSSimulatorBuild.Build \
+            -logFile "$RUNNER_TEMP/unity-ios-simulator.log"
+
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
