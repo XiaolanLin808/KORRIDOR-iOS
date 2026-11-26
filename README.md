@@ -12,7 +12,7 @@ The overlay is shown during gameplay and boss fights. The build targets landscap
 
 ## GitHub Actions setup
 
-1. Create a **private** GitHub repository and add the contents of this folder to its root.
+1. Open the [private KORRIDOR-iOS repository](https://github.com/XiaolanLin808/KORRIDOR-iOS).
 2. In repository **Settings → Secrets and variables → Actions**, add `UNITY_LICENSE`, `UNITY_EMAIL`, and `UNITY_PASSWORD`. For a Unity Personal license, `UNITY_LICENSE` is the contents of the locally activated `.ulf` file. GameCI documents the activation steps [here](https://game.ci/docs/github/activation/).
 3. Open **Actions → Build unsigned iOS IPA → Run workflow**.
 4. Download the `KORRIDOR-unsigned-ipa-*` artifact from the completed run.
