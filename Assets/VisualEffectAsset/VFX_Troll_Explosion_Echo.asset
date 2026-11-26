@@ -1,0 +1,6251 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!2058629509 &2058629509
+VisualEffectAsset:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: VFX_Troll_Explosion_Echo
+  m_Infos:
+    m_RendererSettings:
+      motionVectorGenerationMode: 0
+      shadowCastingMode: 1
+      rayTracingMode: 0
+      receiveShadows: 0
+      reflectionProbeUsage: 0
+      lightProbeUsage: 0
+    m_CullingFlags: 3
+    m_UpdateMode: 0
+    m_PreWarmDeltaTime: 0.05
+    m_PreWarmStepCount: 0
+    m_InitialEventName: OnPlay
+    m_InstancingMode: 0
+    m_InstancingCapacity: 64
+    m_Expressions:
+      m_Expressions:
+      - op: 1
+        valueIndex: 0
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 3
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 6
+      - op: 8
+        valueIndex: 4
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 5
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 5
+        valueIndex: 6
+        data[0]: 0
+        data[1]: -1
+        data[2]: 1
+        data[3]: 3
+      - op: 1
+        valueIndex: 7
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 82
+        valueIndex: 8
+        data[0]: 1
+        data[1]: 2
+        data[2]: -1
+        data[3]: 6
+      - op: 1
+        valueIndex: 9
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 12
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 15
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 15
+      - op: 1
+        valueIndex: 16
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 17
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 18
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 40
+        valueIndex: 19
+        data[0]: 4
+        data[1]: 5
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 20
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 5
+      - op: 1
+        valueIndex: 21
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 45
+        valueIndex: 25
+        data[0]: 0
+        data[1]: 7
+        data[2]: 8
+        data[3]: -1
+      - op: 9
+        valueIndex: 41
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 57
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 3
+        valueIndex: 58
+        data[0]: 3
+        data[1]: 13
+        data[2]: 3
+        data[3]: -1
+      - op: 1
+        valueIndex: 61
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 1
+        valueIndex: 65
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 77
+        valueIndex: 69
+        data[0]: 9
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 72
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 37
+        valueIndex: 73
+        data[0]: 10
+        data[1]: 12
+        data[2]: -1
+        data[3]: 1
+      - op: 85
+        valueIndex: 74
+        data[0]: 14
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 75
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 52
+        valueIndex: 76
+        data[0]: 17
+        data[1]: 16
+        data[2]: -1
+        data[3]: -1
+      - op: 76
+        valueIndex: 92
+        data[0]: 18
+        data[1]: -1
+        data[2]: -1
+        data[3]: 0
+      - op: 1
+        valueIndex: 96
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 45
+        valueIndex: 97
+        data[0]: 19
+        data[1]: 7
+        data[2]: 8
+        data[3]: -1
+      - op: 37
+        valueIndex: 113
+        data[0]: 15
+        data[1]: 20
+        data[2]: -1
+        data[3]: 4
+      - op: 1
+        valueIndex: 117
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 1
+        valueIndex: 118
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 37
+        valueIndex: 119
+        data[0]: 15
+        data[1]: 21
+        data[2]: -1
+        data[3]: 4
+      - op: 3
+        valueIndex: 123
+        data[0]: 10
+        data[1]: 10
+        data[2]: 10
+        data[3]: -1
+      - op: 3
+        valueIndex: 126
+        data[0]: 24
+        data[1]: 24
+        data[2]: 24
+        data[3]: -1
+      - op: 42
+        valueIndex: 129
+        data[0]: 25
+        data[1]: 3
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 130
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 47
+        valueIndex: 146
+        data[0]: 16
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 162
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 165
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 166
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 47
+        valueIndex: 182
+        data[0]: 27
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 5
+        valueIndex: 198
+        data[0]: 15
+        data[1]: -1
+        data[2]: 0
+        data[3]: 4
+      - op: 5
+        valueIndex: 199
+        data[0]: 15
+        data[1]: -1
+        data[2]: 1
+        data[3]: 4
+      - op: 5
+        valueIndex: 200
+        data[0]: 15
+        data[1]: -1
+        data[2]: 2
+        data[3]: 4
+      - op: 1
+        valueIndex: 201
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 1
+        valueIndex: 202
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 15
+      - op: 1
+        valueIndex: 203
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 1
+        valueIndex: 219
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 220
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 1
+        valueIndex: 221
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 222
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 1
+        valueIndex: 223
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 15
+      - op: 76
+        valueIndex: 224
+        data[0]: 29
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 228
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 15
+      - op: 1
+        valueIndex: 229
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 1
+        valueIndex: 230
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 47
+        valueIndex: 246
+        data[0]: 30
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 10
+        valueIndex: 262
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 278
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 281
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 1
+        valueIndex: 297
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 5
+        valueIndex: 298
+        data[0]: 31
+        data[1]: -1
+        data[2]: 0
+        data[3]: 4
+      - op: 5
+        valueIndex: 299
+        data[0]: 31
+        data[1]: -1
+        data[2]: 1
+        data[3]: 4
+      - op: 5
+        valueIndex: 300
+        data[0]: 31
+        data[1]: -1
+        data[2]: 2
+        data[3]: 4
+      - op: 76
+        valueIndex: 301
+        data[0]: 32
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 76
+        valueIndex: 305
+        data[0]: 33
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 309
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 5
+        valueIndex: 310
+        data[0]: 34
+        data[1]: -1
+        data[2]: 0
+        data[3]: 4
+      - op: 5
+        valueIndex: 311
+        data[0]: 34
+        data[1]: -1
+        data[2]: 1
+        data[3]: 4
+      - op: 5
+        valueIndex: 312
+        data[0]: 34
+        data[1]: -1
+        data[2]: 2
+        data[3]: 4
+      - op: 1
+        valueIndex: 313
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 45
+        valueIndex: 329
+        data[0]: 7
+        data[1]: 7
+        data[2]: 35
+        data[3]: -1
+      - op: 45
+        valueIndex: 345
+        data[0]: 7
+        data[1]: 7
+        data[2]: 36
+        data[3]: -1
+      - op: 1
+        valueIndex: 361
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 14
+      - op: 1
+        valueIndex: 362
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 18
+      - op: 1
+        valueIndex: 363
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 365
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 367
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 369
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 371
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 2
+        valueIndex: 373
+        data[0]: 37
+        data[1]: 37
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 375
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 377
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 379
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 382
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 385
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 388
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 391
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 392
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 6
+      - op: 1
+        valueIndex: 393
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 394
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 395
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 396
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 399
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 400
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 401
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 402
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 403
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 16
+      - op: 1
+        valueIndex: 404
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 52
+        valueIndex: 405
+        data[0]: 16
+        data[1]: 38
+        data[2]: -1
+        data[3]: -1
+      - op: 48
+        valueIndex: 421
+        data[0]: 39
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 437
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 438
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 439
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 440
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 441
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 444
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 447
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 6
+      - op: 1
+        valueIndex: 448
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 6
+        valueIndex: 451
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 452
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 1
+        valueIndex: 456
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 457
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 52
+        valueIndex: 458
+        data[0]: 27
+        data[1]: 42
+        data[2]: -1
+        data[3]: -1
+      - op: 48
+        valueIndex: 474
+        data[0]: 43
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 55
+        valueIndex: 490
+        data[0]: 17
+        data[1]: 40
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 493
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 494
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 495
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 496
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 497
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 500
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 3
+        valueIndex: 501
+        data[0]: 44
+        data[1]: 45
+        data[2]: 46
+        data[3]: -1
+      - op: 1
+        valueIndex: 504
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 76
+        valueIndex: 505
+        data[0]: 47
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 77
+        valueIndex: 509
+        data[0]: 48
+        data[1]: -1
+        data[2]: -1
+        data[3]: 0
+      - op: 1
+        valueIndex: 512
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 513
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 514
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 517
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 52
+        valueIndex: 520
+        data[0]: 16
+        data[1]: 49
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 536
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 76
+        valueIndex: 537
+        data[0]: 51
+        data[1]: -1
+        data[2]: -1
+        data[3]: 5
+      - op: 1
+        valueIndex: 541
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 542
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 76
+        valueIndex: 543
+        data[0]: 53
+        data[1]: -1
+        data[2]: -1
+        data[3]: 6
+      - op: 77
+        valueIndex: 547
+        data[0]: 54
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 550
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 77
+        valueIndex: 551
+        data[0]: 56
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 554
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 76
+        valueIndex: 555
+        data[0]: 57
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 559
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 1
+        valueIndex: 563
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 1
+        valueIndex: 567
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 568
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 18
+      - op: 1
+        valueIndex: 569
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 570
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 52
+        valueIndex: 571
+        data[0]: 30
+        data[1]: 58
+        data[2]: -1
+        data[3]: -1
+      - op: 48
+        valueIndex: 587
+        data[0]: 59
+        data[1]: -1
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 603
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 604
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 605
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 606
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 54
+        valueIndex: 607
+        data[0]: 60
+        data[1]: 61
+        data[2]: -1
+        data[3]: -1
+      - op: 52
+        valueIndex: 610
+        data[0]: 16
+        data[1]: 62
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 626
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 629
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 630
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 1
+        valueIndex: 646
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 5
+      - op: 76
+        valueIndex: 647
+        data[0]: 63
+        data[1]: -1
+        data[2]: -1
+        data[3]: 8
+      - op: 4
+        valueIndex: 651
+        data[0]: 64
+        data[1]: 65
+        data[2]: 66
+        data[3]: 11
+      - op: 1
+        valueIndex: 655
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 656
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 4
+      - op: 1
+        valueIndex: 660
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 661
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 76
+        valueIndex: 662
+        data[0]: 69
+        data[1]: -1
+        data[2]: -1
+        data[3]: 9
+      - op: 3
+        valueIndex: 666
+        data[0]: 70
+        data[1]: 71
+        data[2]: 72
+        data[3]: -1
+      - op: 1
+        valueIndex: 669
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 670
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 673
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 675
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 2
+      - op: 1
+        valueIndex: 677
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 678
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 679
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 43
+        valueIndex: 680
+        data[0]: 11
+        data[1]: 41
+        data[2]: -1
+        data[3]: 1
+      - op: 52
+        valueIndex: 681
+        data[0]: 73
+        data[1]: 74
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 697
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 13
+      - op: 1
+        valueIndex: 713
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 714
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 52
+        valueIndex: 715
+        data[0]: 73
+        data[1]: 75
+        data[2]: -1
+        data[3]: -1
+      - op: 1
+        valueIndex: 731
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 732
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 735
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 1
+      - op: 37
+        valueIndex: 736
+        data[0]: 10
+        data[1]: 50
+        data[2]: -1
+        data[3]: 1
+      - op: 1
+        valueIndex: 737
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 3
+      - op: 1
+        valueIndex: 740
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 1
+        valueIndex: 741
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      - op: 76
+        valueIndex: 742
+        data[0]: 76
+        data[1]: -1
+        data[2]: -1
+        data[3]: 10
+      - op: 1
+        valueIndex: 746
+        data[0]: -1
+        data[1]: -1
+        data[2]: -1
+        data[3]: 7
+      m_MaxCommonExpressionsIndex: 192
+      m_ConstantBakeCurveCount: 11
+      m_ConstantBakeGradientCount: 3
+      m_DynamicBakeCurveCount: 0
+      m_DynamicBakeGradientCount: 1
+      m_NeedsLocalToWorld: 1
+      m_NeedsWorldToLocal: 1
+      m_NeedsMainCamera: 0
+      m_NeededMainCameraBuffers: 0
+    m_PropertySheet:
+      m_Float:
+        m_Array:
+        - m_ExpressionIndex: 3
+          m_Value: 0
+        - m_ExpressionIndex: 5
+          m_Value: 0.6
+        - m_ExpressionIndex: 10
+          m_Value: 2.9
+        - m_ExpressionIndex: 11
+          m_Value: 1
+        - m_ExpressionIndex: 12
+          m_Value: 0.05
+        - m_ExpressionIndex: 23
+          m_Value: 0.4
+        - m_ExpressionIndex: 26
+          m_Value: 6.2831855
+        - m_ExpressionIndex: 41
+          m_Value: 0.5
+        - m_ExpressionIndex: 50
+          m_Value: 2
+        - m_ExpressionIndex: 52
+          m_Value: -1
+        - m_ExpressionIndex: 101
+          m_Value: 1
+        - m_ExpressionIndex: 104
+          m_Value: 8
+        - m_ExpressionIndex: 105
+          m_Value: 0.545
+        - m_ExpressionIndex: 106
+          m_Value: 0.2
+        - m_ExpressionIndex: 107
+          m_Value: 0.3
+        - m_ExpressionIndex: 114
+          m_Value: 0.1
+        - m_ExpressionIndex: 115
+          m_Value: 6.28
+        - m_ExpressionIndex: 119
+          m_Value: 15
+        - m_ExpressionIndex: 120
+          m_Value: 20
+        - m_ExpressionIndex: 121
+          m_Value: 0.557
+        - m_ExpressionIndex: 122
+          m_Value: 4
+        - m_ExpressionIndex: 124
+          m_Value: 30
+        - m_ExpressionIndex: 126
+          m_Value: 0.15
+        - m_ExpressionIndex: 130
+          m_Value: 10
+        - m_ExpressionIndex: 134
+          m_Value: 3
+        - m_ExpressionIndex: 149
+          m_Value: 0.8
+        - m_ExpressionIndex: 152
+          m_Value: 9
+        - m_ExpressionIndex: 153
+          m_Value: -360
+        - m_ExpressionIndex: 154
+          m_Value: 360
+        - m_ExpressionIndex: 155
+          m_Value: 7
+        - m_ExpressionIndex: 159
+          m_Value: 1.5
+        - m_ExpressionIndex: 180
+          m_Value: 0.25
+        - m_ExpressionIndex: 185
+          m_Value: 90
+      m_Vector2f:
+        m_Array:
+        - m_ExpressionIndex: 78
+          m_Value: {x: 32, y: 32}
+        - m_ExpressionIndex: 79
+          m_Value: {x: 0, y: 0}
+        - m_ExpressionIndex: 80
+          m_Value: {x: 40, y: 40}
+        - m_ExpressionIndex: 81
+          m_Value: {x: 1, y: 1}
+        - m_ExpressionIndex: 82
+          m_Value: {x: 6, y: 6}
+        - m_ExpressionIndex: 84
+          m_Value: {x: 30, y: 30}
+        - m_ExpressionIndex: 85
+          m_Value: {x: 0.1, y: 0.1}
+        - m_ExpressionIndex: 172
+          m_Value: {x: 3, y: 3}
+        - m_ExpressionIndex: 173
+          m_Value: {x: 0.33333334, y: 0.33333334}
+      m_Vector3f:
+        m_Array:
+        - m_ExpressionIndex: 0
+          m_Value: {x: 0, y: 1.38, z: 0}
+        - m_ExpressionIndex: 7
+          m_Value: {x: 0, y: 0, z: 0}
+        - m_ExpressionIndex: 8
+          m_Value: {x: 1, y: 1, z: 1}
+        - m_ExpressionIndex: 40
+          m_Value: {x: 0, y: 1, z: 0}
+        - m_ExpressionIndex: 61
+          m_Value: {x: 0, y: -10, z: 0}
+        - m_ExpressionIndex: 86
+          m_Value: {x: 0, y: 2.18, z: 0}
+        - m_ExpressionIndex: 87
+          m_Value: {x: 11.67, y: 7.46, z: 4}
+        - m_ExpressionIndex: 88
+          m_Value: {x: 0.5, y: 0.5, z: 0.5}
+        - m_ExpressionIndex: 89
+          m_Value: {x: 4.5, y: 7, z: 4.5}
+        - m_ExpressionIndex: 95
+          m_Value: {x: 2, y: 2, z: 2}
+        - m_ExpressionIndex: 108
+          m_Value: {x: 360, y: 360, z: 360}
+        - m_ExpressionIndex: 109
+          m_Value: {x: -360, y: -360, z: -360}
+        - m_ExpressionIndex: 111
+          m_Value: {x: 0, y: -20, z: 0}
+        - m_ExpressionIndex: 123
+          m_Value: {x: 10, y: 10, z: 0}
+        - m_ExpressionIndex: 131
+          m_Value: {x: 90, y: 0, z: 0}
+        - m_ExpressionIndex: 132
+          m_Value: {x: 0, y: 0.5, z: 0}
+        - m_ExpressionIndex: 158
+          m_Value: {x: 0, y: -1, z: 0}
+        - m_ExpressionIndex: 171
+          m_Value: {x: 0.9, y: 0.9, z: 0.9}
+        - m_ExpressionIndex: 184
+          m_Value: {x: 0, y: 0.12, z: 0}
+        - m_ExpressionIndex: 187
+          m_Value: {x: 0.5754717, y: 0.5754717, z: 0.5754717}
+      m_Vector4f:
+        m_Array:
+        - m_ExpressionIndex: 15
+          m_Value: {x: 0.13453722, y: 0, z: 0.7169812, w: 1}
+        - m_ExpressionIndex: 20
+          m_Value: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
+        - m_ExpressionIndex: 21
+          m_Value: {x: 0.4, y: 0.4, z: 0.4, w: 0.4}
+        - m_ExpressionIndex: 113
+          m_Value: {x: 0, y: 1, z: 0, w: 0}
+        - m_ExpressionIndex: 144
+          m_Value: {x: 0.1811643, y: 0.33716366, z: 0.47932023, w: 1}
+        - m_ExpressionIndex: 145
+          m_Value: {x: 0.045186214, y: 0.09305898, z: 0.2086369, w: 1}
+        - m_ExpressionIndex: 165
+          m_Value: {x: 0.17144115, y: 0.32314324, z: 0.46207705, w: 1}
+      m_Uint:
+        m_Array:
+        - m_ExpressionIndex: 1
+          m_Value: 0
+        - m_ExpressionIndex: 91
+          m_Value: 4294967295
+        - m_ExpressionIndex: 110
+          m_Value: 4
+      m_Int:
+        m_Array:
+        - m_ExpressionIndex: 14
+          m_Value: 60
+        - m_ExpressionIndex: 161
+          m_Value: 1
+      m_Matrix4x4f:
+        m_Array:
+        - m_ExpressionIndex: 38
+          m_Value:
+            e00: 0.05
+            e01: 0
+            e02: 0
+            e03: 0
+            e10: 0
+            e11: 0.05
+            e12: 0
+            e13: 0
+            e20: 0
+            e21: 0
+            e22: 0.05
+            e23: 0
+            e30: 0
+            e31: 0
+            e32: 0
+            e33: 1
+        - m_ExpressionIndex: 42
+          m_Value:
+            e00: 0.02
+            e01: 0
+            e02: 0
+            e03: 0
+            e10: 0
+            e11: 0.02
+            e12: 0
+            e13: 0
+            e20: 0
+            e21: 0
+            e22: 0.02
+            e23: 0
+            e30: 0
+            e31: 0
+            e32: 0
+            e33: 1
+        - m_ExpressionIndex: 49
+          m_Value:
+            e00: 0.5
+            e01: 0
+            e02: 0
+            e03: 0
+            e10: 0
+            e11: 0.5
+            e12: 0
+            e13: 0
+            e20: 0
+            e21: 0
+            e22: 0.5
+            e23: 0
+            e30: 0
+            e31: 0
+            e32: 0
+            e33: 1
+        - m_ExpressionIndex: 58
+          m_Value:
+            e00: 0.3
+            e01: 0
+            e02: 0
+            e03: 0
+            e10: 0
+            e11: 0.3
+            e12: 0
+            e13: 0
+            e20: 0
+            e21: 0
+            e22: 0.3
+            e23: 0
+            e30: 0
+            e31: 0
+            e32: 0
+            e33: 1
+        - m_ExpressionIndex: 62
+          m_Value:
+            e00: 1.12
+            e01: 0
+            e02: 0
+            e03: 0
+            e10: 0
+            e11: 1.12
+            e12: 0
+            e13: 0
+            e20: 0
+            e21: 0
+            e22: 1.12
+            e23: 0
+            e30: 0
+            e31: 0
+            e32: 0
+            e33: 1
+        - m_ExpressionIndex: 73
+          m_Value:
+            e00: 1
+            e01: 0
+            e02: 0
+            e03: 0
+            e10: 0
+            e11: 5.9604645E-08
+            e12: -0.99999994
+            e13: 0
+            e20: 0
+            e21: 0.99999994
+            e22: 5.9604645E-08
+            e23: 0
+            e30: 0
+            e31: 0
+            e32: 0
+            e33: 1
+        - m_ExpressionIndex: 160
+          m_Value:
+            e00: 1
+            e01: -0
+            e02: 0
+            e03: -0
+            e10: -0
+            e11: 1
+            e12: -0
+            e13: -0
+            e20: 0
+            e21: -0
+            e22: 1
+            e23: -0
+            e30: 0
+            e31: 0
+            e32: 0
+            e33: 1
+        - m_ExpressionIndex: 179
+          m_Value:
+            e00: 1
+            e01: -0
+            e02: 0
+            e03: 0
+            e10: -0
+            e11: 5.960465E-08
+            e12: -1
+            e13: 0
+            e20: -0
+            e21: 1
+            e22: 5.960465E-08
+            e23: 0
+            e30: -0
+            e31: -0
+            e32: -0
+            e33: 1
+      m_AnimationCurve:
+        m_Array:
+        - m_ExpressionIndex: 18
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: -1
+              outSlope: -1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: -1
+              outSlope: -1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 29
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 2
+              outSlope: 2
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 32
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 7.6293945E-06
+              value: 0.012420654
+              inSlope: 0.050028455
+              outSlope: 0.050028455
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.8251323
+              value: 0.13281077
+              inSlope: 0.57858455
+              outSlope: 0.57858455
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 6.2635794
+              outSlope: 6.2635794
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 33
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: -0.0024147034
+              value: -0.011871338
+              inSlope: 0.14449018
+              outSlope: 0.14449018
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.7621719
+              value: 0.096419945
+              inSlope: 0.527488
+              outSlope: 0.527488
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 7.083036
+              outSlope: 7.083036
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 47
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0.5
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 51
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 2
+              outSlope: 2
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 53
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 1
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 57
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.59643614
+              value: 0.9869462
+              inSlope: -0.09493768
+              outSlope: -0.09493768
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.9583608
+              value: 0.49518287
+              inSlope: -3.0983148
+              outSlope: -3.0983148
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: -2
+              outSlope: -2
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 63
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: -1.8235209
+              outSlope: -1.8235209
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 69
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 15.44285
+              outSlope: 15.44285
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.10684001
+              value: 0.84472823
+              inSlope: 1.2167329
+              outSlope: 1.2167329
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: -2.9231539
+              outSlope: -2.9231539
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        - m_ExpressionIndex: 76
+          m_Value:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 4.103597
+              outSlope: 4.103597
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.27002576
+              value: 0.98636174
+              inSlope: -1.2015796
+              outSlope: -1.2015796
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 0
+              inSlope: -4.157373
+              outSlope: -4.157373
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+      m_Gradient:
+        m_Array:
+        - m_ExpressionIndex: 9
+          m_Value:
+            serializedVersion: 2
+            key0: {r: 0.0731132, g: 0, b: 0.2924528, a: 1}
+            key1: {r: 0.45394695, g: 0, b: 3.1698112, a: 1}
+            key2: {r: 0.24180031, g: 0, b: 1, a: 1}
+            key3: {r: 0, g: 0, b: 0, a: 1}
+            key4: {r: 0, g: 0, b: 0, a: 0}
+            key5: {r: 0, g: 0, b: 0, a: 0}
+            key6: {r: 0, g: 0, b: 0, a: 0}
+            key7: {r: 0, g: 0, b: 0, a: 0}
+            ctime0: 0
+            ctime1: 31418
+            ctime2: 65535
+            ctime3: 0
+            ctime4: 0
+            ctime5: 0
+            ctime6: 0
+            ctime7: 0
+            atime0: 0
+            atime1: 6554
+            atime2: 52428
+            atime3: 65535
+            atime4: 0
+            atime5: 0
+            atime6: 0
+            atime7: 0
+            m_Mode: 0
+            m_ColorSpace: -1
+            m_NumColorKeys: 3
+            m_NumAlphaKeys: 4
+        - m_ExpressionIndex: 48
+          m_Value:
+            serializedVersion: 2
+            key0: {r: 1, g: 1, b: 1, a: 1}
+            key1: {r: 1, g: 1, b: 1, a: 1}
+            key2: {r: 0, g: 0, b: 0, a: 0}
+            key3: {r: 0, g: 0, b: 0, a: 0}
+            key4: {r: 0, g: 0, b: 0, a: 0}
+            key5: {r: 0, g: 0, b: 0, a: 0}
+            key6: {r: 0, g: 0, b: 0, a: 0}
+            key7: {r: 0, g: 0, b: 0, a: 0}
+            ctime0: 0
+            ctime1: 65535
+            ctime2: 0
+            ctime3: 0
+            ctime4: 0
+            ctime5: 0
+            ctime6: 0
+            ctime7: 0
+            atime0: 0
+            atime1: 33290
+            atime2: 65535
+            atime3: 0
+            atime4: 0
+            atime5: 0
+            atime6: 0
+            atime7: 0
+            m_Mode: 0
+            m_ColorSpace: -1
+            m_NumColorKeys: 2
+            m_NumAlphaKeys: 3
+        - m_ExpressionIndex: 54
+          m_Value:
+            serializedVersion: 2
+            key0: {r: 2, g: 0.27487737, b: 0, a: 1}
+            key1: {r: 5.151833, g: 0.3387512, b: 0, a: 1}
+            key2: {r: 4.721594, g: 0.85916275, b: 0, a: 0.45490196}
+            key3: {r: 1, g: 0.42001867, b: 0, a: 0}
+            key4: {r: 0, g: 0, b: 0, a: 0}
+            key5: {r: 0, g: 0, b: 0, a: 0}
+            key6: {r: 0, g: 0, b: 0, a: 0}
+            key7: {r: 0, g: 0, b: 0, a: 0}
+            ctime0: 0
+            ctime1: 4819
+            ctime2: 13107
+            ctime3: 65535
+            ctime4: 0
+            ctime5: 0
+            ctime6: 0
+            ctime7: 0
+            atime0: 0
+            atime1: 44140
+            atime2: 51272
+            atime3: 65535
+            atime4: 0
+            atime5: 0
+            atime6: 0
+            atime7: 0
+            m_Mode: 0
+            m_ColorSpace: -1
+            m_NumColorKeys: 4
+            m_NumAlphaKeys: 4
+        - m_ExpressionIndex: 56
+          m_Value:
+            serializedVersion: 2
+            key0: {r: 2, g: 0.27487737, b: 0, a: 1}
+            key1: {r: 5.151833, g: 0.3387512, b: 0, a: 0.58431375}
+            key2: {r: 4.721594, g: 0.85916275, b: 0, a: 0.27450982}
+            key3: {r: 1, g: 0.42001867, b: 0, a: 0}
+            key4: {r: 0, g: 0, b: 0, a: 0}
+            key5: {r: 0, g: 0, b: 0, a: 0}
+            key6: {r: 0, g: 0, b: 0, a: 0}
+            key7: {r: 0, g: 0, b: 0, a: 0}
+            ctime0: 0
+            ctime1: 4819
+            ctime2: 13107
+            ctime3: 65535
+            ctime4: 0
+            ctime5: 0
+            ctime6: 0
+            ctime7: 0
+            atime0: 0
+            atime1: 45682
+            atime2: 57247
+            atime3: 65535
+            atime4: 0
+            atime5: 0
+            atime6: 0
+            atime7: 0
+            m_Mode: 0
+            m_ColorSpace: -1
+            m_NumColorKeys: 4
+            m_NumAlphaKeys: 4
+      m_NamedObject:
+        m_Array:
+        - m_ExpressionIndex: 129
+          m_Value: {fileID: 2800000, guid: 2938075e633e87a48937967c434ad132, type: 3}
+        - m_ExpressionIndex: 136
+          m_Value: {fileID: 0}
+        - m_ExpressionIndex: 137
+          m_Value: {fileID: 2800000, guid: 31d396f9cfbbed74a8dc6fb7071f4886, type: 3}
+        - m_ExpressionIndex: 140
+          m_Value: {fileID: 2800000, guid: c8c31457a91a9ea439dce80733f51e1e, type: 3}
+        - m_ExpressionIndex: 142
+          m_Value: {fileID: 2800000, guid: c8c31457a91a9ea439dce80733f51e1e, type: 3}
+        - m_ExpressionIndex: 146
+          m_Value: {fileID: 2800000, guid: b4292405ec8f06543a3210f8cb84089c, type: 3}
+        - m_ExpressionIndex: 148
+          m_Value: {fileID: 0}
+        - m_ExpressionIndex: 164
+          m_Value: {fileID: 2800000, guid: 2615de7ce839c79479e20ee354a06439, type: 3}
+        - m_ExpressionIndex: 166
+          m_Value: {fileID: 2800000, guid: b4292405ec8f06543a3210f8cb84089c, type: 3}
+        - m_ExpressionIndex: 167
+          m_Value: {fileID: 0}
+        - m_ExpressionIndex: 170
+          m_Value: {fileID: 2800000, guid: 2938075e633e87a48937967c434ad132, type: 3}
+        - m_ExpressionIndex: 174
+          m_Value: {fileID: 2800000, guid: 72079c2678081cf4393ad596c9317cb7, type: 3}
+        - m_ExpressionIndex: 175
+          m_Value: {fileID: 2800000, guid: 2938075e633e87a48937967c434ad132, type: 3}
+        - m_ExpressionIndex: 176
+          m_Value: {fileID: 2800000, guid: 72079c2678081cf4393ad596c9317cb7, type: 3}
+        - m_ExpressionIndex: 181
+          m_Value: {fileID: 2800000, guid: 72079c2678081cf4393ad596c9317cb7, type: 3}
+        - m_ExpressionIndex: 183
+          m_Value: {fileID: 2800000, guid: 72079c2678081cf4393ad596c9317cb7, type: 3}
+        - m_ExpressionIndex: 188
+          m_Value: {fileID: 2800000, guid: e1b5777aa2544464b9145d6f057d56bf, type: 3}
+        - m_ExpressionIndex: 189
+          m_Value: {fileID: 2800000, guid: 2938075e633e87a48937967c434ad132, type: 3}
+        - m_ExpressionIndex: 191
+          m_Value: {fileID: 2800000, guid: d537642313b8f76448b43890994435ff, type: 3}
+        - m_ExpressionIndex: 90
+          m_Value: {fileID: 4300000, guid: 29350f07f67dbca41ac3caa852f0919f, type: 2}
+        - m_ExpressionIndex: 92
+          m_Value: {fileID: 4300000, guid: 184fef6220c737a4f9cc7e17c420b370, type: 2}
+        - m_ExpressionIndex: 93
+          m_Value: {fileID: 4300000, guid: 6b2d1e22fb60a2f4dab83c3484942aa1, type: 2}
+        - m_ExpressionIndex: 94
+          m_Value: {fileID: 4300000, guid: de2ead78e8e7e614a976c5c80f00e1c0, type: 2}
+        - m_ExpressionIndex: 96
+          m_Value: {fileID: 4300000, guid: 84394de969004e64597b20d56f1466a8, type: 2}
+        - m_ExpressionIndex: 97
+          m_Value: {fileID: 4300000, guid: 29350f07f67dbca41ac3caa852f0919f, type: 2}
+        - m_ExpressionIndex: 98
+          m_Value: {fileID: 4300000, guid: 184fef6220c737a4f9cc7e17c420b370, type: 2}
+        - m_ExpressionIndex: 99
+          m_Value: {fileID: 4300000, guid: 6b2d1e22fb60a2f4dab83c3484942aa1, type: 2}
+        - m_ExpressionIndex: 100
+          m_Value: {fileID: 4300000, guid: de2ead78e8e7e614a976c5c80f00e1c0, type: 2}
+      m_Bool:
+        m_Array:
+        - m_ExpressionIndex: 77
+          m_Value: 1
+        - m_ExpressionIndex: 147
+          m_Value: 0
+    m_ExposedExpressions:
+    - mapping:
+        nameId: Coin_Lifetime
+        index: 101
+      space: -1
+    - mapping:
+        nameId: CoinAmount
+        index: 14
+      space: -1
+    - mapping:
+        nameId: Color_Gradient
+        index: 9
+      space: -1
+    - mapping:
+        nameId: Echo_Color
+        index: 15
+      space: -1
+    - mapping:
+        nameId: Position_position
+        index: 0
+      space: 0
+    - mapping:
+        nameId: Range
+        index: 10
+      space: -1
+    m_Buffers:
+    - target: 32
+      size: 544
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: angleX
+        type: 1
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: angleY
+        type: 1
+        offset:
+          bucket: 128
+          structure: 4
+          element: 0
+      - name: angleZ
+        type: 1
+        offset:
+          bucket: 128
+          structure: 4
+          element: 1
+      - name: alive
+        type: 18
+        offset:
+          bucket: 128
+          structure: 4
+          element: 2
+      - name: age
+        type: 1
+        offset:
+          bucket: 128
+          structure: 4
+          element: 3
+      - name: velocity
+        type: 3
+        offset:
+          bucket: 256
+          structure: 4
+          element: 0
+      - name: angularVelocityX
+        type: 1
+        offset:
+          bucket: 256
+          structure: 4
+          element: 3
+      - name: angularVelocityY
+        type: 1
+        offset:
+          bucket: 384
+          structure: 2
+          element: 0
+      - name: angularVelocityZ
+        type: 1
+        offset:
+          bucket: 384
+          structure: 2
+          element: 1
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 448
+          structure: 1
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 480
+          structure: 1
+          element: 0
+      - name: meshIndex
+        type: 6
+        offset:
+          bucket: 512
+          structure: 1
+          element: 0
+      capacity: 32
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 800
+      layout:
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      - name: velocity
+        type: 3
+        offset:
+          bucket: 40
+          structure: 4
+          element: 0
+      - name: seed
+        type: 6
+        offset:
+          bucket: 40
+          structure: 4
+          element: 3
+      - name: angularVelocityX
+        type: 1
+        offset:
+          bucket: 200
+          structure: 4
+          element: 0
+      - name: angularVelocityY
+        type: 1
+        offset:
+          bucket: 200
+          structure: 4
+          element: 1
+      - name: angularVelocityZ
+        type: 1
+        offset:
+          bucket: 200
+          structure: 4
+          element: 2
+      - name: rateCount_e
+        type: 1
+        offset:
+          bucket: 200
+          structure: 4
+          element: 3
+      - name: stripAlive
+        type: 18
+        offset:
+          bucket: 360
+          structure: 1
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 400
+          structure: 1
+          element: 0
+      - name: position
+        type: 3
+        offset:
+          bucket: 440
+          structure: 4
+          element: 0
+      - name: angleX
+        type: 1
+        offset:
+          bucket: 440
+          structure: 4
+          element: 3
+      - name: angleY
+        type: 1
+        offset:
+          bucket: 600
+          structure: 4
+          element: 0
+      - name: angleZ
+        type: 1
+        offset:
+          bucket: 600
+          structure: 4
+          element: 1
+      - name: alive
+        type: 18
+        offset:
+          bucket: 600
+          structure: 4
+          element: 2
+      - name: age
+        type: 1
+        offset:
+          bucket: 600
+          structure: 4
+          element: 3
+      - name: alpha
+        type: 1
+        offset:
+          bucket: 760
+          structure: 1
+          element: 0
+      capacity: 40
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 52
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: angleX
+        type: 1
+        offset:
+          bucket: 16
+          structure: 3
+          element: 0
+      - name: angleY
+        type: 1
+        offset:
+          bucket: 16
+          structure: 3
+          element: 1
+      - name: angleZ
+        type: 1
+        offset:
+          bucket: 16
+          structure: 3
+          element: 2
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 28
+          structure: 1
+          element: 0
+      - name: color
+        type: 3
+        offset:
+          bucket: 32
+          structure: 3
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 44
+          structure: 2
+          element: 0
+      - name: age
+        type: 1
+        offset:
+          bucket: 44
+          structure: 2
+          element: 1
+      capacity: 4
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 96
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 48
+          structure: 1
+          element: 0
+      - name: texIndex
+        type: 1
+        offset:
+          bucket: 60
+          structure: 1
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 72
+          structure: 2
+          element: 0
+      - name: age
+        type: 1
+        offset:
+          bucket: 72
+          structure: 2
+          element: 1
+      capacity: 12
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 40
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 16
+          structure: 1
+          element: 0
+      - name: color
+        type: 3
+        offset:
+          bucket: 20
+          structure: 3
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 32
+          structure: 2
+          element: 0
+      - name: age
+        type: 1
+        offset:
+          bucket: 32
+          structure: 2
+          element: 1
+      capacity: 4
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 1792
+      layout:
+      - name: size
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 128
+          structure: 1
+          element: 0
+      - name: position
+        type: 3
+        offset:
+          bucket: 256
+          structure: 3
+          element: 0
+      - name: texIndex
+        type: 1
+        offset:
+          bucket: 640
+          structure: 2
+          element: 0
+      - name: particleId
+        type: 6
+        offset:
+          bucket: 640
+          structure: 2
+          element: 1
+      - name: angularVelocityZ
+        type: 1
+        offset:
+          bucket: 896
+          structure: 1
+          element: 0
+      - name: velocity
+        type: 3
+        offset:
+          bucket: 1024
+          structure: 3
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 1408
+          structure: 3
+          element: 0
+      - name: angleZ
+        type: 1
+        offset:
+          bucket: 1408
+          structure: 3
+          element: 1
+      - name: age
+        type: 1
+        offset:
+          bucket: 1408
+          structure: 3
+          element: 2
+      capacity: 128
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 896
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 3
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 192
+          structure: 1
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 256
+          structure: 1
+          element: 0
+      - name: velocity
+        type: 3
+        offset:
+          bucket: 320
+          structure: 3
+          element: 0
+      - name: texIndex
+        type: 1
+        offset:
+          bucket: 512
+          structure: 2
+          element: 0
+      - name: particleId
+        type: 6
+        offset:
+          bucket: 512
+          structure: 2
+          element: 1
+      - name: angularVelocityZ
+        type: 1
+        offset:
+          bucket: 640
+          structure: 1
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 704
+          structure: 3
+          element: 0
+      - name: angleZ
+        type: 1
+        offset:
+          bucket: 704
+          structure: 3
+          element: 1
+      - name: age
+        type: 1
+        offset:
+          bucket: 704
+          structure: 3
+          element: 2
+      capacity: 64
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 3072
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: age
+        type: 1
+        offset:
+          bucket: 1024
+          structure: 1
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 1280
+          structure: 1
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 1536
+          structure: 1
+          element: 0
+      - name: velocity
+        type: 3
+        offset:
+          bucket: 1792
+          structure: 3
+          element: 0
+      - name: texIndex
+        type: 1
+        offset:
+          bucket: 2560
+          structure: 2
+          element: 0
+      - name: particleId
+        type: 6
+        offset:
+          bucket: 2560
+          structure: 2
+          element: 1
+      capacity: 256
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 3072
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: age
+        type: 1
+        offset:
+          bucket: 1024
+          structure: 1
+          element: 0
+      - name: size
+        type: 1
+        offset:
+          bucket: 1280
+          structure: 1
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 1536
+          structure: 1
+          element: 0
+      - name: texIndex
+        type: 1
+        offset:
+          bucket: 1792
+          structure: 2
+          element: 0
+      - name: particleId
+        type: 6
+        offset:
+          bucket: 1792
+          structure: 2
+          element: 1
+      - name: velocity
+        type: 3
+        offset:
+          bucket: 2304
+          structure: 3
+          element: 0
+      capacity: 256
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 512
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: angleX
+        type: 1
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: size
+        type: 1
+        offset:
+          bucket: 256
+          structure: 1
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 320
+          structure: 1
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 384
+          structure: 2
+          element: 0
+      - name: age
+        type: 1
+        offset:
+          bucket: 384
+          structure: 2
+          element: 1
+      capacity: 64
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 512
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: angleX
+        type: 1
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: size
+        type: 1
+        offset:
+          bucket: 256
+          structure: 1
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 320
+          structure: 1
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 384
+          structure: 2
+          element: 0
+      - name: age
+        type: 1
+        offset:
+          bucket: 384
+          structure: 2
+          element: 1
+      capacity: 64
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 512
+      layout:
+      - name: position
+        type: 3
+        offset:
+          bucket: 0
+          structure: 4
+          element: 0
+      - name: angleX
+        type: 1
+        offset:
+          bucket: 0
+          structure: 4
+          element: 3
+      - name: size
+        type: 1
+        offset:
+          bucket: 256
+          structure: 1
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 320
+          structure: 1
+          element: 0
+      - name: alive
+        type: 18
+        offset:
+          bucket: 384
+          structure: 2
+          element: 0
+      - name: age
+        type: 1
+        offset:
+          bucket: 384
+          structure: 2
+          element: 1
+      capacity: 64
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 17600
+      layout:
+      - name: alive
+        type: 18
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      - name: position
+        type: 3
+        offset:
+          bucket: 1600
+          structure: 4
+          element: 0
+      - name: alpha
+        type: 1
+        offset:
+          bucket: 1600
+          structure: 4
+          element: 3
+      - name: size
+        type: 1
+        offset:
+          bucket: 8000
+          structure: 1
+          element: 0
+      - name: color
+        type: 3
+        offset:
+          bucket: 9600
+          structure: 3
+          element: 0
+      - name: lifetime
+        type: 1
+        offset:
+          bucket: 14400
+          structure: 1
+          element: 0
+      - name: age
+        type: 1
+        offset:
+          bucket: 16000
+          structure: 1
+          element: 0
+      capacity: 1600
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 81
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 1603
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 34
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 6
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 33
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 33
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 33
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 33
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 80
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 6
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 42
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 7
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 41
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 41
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 41
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 41
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 41
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 41
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 72
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 7
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 4
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 3
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 3
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 48
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 14
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 13
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 13
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 84
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 4
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 3
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 3
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 48
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 130
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 129
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 84
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 129
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 129
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 66
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 80
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 202
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 201
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 201
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 64
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 202
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 201
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 201
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 64
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 66
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 44
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 66
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 44
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 32
+      size: 0
+      layout: []
+      capacity: 1
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 66
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 65
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 48
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 2
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    - target: 16
+      size: 1601
+      layout: []
+      capacity: 0
+      stride: 8
+      mode: 0
+      debugName:
+    - target: 16
+      size: 1601
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 0
+      debugName:
+    - target: 32
+      size: 16
+      layout: []
+      capacity: 0
+      stride: 4
+      mode: 1
+      debugName:
+    m_TemporaryBuffers: []
+    m_CPUBuffers:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    - capacity: 1
+      stride: 1
+      layout:
+      - name: spawnCount
+        type: 1
+        offset:
+          bucket: 0
+          structure: 1
+          element: 0
+      initialData:
+        data: 0000803f
+      debugName:
+    m_Events:
+    - name: OnPlay
+      playSystems: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000
+      stopSystems:
+      initSystems:
+    - name: OnStop
+      playSystems:
+      stopSystems: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000
+      initSystems:
+    m_InstancingDisabledReason: 0
+    m_RuntimeVersion: 38
+    m_CompilationVersion: 7
+  m_Systems:
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System
+    buffers:
+    - nameId: spawner_output
+      index: 1
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Count
+        index: 78
+      - nameId: Delay
+        index: 79
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: System
+    buffers:
+    - nameId: spawner_output
+      index: 2
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Delay
+        index: 79
+      - nameId: Count
+        index: 80
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (1)
+    buffers:
+    - nameId: spawner_output
+      index: 3
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Delay
+        index: 79
+      - nameId: Count
+        index: 81
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (2)
+    buffers:
+    - nameId: spawner_output
+      index: 4
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Delay
+        index: 79
+      - nameId: Count
+        index: 82
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (3)
+    buffers:
+    - nameId: spawner_output
+      index: 5
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Delay
+        index: 79
+      - nameId: Count
+        index: 81
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn system
+    buffers:
+    - nameId: spawner_output
+      index: 6
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Delay
+        index: 79
+      - nameId: Count
+        index: 83
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (4)
+    buffers:
+    - nameId: spawner_output
+      index: 7
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Delay
+        index: 79
+      - nameId: Count
+        index: 84
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (5)
+    buffers:
+    - nameId: spawner_output
+      index: 8
+    values: []
+    tasks: []
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (6)
+    buffers:
+    - nameId: spawner_output
+      index: 9
+    values: []
+    tasks: []
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (7)
+    buffers:
+    - nameId: spawner_output
+      index: 10
+    values: []
+    tasks: []
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (8)
+    buffers:
+    - nameId: spawner_output
+      index: 11
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Count
+        index: 81
+      - nameId: Delay
+        index: 85
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 0
+    flags: 0
+    capacity: 0
+    layer: 4294967295
+    name: Spawn System (9)
+    buffers:
+    - nameId: spawner_output
+      index: 12
+    values: []
+    tasks:
+    - type: 268435457
+      buffers: []
+      temporaryBuffers: []
+      values:
+      - nameId: _vfx_enabled
+        index: 77
+      - nameId: Count
+        index: 81
+      - nameId: Delay
+        index: 85
+      params: []
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    instanceSplitDescs: []
+  - type: 1
+    flags: 771
+    capacity: 32
+    layer: 0
+    name: body chunks
+    buffers:
+    - nameId: attributeBuffer
+      index: 0
+    - nameId: sourceAttributeBuffer
+      index: 15
+    - nameId: deadList
+      index: 16
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 17
+    - nameId: spawner_input
+      index: 1
+    - nameId: indirectBuffer0_a
+      index: 18
+    - nameId: indirectBuffer1_b
+      index: 19
+    - nameId: indirectBuffer2_c
+      index: 20
+    - nameId: indirectBuffer3_d
+      index: 21
+    - nameId: graphValuesBuffer
+      index: 22
+    - nameId: instancingPrefixSum
+      index: 23
+    - nameId: spawnBuffer
+      index: 24
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: transform_a
+      index: 102
+    - nameId: inverseTranspose_a
+      index: 103
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 143
+    - nameId: uniform_a
+      index: 55
+    - nameId: deltaTime_a
+      index: 112
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 0
+      - nameId: graphValuesBuffer
+        index: 22
+      - nameId: deadList
+        index: 16
+      - nameId: sourceAttributeBuffer
+        index: 15
+      - nameId: spawnBuffer
+        index: 24
+      - nameId: instancingPrefixSum
+        index: 23
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 17
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: f614a35b3d9c6e64ca4d55eaccd98426, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 0
+      - nameId: graphValuesBuffer
+        index: 22
+      - nameId: deadList
+        index: 16
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 17
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 3a16e2ca0cb65ed4fa31ead145bdbb20, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 0
+      - nameId: graphValuesBuffer
+        index: 22
+      - nameId: deadList
+        index: 16
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 17
+      - nameId: outputBuffer0
+        index: 18
+      - nameId: outputBuffer1
+        index: 19
+      - nameId: outputBuffer2
+        index: 20
+      - nameId: outputBuffer3
+        index: 21
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 6b229ac3ff2b5f64082531629510905b, type: 2}
+      instanceSplitIndex: 0
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 0
+      - nameId: graphValuesBuffer
+        index: 22
+      - nameId: indirectBuffer
+        index: 21
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 146
+      - nameId: _ErosionTexture
+        index: 148
+      params:
+      - nameId: subMeshMask
+        index: 91
+      - nameId: mesh
+        index: 94
+      - nameId: sortPriority
+        index: 2
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 21
+      processor: {fileID: 2100000, guid: d90d42f7fb06b8341a52e3c67a04be4e, type: 2}
+      instanceSplitIndex: 1
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 0
+      - nameId: graphValuesBuffer
+        index: 22
+      - nameId: indirectBuffer
+        index: 20
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 146
+      - nameId: _ErosionTexture
+        index: 148
+      params:
+      - nameId: subMeshMask
+        index: 91
+      - nameId: mesh
+        index: 93
+      - nameId: sortPriority
+        index: 2
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 20
+      processor: {fileID: 2100000, guid: d90d42f7fb06b8341a52e3c67a04be4e, type: 2}
+      instanceSplitIndex: 2
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 0
+      - nameId: graphValuesBuffer
+        index: 22
+      - nameId: indirectBuffer
+        index: 19
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 146
+      - nameId: _ErosionTexture
+        index: 148
+      params:
+      - nameId: subMeshMask
+        index: 91
+      - nameId: mesh
+        index: 92
+      - nameId: sortPriority
+        index: 2
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 19
+      processor: {fileID: 2100000, guid: d90d42f7fb06b8341a52e3c67a04be4e, type: 2}
+      instanceSplitIndex: 3
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 0
+      - nameId: graphValuesBuffer
+        index: 22
+      - nameId: indirectBuffer
+        index: 18
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 146
+      - nameId: _ErosionTexture
+        index: 148
+      params:
+      - nameId: mesh
+        index: 90
+      - nameId: subMeshMask
+        index: 91
+      - nameId: sortPriority
+        index: 2
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 18
+      processor: {fileID: 2100000, guid: d90d42f7fb06b8341a52e3c67a04be4e, type: 2}
+      instanceSplitIndex: 4
+    instanceSplitDescs:
+    - values:
+    - values: 5b0000005e000000
+    - values: 5b0000005d000000
+    - values: 5b0000005c000000
+    - values: 5a0000005b000000
+  - type: 1
+    flags: 835
+    capacity: 40
+    layer: 0
+    name: top Chunks
+    buffers:
+    - nameId: attributeBuffer
+      index: 1
+    - nameId: sourceAttributeBuffer
+      index: 25
+    - nameId: deadList
+      index: 26
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 27
+    - nameId: spawner_input
+      index: 2
+    - nameId: indirectBuffer0_aPerCamera
+      index: 28
+    - nameId: indirectBuffer0_c
+      index: 30
+    - nameId: indirectBuffer1_d
+      index: 31
+    - nameId: indirectBuffer2_e
+      index: 32
+    - nameId: indirectBuffer3_f
+      index: 33
+    - nameId: graphValuesBuffer
+      index: 34
+    - nameId: instancingPrefixSum
+      index: 35
+    - nameId: spawnBuffer
+      index: 36
+    values:
+    - nameId: bounds_center
+      index: 86
+    - nameId: bounds_size
+      index: 87
+    - nameId: boundsPadding
+      index: 88
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: transform_a
+      index: 116
+    - nameId: inverseTranspose_a
+      index: 117
+    - nameId: Size_a
+      index: 162
+    - nameId: Size_b
+      index: 143
+    - nameId: _BaseColor_a
+      index: 163
+    - nameId: uniform_a
+      index: 67
+    - nameId: uniform_b
+      index: 68
+    - nameId: _Color_a
+      index: 15
+    - nameId: uniform_c
+      index: 55
+    - nameId: Direction_a
+      index: 118
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: _EmissionPower_a
+      index: 44
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: deadList
+        index: 26
+      - nameId: sourceAttributeBuffer
+        index: 25
+      - nameId: spawnBuffer
+        index: 36
+      - nameId: instancingPrefixSum
+        index: 35
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 27
+      - nameId: attachedStripDataBuffer
+        index: 13
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 86
+      - nameId: bounds_size
+        index: 87
+      - nameId: boundsPadding
+        index: 88
+      processor: {fileID: 7200000, guid: 762fcd927437c904fbfe0e152429c6bd, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: deadList
+        index: 26
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 27
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: eventListOut_a
+        index: 14
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 4c4153c7d003c9c4e95dd88c859e23b5, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 27
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: outputBuffer0
+        index: 28
+      - nameId: sortedIndirectBuffer
+        index: 29
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 1a4fe7598cbe0734f93ab591d75e1702, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 28
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 29
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: deadList
+        index: 26
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 27
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: outputBuffer0
+        index: 30
+      - nameId: outputBuffer1
+        index: 31
+      - nameId: outputBuffer2
+        index: 32
+      - nameId: outputBuffer3
+        index: 33
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: cb58f687cf7f1ac489b0e0133a73250e, type: 2}
+      instanceSplitIndex: 0
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: indirectBuffer
+        index: 29
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 164
+      params:
+      - nameId: mesh
+        index: 96
+      - nameId: subMeshMask
+        index: 91
+      - nameId: sortPriority
+        index: 6
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 28
+      processor: {fileID: 2100000, guid: 09720f5ddc847604b919609fff361241, type: 2}
+      instanceSplitIndex: 1
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: indirectBuffer
+        index: 33
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 166
+      - nameId: _ErosionTexture
+        index: 167
+      params:
+      - nameId: subMeshMask
+        index: 91
+      - nameId: mesh
+        index: 100
+      - nameId: sortPriority
+        index: 7
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 33
+      processor: {fileID: 2100000, guid: 6a51bf730aaa9be4d8b79f8d07bef799, type: 2}
+      instanceSplitIndex: 2
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: indirectBuffer
+        index: 32
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 166
+      - nameId: _ErosionTexture
+        index: 167
+      params:
+      - nameId: subMeshMask
+        index: 91
+      - nameId: mesh
+        index: 99
+      - nameId: sortPriority
+        index: 7
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 32
+      processor: {fileID: 2100000, guid: 6a51bf730aaa9be4d8b79f8d07bef799, type: 2}
+      instanceSplitIndex: 3
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: indirectBuffer
+        index: 31
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 166
+      - nameId: _ErosionTexture
+        index: 167
+      params:
+      - nameId: subMeshMask
+        index: 91
+      - nameId: mesh
+        index: 98
+      - nameId: sortPriority
+        index: 7
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 31
+      processor: {fileID: 2100000, guid: 6a51bf730aaa9be4d8b79f8d07bef799, type: 2}
+      instanceSplitIndex: 4
+    - type: 1073741828
+      buffers:
+      - nameId: attributeBuffer
+        index: 1
+      - nameId: graphValuesBuffer
+        index: 34
+      - nameId: attachedStripDataBuffer
+        index: 13
+      - nameId: indirectBuffer
+        index: 30
+      temporaryBuffers: []
+      values:
+      - nameId: _Texture
+        index: 166
+      - nameId: _ErosionTexture
+        index: 167
+      params:
+      - nameId: mesh
+        index: 97
+      - nameId: subMeshMask
+        index: 91
+      - nameId: sortPriority
+        index: 7
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 30
+      processor: {fileID: 2100000, guid: 6a51bf730aaa9be4d8b79f8d07bef799, type: 2}
+      instanceSplitIndex: 5
+    instanceSplitDescs:
+    - values:
+    - values: 5b00000060000000
+    - values: 5b00000064000000
+    - values: 5b00000063000000
+    - values: 5b00000062000000
+    - values: 5b00000061000000
+  - type: 1
+    flags: 771
+    capacity: 2
+    layer: 0
+    name: Growing Circle
+    buffers:
+    - nameId: attributeBuffer
+      index: 2
+    - nameId: sourceAttributeBuffer
+      index: 37
+    - nameId: deadList
+      index: 38
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 39
+    - nameId: spawner_input
+      index: 3
+    - nameId: indirectBuffer0_aPerCamera
+      index: 40
+    - nameId: graphValuesBuffer
+      index: 42
+    - nameId: instancingPrefixSum
+      index: 43
+    - nameId: spawnBuffer
+      index: 44
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 138
+    - nameId: _Color_a
+      index: 125
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: Color_a
+      index: 139
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 2
+      - nameId: graphValuesBuffer
+        index: 42
+      - nameId: deadList
+        index: 38
+      - nameId: sourceAttributeBuffer
+        index: 37
+      - nameId: spawnBuffer
+        index: 44
+      - nameId: instancingPrefixSum
+        index: 43
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 39
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: e41f1bd7cec7fdd4f9830f472f0529dc, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 2
+      - nameId: graphValuesBuffer
+        index: 42
+      - nameId: deadList
+        index: 38
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 39
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 6700ffe8594d11f4882c56d51c632c9c, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 2
+      - nameId: graphValuesBuffer
+        index: 42
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 39
+      - nameId: outputBuffer0
+        index: 40
+      - nameId: sortedIndirectBuffer
+        index: 41
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 6061dd7b3dc17054c84d0625cda54957, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 40
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 41
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 2
+      - nameId: graphValuesBuffer
+        index: 42
+      - nameId: indirectBuffer
+        index: 41
+      - nameId: deadList
+        index: 38
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 140
+      params:
+      - nameId: sortPriority
+        index: 4
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 40
+      processor: {fileID: 2100000, guid: e57aa2f6e47a16741bf502ca56744f06, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 12
+    layer: 0
+    name: Smoke
+    buffers:
+    - nameId: attributeBuffer
+      index: 3
+    - nameId: sourceAttributeBuffer
+      index: 45
+    - nameId: deadList
+      index: 46
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 47
+    - nameId: spawner_input
+      index: 4
+    - nameId: indirectBuffer0_aPerCamera
+      index: 48
+    - nameId: graphValuesBuffer
+      index: 50
+    - nameId: instancingPrefixSum
+      index: 51
+    - nameId: spawnBuffer
+      index: 52
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: transform_a
+      index: 133
+    - nameId: inverseTranspose_a
+      index: 103
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 135
+    - nameId: _Color_a
+      index: 15
+    - nameId: uniform_a
+      index: 28
+    - nameId: deltaTime_a
+      index: 112
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 3
+      - nameId: graphValuesBuffer
+        index: 50
+      - nameId: deadList
+        index: 46
+      - nameId: sourceAttributeBuffer
+        index: 45
+      - nameId: spawnBuffer
+        index: 52
+      - nameId: instancingPrefixSum
+        index: 51
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 47
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: ca288d3786c65f64191953931cc7731d, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 3
+      - nameId: graphValuesBuffer
+        index: 50
+      - nameId: deadList
+        index: 46
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 47
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 1de4c94c32e336744b4c715d199b29d1, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 3
+      - nameId: graphValuesBuffer
+        index: 50
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 47
+      - nameId: outputBuffer0
+        index: 48
+      - nameId: sortedIndirectBuffer
+        index: 49
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: f6c9f93d7bd95df429be2e6b9c3160f8, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 48
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 49
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 3
+      - nameId: graphValuesBuffer
+        index: 50
+      - nameId: indirectBuffer
+        index: 49
+      - nameId: deadList
+        index: 46
+      temporaryBuffers: []
+      values:
+      - nameId: _SmokeTexture
+        index: 136
+      - nameId: _FlipbookTexture
+        index: 137
+      params:
+      - nameId: sortPriority
+        index: 3
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 48
+      processor: {fileID: 2100000, guid: eef1a8a27c1a20649b3f42a242bfca73, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 2
+    layer: 0
+    name: Growing Circle (1)
+    buffers:
+    - nameId: attributeBuffer
+      index: 4
+    - nameId: sourceAttributeBuffer
+      index: 53
+    - nameId: deadList
+      index: 54
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 55
+    - nameId: spawner_input
+      index: 5
+    - nameId: indirectBuffer0_aPerCamera
+      index: 56
+    - nameId: graphValuesBuffer
+      index: 58
+    - nameId: instancingPrefixSum
+      index: 59
+    - nameId: spawnBuffer
+      index: 60
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 55
+    - nameId: _Color_a
+      index: 125
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: Color_a
+      index: 141
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 4
+      - nameId: graphValuesBuffer
+        index: 58
+      - nameId: deadList
+        index: 54
+      - nameId: sourceAttributeBuffer
+        index: 53
+      - nameId: spawnBuffer
+        index: 60
+      - nameId: instancingPrefixSum
+        index: 59
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 55
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: d234aa6f1de9a7348ab98fbbd24ad5f3, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 4
+      - nameId: graphValuesBuffer
+        index: 58
+      - nameId: deadList
+        index: 54
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 55
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: d781ecd541b5d074686a4d6829691fb2, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 4
+      - nameId: graphValuesBuffer
+        index: 58
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 55
+      - nameId: outputBuffer0
+        index: 56
+      - nameId: sortedIndirectBuffer
+        index: 57
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: b958b19a09add61499a41ce237939304, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 56
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 57
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 4
+      - nameId: graphValuesBuffer
+        index: 58
+      - nameId: indirectBuffer
+        index: 57
+      - nameId: deadList
+        index: 54
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 142
+      params:
+      - nameId: sortPriority
+        index: 5
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 56
+      processor: {fileID: 2100000, guid: 96d8bf11ceee270479fc00a57e81326b, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 128
+    layer: 0
+    name: COINS
+    buffers:
+    - nameId: attributeBuffer
+      index: 5
+    - nameId: sourceAttributeBuffer
+      index: 61
+    - nameId: deadList
+      index: 62
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 63
+    - nameId: spawner_input
+      index: 6
+    - nameId: indirectBuffer0
+      index: 64
+    - nameId: graphValuesBuffer
+      index: 65
+    - nameId: instancingPrefixSum
+      index: 66
+    - nameId: spawnBuffer
+      index: 67
+    - nameId: sortBufferA
+      index: 68
+    - nameId: sortBufferB
+      index: 69
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 95
+    - nameId: boundsPadding
+      index: 88
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: transform_a
+      index: 150
+    - nameId: inverseTranspose_a
+      index: 151
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 168
+    - nameId: Force_a
+      index: 156
+    - nameId: _Lifetime_a
+      index: 101
+    - nameId: _Color_a
+      index: 169
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: uniform_a
+      index: 22
+    - nameId: uniform_b
+      index: 6
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 5
+      - nameId: graphValuesBuffer
+        index: 65
+      - nameId: deadList
+        index: 62
+      - nameId: sourceAttributeBuffer
+        index: 61
+      - nameId: spawnBuffer
+        index: 67
+      - nameId: instancingPrefixSum
+        index: 66
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 63
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: bounds_size
+        index: 95
+      - nameId: boundsPadding
+        index: 88
+      processor: {fileID: 7200000, guid: f22b7967ffd77a54b9500b5c8980d073, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 5
+      - nameId: graphValuesBuffer
+        index: 65
+      - nameId: deadList
+        index: 62
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 63
+      - nameId: indirectBuffer
+        index: 64
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: c23264d458cef2247849b32e5c0dbf80, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306373
+      buffers:
+      - nameId: attributeBuffer
+        index: 5
+      - nameId: graphValuesBuffer
+        index: 65
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 63
+      - nameId: inputBuffer
+        index: 64
+      - nameId: outputBuffer
+        index: 68
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 1
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 7200000, guid: aaf2ec705a831f74693c49847287a870, type: 2}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 5
+      - nameId: graphValuesBuffer
+        index: 65
+      - nameId: indirectBuffer
+        index: 64
+      - nameId: deadList
+        index: 62
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 175
+      params:
+      - nameId: sortPriority
+        index: 9
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 64
+      processor: {fileID: 2100000, guid: 1bf570c5f5156354fb6437fa82b3553b, type: 2}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 5
+      - nameId: graphValuesBuffer
+        index: 65
+      - nameId: indirectBuffer
+        index: 64
+      - nameId: deadList
+        index: 62
+      temporaryBuffers: []
+      values:
+      - nameId: baseColorMap
+        index: 174
+      params:
+      - nameId: sortPriority
+        index: 10
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 64
+      processor: {fileID: 2100000, guid: 90a69d1cbe8ab53489ad35b1a05b0456, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 64
+    layer: 0
+    name: bubbles
+    buffers:
+    - nameId: attributeBuffer
+      index: 6
+    - nameId: sourceAttributeBuffer
+      index: 70
+    - nameId: deadList
+      index: 71
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 72
+    - nameId: spawner_input
+      index: 7
+    - nameId: indirectBuffer0
+      index: 73
+    - nameId: graphValuesBuffer
+      index: 74
+    - nameId: instancingPrefixSum
+      index: 75
+    - nameId: spawnBuffer
+      index: 76
+    - nameId: sortBufferA
+      index: 77
+    - nameId: sortBufferB
+      index: 78
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: transform_a
+      index: 157
+    - nameId: inverseTranspose_a
+      index: 103
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 168
+    - nameId: _Color_a
+      index: 169
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: uniform_a
+      index: 22
+    - nameId: uniform_b
+      index: 6
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 6
+      - nameId: graphValuesBuffer
+        index: 74
+      - nameId: deadList
+        index: 71
+      - nameId: sourceAttributeBuffer
+        index: 70
+      - nameId: spawnBuffer
+        index: 76
+      - nameId: instancingPrefixSum
+        index: 75
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 72
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: d3b1bc094a7f69e45abc22f5f65838ae, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 6
+      - nameId: graphValuesBuffer
+        index: 74
+      - nameId: deadList
+        index: 71
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 72
+      - nameId: indirectBuffer
+        index: 73
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 356aae35bcce49b4583b63b565226818, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306373
+      buffers:
+      - nameId: attributeBuffer
+        index: 6
+      - nameId: graphValuesBuffer
+        index: 74
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 72
+      - nameId: inputBuffer
+        index: 73
+      - nameId: outputBuffer
+        index: 77
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 1
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 7200000, guid: 9ca8bb43f9a46dc42a628fa001694da0, type: 2}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 6
+      - nameId: graphValuesBuffer
+        index: 74
+      - nameId: indirectBuffer
+        index: 73
+      - nameId: deadList
+        index: 71
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 170
+      params:
+      - nameId: sortPriority
+        index: 8
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 73
+      processor: {fileID: 2100000, guid: 41ca1d8330aa1d547bb7f28d55fe8058, type: 2}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 6
+      - nameId: graphValuesBuffer
+        index: 74
+      - nameId: indirectBuffer
+        index: 73
+      - nameId: deadList
+        index: 71
+      temporaryBuffers: []
+      values:
+      - nameId: baseColorMap
+        index: 176
+      params:
+      - nameId: sortPriority
+        index: 11
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectIndex
+        index: 73
+      processor: {fileID: 2100000, guid: 6a8de42ada0d8a44abf9776b69390ee9, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 200
+    layer: 0
+    name: particles radius ring
+    buffers:
+    - nameId: attributeBuffer
+      index: 7
+    - nameId: sourceAttributeBuffer
+      index: 79
+    - nameId: deadList
+      index: 80
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 81
+    - nameId: spawner_input
+      index: 8
+    - nameId: indirectBuffer0_aPerCamera
+      index: 82
+    - nameId: graphValuesBuffer
+      index: 84
+    - nameId: instancingPrefixSum
+      index: 85
+    - nameId: spawnBuffer
+      index: 86
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: transform_a
+      index: 178
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 168
+    - nameId: uniform_a
+      index: 22
+    - nameId: rNorm_a
+      index: 177
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: uniform_b
+      index: 6
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 7
+      - nameId: graphValuesBuffer
+        index: 84
+      - nameId: deadList
+        index: 80
+      - nameId: sourceAttributeBuffer
+        index: 79
+      - nameId: spawnBuffer
+        index: 86
+      - nameId: instancingPrefixSum
+        index: 85
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 81
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: 2fad6e2420285f34f8873e5a81b48e32, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 7
+      - nameId: graphValuesBuffer
+        index: 84
+      - nameId: deadList
+        index: 80
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 81
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 94e9f9827fe447247aecb83e5974eaf2, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 7
+      - nameId: graphValuesBuffer
+        index: 84
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 81
+      - nameId: outputBuffer0
+        index: 82
+      - nameId: sortedIndirectBuffer
+        index: 83
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: fac350c0de656db4b904e29601b30e90, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 82
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 83
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 7
+      - nameId: graphValuesBuffer
+        index: 84
+      - nameId: indirectBuffer
+        index: 83
+      - nameId: deadList
+        index: 80
+      temporaryBuffers: []
+      values:
+      - nameId: baseColorMap
+        index: 181
+      params:
+      - nameId: sortPriority
+        index: 12
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 82
+      processor: {fileID: 2100000, guid: cb25e399edf81b448ad046e35da177db, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 200
+    layer: 0
+    name: ring outburst
+    buffers:
+    - nameId: attributeBuffer
+      index: 8
+    - nameId: sourceAttributeBuffer
+      index: 87
+    - nameId: deadList
+      index: 88
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 89
+    - nameId: spawner_input
+      index: 9
+    - nameId: indirectBuffer0_aPerCamera
+      index: 90
+    - nameId: graphValuesBuffer
+      index: 92
+    - nameId: instancingPrefixSum
+      index: 93
+    - nameId: spawnBuffer
+      index: 94
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: transform_a
+      index: 182
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Size_a
+      index: 168
+    - nameId: uniform_a
+      index: 22
+    - nameId: rNorm_a
+      index: 177
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: uniform_b
+      index: 6
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 8
+      - nameId: graphValuesBuffer
+        index: 92
+      - nameId: deadList
+        index: 88
+      - nameId: sourceAttributeBuffer
+        index: 87
+      - nameId: spawnBuffer
+        index: 94
+      - nameId: instancingPrefixSum
+        index: 93
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 89
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: 1dbc2f88a99f8ba4e820e1fb28d88ebb, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 8
+      - nameId: graphValuesBuffer
+        index: 92
+      - nameId: deadList
+        index: 88
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 89
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: a69dbd3e4d8b555449efc4665a266bc7, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 8
+      - nameId: graphValuesBuffer
+        index: 92
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 89
+      - nameId: outputBuffer0
+        index: 90
+      - nameId: sortedIndirectBuffer
+        index: 91
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 602af66eee767574bb9aa2ee333b9367, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 90
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 91
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 8
+      - nameId: graphValuesBuffer
+        index: 92
+      - nameId: indirectBuffer
+        index: 91
+      - nameId: deadList
+        index: 88
+      temporaryBuffers: []
+      values:
+      - nameId: baseColorMap
+        index: 183
+      params:
+      - nameId: sortPriority
+        index: 13
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 90
+      processor: {fileID: 2100000, guid: b3bed6ae7670df846b22e620ef0bd250, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 64
+    layer: 0
+    name: ground cracks
+    buffers:
+    - nameId: attributeBuffer
+      index: 9
+    - nameId: sourceAttributeBuffer
+      index: 95
+    - nameId: deadList
+      index: 96
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 97
+    - nameId: spawner_input
+      index: 10
+    - nameId: indirectBuffer0_aPerCamera
+      index: 98
+    - nameId: graphValuesBuffer
+      index: 100
+    - nameId: instancingPrefixSum
+      index: 101
+    - nameId: spawnBuffer
+      index: 102
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Color_a
+      index: 22
+    - nameId: _Size_a
+      index: 186
+    - nameId: deltaTime_a
+      index: 112
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 9
+      - nameId: graphValuesBuffer
+        index: 100
+      - nameId: deadList
+        index: 96
+      - nameId: sourceAttributeBuffer
+        index: 95
+      - nameId: spawnBuffer
+        index: 102
+      - nameId: instancingPrefixSum
+        index: 101
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 97
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: f81e192b3c4fcdd48be4b2dc48624cb6, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 9
+      - nameId: graphValuesBuffer
+        index: 100
+      - nameId: deadList
+        index: 96
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 97
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 9bd7e04f1f7748240ab5a437b6b2ed6f, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 9
+      - nameId: graphValuesBuffer
+        index: 100
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 97
+      - nameId: outputBuffer0
+        index: 98
+      - nameId: sortedIndirectBuffer
+        index: 99
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 465182dae820c5b488f5794a9a6841c9, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 98
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 99
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 9
+      - nameId: graphValuesBuffer
+        index: 100
+      - nameId: indirectBuffer
+        index: 99
+      - nameId: deadList
+        index: 96
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 188
+      params:
+      - nameId: sortPriority
+        index: 1
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 98
+      processor: {fileID: 2100000, guid: e43125147522d1a44a9e049ae9541aa8, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 64
+    layer: 0
+    name: ground circle
+    buffers:
+    - nameId: attributeBuffer
+      index: 10
+    - nameId: sourceAttributeBuffer
+      index: 103
+    - nameId: deadList
+      index: 104
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 105
+    - nameId: spawner_input
+      index: 11
+    - nameId: indirectBuffer0_aPerCamera
+      index: 106
+    - nameId: graphValuesBuffer
+      index: 108
+    - nameId: instancingPrefixSum
+      index: 109
+    - nameId: spawnBuffer
+      index: 110
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Color_a
+      index: 22
+    - nameId: _Size_a
+      index: 186
+    - nameId: deltaTime_a
+      index: 112
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 10
+      - nameId: graphValuesBuffer
+        index: 108
+      - nameId: deadList
+        index: 104
+      - nameId: sourceAttributeBuffer
+        index: 103
+      - nameId: spawnBuffer
+        index: 110
+      - nameId: instancingPrefixSum
+        index: 109
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 105
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: 19371ac4aea636449b0a28c31108b29f, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 10
+      - nameId: graphValuesBuffer
+        index: 108
+      - nameId: deadList
+        index: 104
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 105
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 9af56175c9e2f6547a976a1d8089e903, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 10
+      - nameId: graphValuesBuffer
+        index: 108
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 105
+      - nameId: outputBuffer0
+        index: 106
+      - nameId: sortedIndirectBuffer
+        index: 107
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 8b0be5b333c17924cb50776de67e7d79, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 106
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 107
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 10
+      - nameId: graphValuesBuffer
+        index: 108
+      - nameId: indirectBuffer
+        index: 107
+      - nameId: deadList
+        index: 104
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 189
+      params:
+      - nameId: sortPriority
+        index: 1
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 106
+      processor: {fileID: 2100000, guid: 6b9030ceb3659a44c9b3cf63cca24dc7, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 771
+    capacity: 64
+    layer: 0
+    name: radius outline
+    buffers:
+    - nameId: attributeBuffer
+      index: 11
+    - nameId: sourceAttributeBuffer
+      index: 111
+    - nameId: deadList
+      index: 112
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 113
+    - nameId: spawner_input
+      index: 12
+    - nameId: indirectBuffer0_aPerCamera
+      index: 114
+    - nameId: graphValuesBuffer
+      index: 116
+    - nameId: instancingPrefixSum
+      index: 117
+    - nameId: spawnBuffer
+      index: 118
+    values:
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 8
+    - nameId: boundsPadding
+      index: 7
+    - nameId: graphValuesOffset
+      index: 4
+    - nameId: localToWorld_a
+      index: 17
+    - nameId: worldToLocal_a
+      index: 60
+    - nameId: Alpha_a
+      index: 190
+    - nameId: Color_a
+      index: 22
+    - nameId: _Size_a
+      index: 186
+    - nameId: deltaTime_a
+      index: 112
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 11
+      - nameId: graphValuesBuffer
+        index: 116
+      - nameId: deadList
+        index: 112
+      - nameId: sourceAttributeBuffer
+        index: 111
+      - nameId: spawnBuffer
+        index: 118
+      - nameId: instancingPrefixSum
+        index: 117
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 113
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: boundsPadding
+        index: 7
+      - nameId: bounds_size
+        index: 8
+      processor: {fileID: 7200000, guid: fe61cb9dfd11cb44799f7d2762697a55, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 11
+      - nameId: graphValuesBuffer
+        index: 116
+      - nameId: deadList
+        index: 112
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 113
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 8ef09298580a0e64b99aa732e0d2da10, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 11
+      - nameId: graphValuesBuffer
+        index: 116
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 113
+      - nameId: outputBuffer0
+        index: 114
+      - nameId: sortedIndirectBuffer
+        index: 115
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: 8f6b826719ffb84458e1fc26e1ba3a32, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 114
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 115
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 11
+      - nameId: graphValuesBuffer
+        index: 116
+      - nameId: indirectBuffer
+        index: 115
+      - nameId: deadList
+        index: 112
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 191
+      params:
+      - nameId: sortPriority
+        index: 1
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: indirectIndex
+        index: 114
+      processor: {fileID: 2100000, guid: bef9246f8a787694e81b080ba7d2f0a3, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  - type: 1
+    flags: 847
+    capacity: 1600
+    layer: 1
+    name: top Chunks Strip
+    buffers:
+    - nameId: attributeBuffer
+      index: 12
+    - nameId: sourceAttributeBuffer
+      index: 1
+    - nameId: eventList
+      index: 14
+    - nameId: stripDataBuffer
+      index: 13
+    - nameId: instancingIndirectAndActiveIndirect
+      index: 119
+    - nameId: indirectBuffer0_aPerCamera
+      index: 120
+    - nameId: graphValuesBuffer
+      index: 122
+    values:
+    - nameId: parentSystemIndex
+      index: 13
+    - nameId: stripCount
+      index: 16
+    - nameId: particlePerStripCount
+      index: 100
+    - nameId: bounds_center
+      index: 7
+    - nameId: bounds_size
+      index: 89
+    - nameId: boundsPadding
+      index: 88
+    - nameId: graphValuesOffset
+      index: 7
+    - nameId: Size_a
+      index: 127
+    - nameId: _Color_a
+      index: 125
+    - nameId: deltaTime_a
+      index: 112
+    - nameId: Color_a
+      index: 128
+    tasks:
+    - type: 536870912
+      buffers:
+      - nameId: attributeBuffer
+        index: 12
+      - nameId: graphValuesBuffer
+        index: 122
+      - nameId: eventList
+        index: 14
+      - nameId: sourceAttributeBuffer
+        index: 1
+      - nameId: stripDataBuffer
+        index: 13
+      - nameId: instancingPrefixSum
+        index: 14
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 119
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: bounds_center
+        index: 7
+      - nameId: bounds_size
+        index: 89
+      - nameId: boundsPadding
+        index: 88
+      processor: {fileID: 7200000, guid: d13bebc1db4b923478e09fa9fbb542cc, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306368
+      buffers:
+      - nameId: attributeBuffer
+        index: 12
+      - nameId: graphValuesBuffer
+        index: 122
+      - nameId: stripDataBuffer
+        index: 13
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 119
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: d6d2c646f52119648b73bcef6e7988ce, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306370
+      buffers:
+      - nameId: attributeBuffer
+        index: 12
+      - nameId: graphValuesBuffer
+        index: 122
+      - nameId: stripDataBuffer
+        index: 13
+      - nameId: instancingIndirectAndActiveIndirect
+        index: 119
+      - nameId: outputBuffer0
+        index: 120
+      - nameId: sortedIndirectBuffer
+        index: 121
+      temporaryBuffers: []
+      values: []
+      params: []
+      processor: {fileID: 7200000, guid: d2f9cf54fd5e3ea45b6b4216f2be8f79, type: 2}
+      instanceSplitIndex: 0
+    - type: 805306372
+      buffers:
+      - nameId: srcBuffer
+        index: 120
+      - nameId: scratchBuffer
+        index: -1
+      - nameId: dstBuffer
+        index: 121
+      temporaryBuffers: []
+      values: []
+      params:
+      - nameId: globalSort
+        index: 0
+      - nameId: isPerCameraSort
+        index: 1
+      processor: {fileID: 0}
+      instanceSplitIndex: 0
+    - type: 1073741826
+      buffers:
+      - nameId: attributeBuffer
+        index: 12
+      - nameId: graphValuesBuffer
+        index: 122
+      - nameId: stripDataBuffer
+        index: 13
+      - nameId: indirectBuffer
+        index: 121
+      temporaryBuffers: []
+      values:
+      - nameId: mainTexture
+        index: 129
+      params:
+      - nameId: sortPriority
+        index: 0
+      - nameId: indirectDraw
+        index: 1
+      - nameId: indirectPerCamera
+        index: 1
+      - nameId: strips
+        index: 1
+      - nameId: indirectIndex
+        index: 120
+      processor: {fileID: 2100000, guid: 846f0ae37ad9c3a41b8fa4ac1ea95f5f, type: 2}
+      instanceSplitIndex: 0
+    instanceSplitDescs:
+    - values:
+  m_RendererSettings:
+    motionVectorGenerationMode: 0
+    shadowCastingMode: 0
+    rayTracingMode: 0
+    receiveShadows: 0
+    reflectionProbeUsage: 0
+    lightProbeUsage: 0
+  m_CullingFlags: 0

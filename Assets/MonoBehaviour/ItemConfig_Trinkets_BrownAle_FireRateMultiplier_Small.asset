@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Trinkets_BrownAle_FireRateMultiplier_Small
+  m_EditorClassIdentifier:
+  itemName: Brown Ale
+  bonuses:
+  - type: 108
+    amount: 5
+  type: 2
+  requirement: 0
+  color: {r: 0.7830189, g: 0.5355987, b: 0.114498034, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: d5e810b45b78df54c9214d45337bff72, type: 2}
+  mesh: {fileID: 4300000, guid: 3a2388e391366094989a5bd5da60ba4b, type: 2}
+  meshOffset: {x: 0.58, y: -0.25, z: 0.52}
+  meshRotation: {x: -36.5, y: 58.23, z: 12.6}
+  material: {fileID: 2100000, guid: a57033667f0d7524995b4b4953e46ee6, type: 2}
+  mask: {fileID: 0}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: trinket_fireratemultipliersmall
+  soundName: Collect_Potion
+  putDownSoundName: PutDown_Flesh
+  requiredTrivia:
+  price: 1000
+  sellPrice: 500
+  currency: 0
+  offeringAmount: 2
+  hash: 0

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_UI_Book_Draw_Fast
+  m_EditorClassIdentifier:
+  soundName: Draw_Fast
+  clips:
+  - {fileID: 8300000, guid: 84e75d15460579e4bba5d05ff87df4aa, type: 3}
+  - {fileID: 8300000, guid: 99b10a0e7d3d16844a2069e4d8dd534b, type: 3}
+  minVolume: 0.4
+  maxVolume: 0.4
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0

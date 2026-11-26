@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Step
+  m_EditorClassIdentifier:
+  soundName: Step
+  clips:
+  - {fileID: 8300000, guid: 6e6f52833676d1d4aa1b1bcd32b1efe9, type: 3}
+  - {fileID: 8300000, guid: 218f4597ff5ef3d45a87d36b3e82fc73, type: 3}
+  - {fileID: 8300000, guid: 1fc5f058450b5f84289531b9e472ef99, type: 3}
+  - {fileID: 8300000, guid: 6060013f46cf5894e874a5f07ced413c, type: 3}
+  - {fileID: 8300000, guid: 0c96e8dc50e38114288d40051218b2c6, type: 3}
+  - {fileID: 8300000, guid: 5c9db0fb1b5493e45a7cddcd78a537be, type: 3}
+  - {fileID: 8300000, guid: 5c072dc305ac402438a9e0ae3ecbc4b3, type: 3}
+  minVolume: 0.076
+  maxVolume: 0.097
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0

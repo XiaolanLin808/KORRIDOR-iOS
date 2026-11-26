@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Trinkets_ThickNail_HighHPDamage
+  m_EditorClassIdentifier:
+  itemName: Thick Nail
+  bonuses:
+  - type: 23
+    amount: 50
+  - type: 39
+    amount: -10
+  type: 2
+  requirement: 0
+  color: {r: 0.7830189, g: 0.5355987, b: 0.114498034, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: ee27cd2e71f366549990681051520315, type: 2}
+  mesh: {fileID: 4300000, guid: e3492dbea30892e489a0ccafa5b71465, type: 2}
+  meshOffset: {x: 0.79, y: 0.25, z: -0.05}
+  meshRotation: {x: 0, y: 0, z: 90.4}
+  material: {fileID: 2100000, guid: 8e0673b3592fabb478c79e1322a4481b, type: 2}
+  mask: {fileID: 0}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: trinket_highhpdamage
+  soundName: NailHit
+  putDownSoundName:
+  requiredTrivia: B11
+  price: 0
+  sellPrice: 0
+  currency: 1
+  offeringAmount: 1
+  hash: 0

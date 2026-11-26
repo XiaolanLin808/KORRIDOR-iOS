@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_TrollExplosion_Fire
+  m_EditorClassIdentifier:
+  soundName: TrollExplosion_Fire
+  clips:
+  - {fileID: 8300000, guid: 11ac15d3c47d60f41aca26324b808115, type: 3}
+  - {fileID: 8300000, guid: c92955eaad0634448846c9710daaa088, type: 3}
+  - {fileID: 8300000, guid: 409ecddb7ed8406459093ba5ac31687f, type: 3}
+  - {fileID: 8300000, guid: 3f52814fb036ecf4dbe13d34d42228f3, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 0.798
+  maxPitch: 1.178
+  spatialBlend: 0.5
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.5

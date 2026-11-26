@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eab7bdc8c947e3c641bc66dd61a5a821, type: 3}
+  m_Name: PlayerSettings
+  m_EditorClassIdentifier:
+  baseSpeed: 4
+  weightSpeedDividerFactor: 0.085
+  baseHP: 600
+  baseHP_tutorial: 300
+  baseRegen: 12
+  baseRegen_tutorial: 8
+  baseDamage: 6
+  basePierce: 0
+  baseReloadTime: 0.2
+  baseReloadSpeed: 1
+  baseBulletSpeed: 40
+  baseBulletNoise: 0.02
+  baseBulletSize: 0.48
+  bulletSizeDamageMultiplier: 0.013
+  holyBulletSizeBonus: 0.7
+  silverBulletSizeBonus: 0.33
+  bulletMaterial_basic: {fileID: 2100000, guid: 812ca3a5e96ce434cb85ec4eb00d9bbe, type: 2}
+  bulletMaterial_fire: {fileID: 2100000, guid: baa5f045981e0694bace433b00213884, type: 2}
+  bulletMaterial_holy: {fileID: 2100000, guid: bb197a8872cc78242ada7b8bf11682b1, type: 2}
+  bulletMaterial_silver: {fileID: 2100000, guid: e71d5624a6251f047bb0d0e1fcdd58be, type: 2}
+  bulletMaterial_holySilver: {fileID: 2100000, guid: fafff80824ce65a41bc5dc37f228119b, type: 2}
+  bulletMaterial_aura: {fileID: 2100000, guid: 7bad2f9eea35beb4ca362a0e646fe4ab, type: 2}
+  bulletMaterial_auraBullet: {fileID: 2100000, guid: 0a924ee4a18a33d409317f3d0949047a, type: 2}
+  bulletMaterial_aura_fire: {fileID: 2100000, guid: cbbcb7a79c4bcc143bf7d973a5d65874, type: 2}
+  bulletMaterial_auraBullet_fire: {fileID: 2100000, guid: 4405b7fb964d40d40a118816ded4b4e9, type: 2}
+  bulletMaterial_shadow: {fileID: 2100000, guid: da0216131caab1c439953b609a13f897, type: 2}
+  baseSideCannonSpread: 66
+  baseSideCannonMultiplier: 0.5
+  minCannonSpread: -3
+  baseHolyCooldown: 13
+  baseHolyDuration: 3
+  baseRerollCost: 250
+  baseBloodlustDuration: 1.2
+  baseBloodlustRange: 3.2
+  baseBloodbileSlow: 25
+  bloodBatRange: 30
+  baseHPPerMark: 10
+  bulletTemplate: {fileID: 1709254077376921, guid: 5a6498a208cbe2c4fb8725125748a1fa, type: 2}
+  bulletBound: 50
+  gunRadius: 0.08
+  gunShakeStrength: 0.02
+  gunShakeDuration: 0.08
+  impactShakeStrength: 0.06
+  impactShakeDuration: 0.1
+  percentHealthOffset: {x: -0.3, y: -0.3}
+  maxDamageFeedbackOffset: 0.3
+  baseBurstDelay: 0.066
+  auraCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3.0798993
+      outSlope: 3.0798993
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.02010451
+      value: 0.061919868
+      inSlope: 4.9304347
+      outSlope: 4.9304347
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.046176866
+      value: 0.712988
+      inSlope: 1.9742111
+      outSlope: 1.9742111
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.7957889
+      outWeight: 0.10436178
+    - serializedVersion: 3
+      time: 0.65746766
+      value: 1.0193719
+      inSlope: -0.62506163
+      outSlope: -0.62506163
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1736062
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.8995438
+      value: 0.62225217
+      inSlope: -1.9598728
+      outSlope: -1.9598728
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -2.8669763
+      outSlope: -2.8669763
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.07488936
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  tutorialReloadSpeedBonus: 1.3
+  tutorialRegenBonus: 1
+  epiphanyDuration: 14.7
+  epiphanyBonusRegenPerEpiphany:
+  - 12
+  - 16
+  - 20
+  - 24
+  - 28
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  epiphanyHolyCooldownReductionPerStage:
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  - 3
+  bossBonusRegen: 3
+  bossBonusFireRate: 3.5
+  bossBonusHolyCooldownReduction: 0.5
+  highHPThreshold: 0.9
+  lowHPThreshold: 0.4
+  maxHoldFireMultiplier: 1.8
+  holyBashRange: 15
+  holyBashWidth: 1.2
+  holyBashDelay: 0.75
+  damoclesRange: 44
+  baseDamoclesMultiplier: 0.4
+  killZoneDamageThreshold: 50

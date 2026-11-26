@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Collect_Mark
+  m_EditorClassIdentifier:
+  soundName: Collect_Mark
+  clips:
+  - {fileID: 8300000, guid: 8284d7ea008367746963ed324346a7b5, type: 3}
+  - {fileID: 8300000, guid: 5767cb390b6edd447a12750e6685efb8, type: 3}
+  - {fileID: 8300000, guid: 8c360999f76532341a491f9a6162c6d6, type: 3}
+  - {fileID: 8300000, guid: 2772b4dd90dd84048a3f8e983ac975e7, type: 3}
+  - {fileID: 8300000, guid: a67ef5ab4b2e16a498b7d2496484dbe4, type: 3}
+  - {fileID: 8300000, guid: 386039bf7a622864ebba9790c69cbad1, type: 3}
+  - {fileID: 8300000, guid: 745def7718263ed46b2b74abd2278196, type: 3}
+  - {fileID: 8300000, guid: 9c099f2b265b3d343a405e8ca2f6341d, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 0.806
+  maxPitch: 1
+  spatialBlend: 0.605
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.5

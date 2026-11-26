@@ -1,0 +1,338 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 724f7420f42f4085981c9dd981577f8c, type: 3}
+  m_Name: LevelConfig_C_Toulouse
+  m_EditorClassIdentifier:
+  levelID: C
+  levelName: Moat of Toulouse
+  bossName: Simon and Amaury
+  baseAcceleration: 1.1
+  music: {fileID: 8300000, guid: b590406bbdd1b2a4ab2421cb8c0811f4, type: 3}
+  musicCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  ambianceID: 1
+  segmentLength: 42
+  segmentSpawnParameters:
+  - segments:
+    - {fileID: 11400000, guid: 774e9f5eee24a6f48b52d2a1c81ca487, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 2e6252dad6d8599498aafcaf75ef0b9e, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: b6b830d75ebbc8c4798c916807fb0aad, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 1bfbca01079ebf34db679d2b8ca51dce, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 268690031d3b97a4e97d054bd1df93c5, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 79a7a4fcb08cbd04fa3ef5da91df0435, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: e30ab0fd3d2beff47884c8010cd7b596, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7977a98e4b0fce1439b048ea79079757, type: 2}
+    - {fileID: 11400000, guid: e9e6610e2514e50409aa89b768a56705, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 9178e913ce3170f47923ba2b92e880c5, type: 2}
+    - {fileID: 11400000, guid: 81edcfa34be7c82469899d6767fff6d4, type: 2}
+    - {fileID: 11400000, guid: 06f88137758d98d4fb594289f9ad6fe2, type: 2}
+    - {fileID: 11400000, guid: 638f9a92bbdb8d74f9f148b899c8b907, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 5e57369ec80e1744d8179e4c3b3eeea0, type: 2}
+    - {fileID: 11400000, guid: dce93d9a720dce04da6389d116be3151, type: 2}
+    - {fileID: 11400000, guid: 42375feb25a99e44da1b7925b9fb3084, type: 2}
+    - {fileID: 11400000, guid: e11bf9f0e015a0343ba6ccdcbb1c6826, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 22fb170b22a32da43b92c6956293b7cc, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: da26a497b166d0d468529e4a2d4f104f, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 932da8027642eeb4a983e80f0220f35d, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 8877bd8aeb95f004bbde2668d767f002, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: d4f6c1b185d1bb44ba1e77acfd742308, type: 2}
+    - {fileID: 11400000, guid: 50bbf3aa266c7e04c95727ef04084978, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: f3ffec1f35e029a4385ed2160e898adb, type: 2}
+    - {fileID: 11400000, guid: d80263e908259054f95a5d64ba11a3e3, type: 2}
+    - {fileID: 11400000, guid: 0b53783624be12741ba718af8301668d, type: 2}
+    - {fileID: 11400000, guid: 5b92bfee3cf545e4b96fbcd1cfe86736, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: b213e2d3384071640ac615694e817280, type: 2}
+    - {fileID: 11400000, guid: 541ea9b223bcb154f84241ea46c5f6e3, type: 2}
+    - {fileID: 11400000, guid: 7f5f253dca1bd584eac52bc4e05d4d8b, type: 2}
+    - {fileID: 11400000, guid: c6e6c114df873cc4eb0b24914b3912af, type: 2}
+    - {fileID: 11400000, guid: d9a69321115f77e4e8819258bfd5502b, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: bc9261b1464eb854a901840066dbb1a7, type: 2}
+    - {fileID: 11400000, guid: 13e0a9b243703a645be628b2e9ff378e, type: 2}
+    - {fileID: 11400000, guid: de79f350b1824f247ab4bf2d90e563af, type: 2}
+    - {fileID: 11400000, guid: 91410e9660cd64c41aec38fb4fc156a8, type: 2}
+    - {fileID: 11400000, guid: b38c1b15d0f99324b8644d3c732e6de1, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 3f8bcf29f50d0d0448eaf9d681fbd3f1, type: 2}
+    - {fileID: 11400000, guid: 9b3d80f4fc7c8a44092c1deadb9b3f3c, type: 2}
+    - {fileID: 11400000, guid: 0f2bac6a343e20b48818e23bf5087a09, type: 2}
+    - {fileID: 11400000, guid: 8ad4e120885e699438e107fe626cf133, type: 2}
+    - {fileID: 11400000, guid: 67f2e76a00c036045984750cb01a0a69, type: 2}
+    - {fileID: 11400000, guid: ba03bb637c19d794682f00da62c0ccb6, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: d44b473b622e69d409accdc787597c2f, type: 2}
+    - {fileID: 11400000, guid: c590b111a504c9e4893d098d1e75892e, type: 2}
+    - {fileID: 11400000, guid: 195c653c52304cc40909f807344578f7, type: 2}
+    - {fileID: 11400000, guid: 5439abb70a0a899498c1d2174199b416, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: aa0030c1b0e888043b5e17156d12970b, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 189e7eac9a7256d44a6a526aa2c84ecc, type: 2}
+    - {fileID: 11400000, guid: f4af6d8f703f699498933581887b7514, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 2094bcc18846ffd4dbe8746d010cd219, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 82f8021ce5c46bd40bd29b57539cc16e, type: 2}
+    - {fileID: 11400000, guid: 62fea09b0f7e1ba45adadd932c05e05f, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 89b4b9414006f774096ce0c70aed1b58, type: 2}
+    - {fileID: 11400000, guid: 2a6e1b7ae3fa2a144bf0e68545272ef1, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: b70c935bc554878459535d76283613fa, type: 2}
+    - {fileID: 11400000, guid: ab2743cd376c4b842a9c156a9d57bc31, type: 2}
+    - {fileID: 11400000, guid: 1e6402f858340fe4486e8fac1a4ad42f, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 25f52665035948a4e823f5e878082d39, type: 2}
+    - {fileID: 11400000, guid: 6856e663ccf4a7745964f4ac5530bc83, type: 2}
+    - {fileID: 11400000, guid: c7e971cc21adbcd4e89654907ee3dc43, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: a3ef478a13cd1d24b89c622b4af9a98c, type: 2}
+    - {fileID: 11400000, guid: dce9189c5cfad2c4d92c9e9def945507, type: 2}
+    - {fileID: 11400000, guid: 4463fec7dd93595458eedf60f894f985, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 943f70c1ec549e940bde79cd5739840c, type: 2}
+    - {fileID: 11400000, guid: 22ca9368a8c1d3d4ca4cccbcd63d0f36, type: 2}
+    - {fileID: 11400000, guid: d476e1b3b617e0148aaf497516a6f694, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7eb33f12d3c0e154dbd88cca8b08ccc4, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: bbc171f9a9916b541b1c88e13b297759, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 25fc655ec04fe4644a24a6865ce4d0dd, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: e22d3bb114d59d34b9f28d9eef2091fe, type: 2}
+  epiphanySegments_11:
+  - segments:
+    - {fileID: 11400000, guid: 409cf4cbeb755bb4cac8bd145ad4c838, type: 2}
+    - {fileID: 11400000, guid: b4cb6d2ad2171654b9706917917926be, type: 2}
+    - {fileID: 11400000, guid: 042945ac7ff421c448589c1b0fb2da6a, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: d81e09ffcbadb2a4da05a941735b7586, type: 2}
+    - {fileID: 11400000, guid: d336d48905ae1b0499949d6a1dd33f55, type: 2}
+    - {fileID: 11400000, guid: 919055ae990662f4985f0e2b3d16ee87, type: 2}
+  epiphanySegments_22:
+  - segments:
+    - {fileID: 11400000, guid: 2094bcc18846ffd4dbe8746d010cd219, type: 2}
+    - {fileID: 11400000, guid: 6a7732d476614094390d4c23aca3f133, type: 2}
+    - {fileID: 11400000, guid: e557c54acdc361147aaaaa99b7c12be4, type: 2}
+  bossFightDuration: 42
+  bossConfig: {fileID: 11400000, guid: 79eaa5c1b1ce28c45b20c6813b576b72, type: 2}
+  bossParameters:
+    dataName:
+    opponentName: Simon and Amaury
+    latinName:
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 8f206c24a23cad144949ed4a0058584e, type: 2}
+    opponentSprite_line: {fileID: 0}
+    opponentDescription:
+    positionOnPage: {x: 0, y: 0}
+    killGoal: 10000
+    triviaName:
+  epiphanyVolumeProfile: {fileID: 11400000, guid: 754eeaddf9243264b8c291c7c566c821, type: 2}
+  pulsatingLightSpeeds:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 8
+  - 8
+  - 8
+  - 8
+  - 4
+  - 4
+  - 2
+  - 0
+  - 0
+  - 4
+  - 8
+  - 8
+  - 8
+  - 4
+  - 2
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  dancingChunks: 0e0000000f0000001100000010000000190000001a0000001b0000001200000013000000
+  altarBorderMaterial: {fileID: 2100000, guid: a0da16a69e9cd224287817ff36ca3daf, type: 2}
+  epiphanyDuration: 15
+  epiphanyValues:
+  - 7
+  - 5
+  unlockableItems:
+  - rune_bloodlust
+  - rune_fire
+  - rune_scar
+  - rune_bloodbile
+  - rune_bloodshots
+  epiphanyChargeMultiplier: 1.6
+  lightConfig_phase1: {fileID: 11400000, guid: db911f43755cc6d46a64e502ab08cb5a, type: 2}
+  lightConfig_phase2: {fileID: 11400000, guid: ec01d9cc278420240bc26bf71ca0951f, type: 2}
+  lightConfig_phase2_firstBuildup: {fileID: 11400000, guid: 053e0fd8ba9f17244b60e4fba6778b32, type: 2}
+  lightConfig_phase2_secondBuildup: {fileID: 11400000, guid: 5e6923f989909b0499e18b172fe18488, type: 2}
+  lightConfig_phase3: {fileID: 11400000, guid: 33c7d7dddf381444b91fcd6e9e7b2f7d, type: 2}
+  lightConfig_phase3_firstBuildup: {fileID: 11400000, guid: 23a51bf22ca96cd4099d7008d930f39b, type: 2}
+  lightConfig_preBoss: {fileID: 11400000, guid: 2e8348f56d2038e48b19a95ff0daf649, type: 2}
+  lightConfig_boss: {fileID: 11400000, guid: 265c3bd2bb674794a8e7421c8413d9ee, type: 2}
+  lightConfig_preEpiphany: {fileID: 11400000, guid: 361e29dc0c0f70942a92892735de1687, type: 2}
+  lightConfig_epiphany: {fileID: 11400000, guid: f3c2e3bbf9e7d844b80aa65f0407b61e, type: 2}
+  lightConfig_end: {fileID: 11400000, guid: f3a4e5d65b368974abddc6f07ca01512, type: 2}
+  lightConfig_catacombs: {fileID: 11400000, guid: 0f2d5332d33ef2949af38dcb4d96e88a, type: 2}
+  lightConfig_phase1_alt: {fileID: 11400000, guid: 5c87c043aa0ed11478dc04a2514a0bb9, type: 2}
+  lightConfig_phase2_alt: {fileID: 11400000, guid: 08049942dc6933643a35fe38bb3a5199, type: 2}
+  lightConfig_phase3_alt: {fileID: 11400000, guid: bd82290411d3b9643b3c1bd4f933b550, type: 2}
+  levelDoorMaterial: {fileID: 2100000, guid: a0da16a69e9cd224287817ff36ca3daf, type: 2}
+  bossColor: {r: 0.6509434, g: 0.19344072, b: 0.19344072, a: 1}
+  statConfigs:
+  - type: 4
+    max: 40000
+    padding: {x: 19.8, y: 31.15, z: 19.2, w: 25.18}
+    triviaName: C3
+  - type: 11
+    max: 10
+    padding: {x: 62.6, y: 549.6, z: 28.7, w: 41.4}
+    triviaName: C4
+  - type: 10
+    max: 2000
+    padding: {x: 60.5, y: 125, z: 56, w: 349.8}
+    triviaName: C8
+  - type: 7
+    max: 60
+    padding: {x: 132.5, y: 319.3, z: 130.5, w: 173.4}
+    triviaName: C6
+  - type: 0
+    max: 5
+    padding: {x: 187, y: 7.7, z: 169.5, w: 427.5}
+    triviaName: C1
+  associatedYear: 1218
+  historicalSequenceYear: 1209
+  shortcutColor_progression: {r: 0.2784314, g: 0.5647059, b: 0.2896316, a: 1}
+  shortcutColor_trivia: {r: 0.3764685, g: 0.5660378, b: 0.48612133, a: 1}
+  shortcutColor_bossTrivia: {r: 0.34042364, g: 0.4716981, b: 0.4212079, a: 1}
+  cadreColor: {r: 0.5188679, g: 0.110137075, b: 0.114266574, a: 1}
+  drawingTitle: The Albigensians Crusade, 1209
+  drawing_plan: {fileID: 21300000, guid: ac553032b7f60cb4e9a06f19339ff0f5, type: 2}
+  drawings_color:
+  - {fileID: 21300000, guid: 05e27463b7f3f614eaa9d9bc8cf433ff, type: 2}
+  - {fileID: 21300000, guid: 9e220eac0eb5d5547860e9048318340f, type: 2}
+  - {fileID: 21300000, guid: 2af546b1d8d61864b888f34eaef7314a, type: 2}
+  - {fileID: 21300000, guid: 8963da8eaab2a114cae2a3e467c156fd, type: 2}
+  - {fileID: 21300000, guid: 2fec286d967573e4cb4ac6439ed378c7, type: 2}
+  drawings_line:
+  - {fileID: 21300000, guid: d544850a5eadb4f479d30bba7c810661, type: 2}
+  - {fileID: 21300000, guid: a9591108a2c624649be95c17d37660aa, type: 2}
+  - {fileID: 21300000, guid: b35608dcc1e484647a934e2097cfd91d, type: 2}
+  - {fileID: 21300000, guid: 5c7d703e7e2c55345916be3a05c229e5, type: 2}
+  - {fileID: 21300000, guid: 7b490a699c2e58545ac392454181c3f6, type: 2}
+  drawings_shape:
+  - {fileID: 21300000, guid: 1b95103131d511340aeda94a7312d3fb, type: 2}
+  - {fileID: 21300000, guid: 30d0ce675a6ee844db1d1e8bdfd141b9, type: 2}
+  - {fileID: 21300000, guid: f290fa561bdc10f4285416ea6ced6158, type: 2}
+  - {fileID: 21300000, guid: 24b003ef8370f7c47b5c1f4495edce4a, type: 2}
+  - {fileID: 21300000, guid: f1c41970d5bffce42836f85f299f66e4, type: 2}
+  bestiaryFrame: {fileID: 21300000, guid: 98716597332ccef408f78ce1260b6f84, type: 2}
+  bestiaryFrame_line: {fileID: 21300000, guid: d734d6519c0e15e458aa53300778bc1d, type: 2}
+  bestiaryDescriptionType: 0
+  bestiaryParameters:
+  - dataName: Imp_Swarm
+    opponentName: Famished
+    latinName: scelus famelicum
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: f0a9d3fa126c89d439d54933d76c2bad, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: c910cde60b9a7af4da33fa8778b929ed, type: 2}
+    opponentDescription: Randomly swarms around
+    positionOnPage: {x: -9.74, y: -311.6}
+    killGoal: 80000
+    triviaName: C12
+  - dataName: Priest_Teleport
+    opponentName: Inquisitor
+    latinName: inquisitor
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: f4262f97fb39a5e48a98c6cd0c3c7b66, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 2aad7936a511aac40a0708e55737134a, type: 2}
+    opponentDescription: "Teleports when struck too many times, summoning some Imps\nDrops a gem when killed"
+    positionOnPage: {x: 182.7, y: -601.4}
+    killGoal: 200
+    triviaName: C11
+  - dataName: Grunt_FireCharge
+    opponentName: Crusader Grunt
+    latinName: bellua crucesignata
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 122984b8f72c3bb45a1139178d003ea6, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 6a47885221ac14c40be5779f9f93aeba, type: 2}
+    opponentDescription: Leaves a pool of fire as it charges
+    positionOnPage: {x: 82.3, y: -454.2}
+    killGoal: 300
+    triviaName: C7
+  - dataName: Troll_Sidewalk
+    opponentName: Demolisher Troll
+    latinName: orcus eversor
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: f09d7ba98e78bc742b2297a7299cf97a, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: d33c03f075273354ca6e6956ee4b05ce, type: 2}
+    opponentDescription: "Walks left and right\nLeaves a damaging pool of fire when killed"
+    positionOnPage: {x: 288.3, y: -454}
+    killGoal: 300
+    triviaName: C10
+  - dataName: Abomination
+    opponentName: Abomination
+    latinName: abominatio
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 7ef0c8e2616e40b4888bd654d9091649, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 64de69dcc23d70a4a88bf91d994bbf3b, type: 2}
+    opponentDescription: Goes faster as its heads are felled!
+    positionOnPage: {x: 179.7, y: -311.7}
+    killGoal: 600
+    triviaName: C2
+  - dataName: Imp_Amaury
+    opponentName: Pillager Imp
+    latinName: scelus rapax
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 54e55b2e98cbec14cbf62337343f831d, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 812c4721338667d42b95679d137c433f, type: 2}
+    opponentDescription:
+    positionOnPage: {x: 376.2, y: -312}
+    killGoal: 10000
+    triviaName: C9
+  bestiaryDescriptionPosition: {x: -22, y: 128.2}

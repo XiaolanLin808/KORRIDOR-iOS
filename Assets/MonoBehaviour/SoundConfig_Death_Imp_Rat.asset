@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Death_Imp_Rat
+  m_EditorClassIdentifier:
+  soundName: Death_Imp_Rat
+  clips:
+  - {fileID: 8300000, guid: 061a5f93ff7858147aa77dac9d34cd90, type: 3}
+  - {fileID: 8300000, guid: 9ed0732a64908e94eb35a79b37e0149f, type: 3}
+  - {fileID: 8300000, guid: c2693456d20b81644890fb134a8625ad, type: 3}
+  - {fileID: 8300000, guid: 325e5c410cdefb34f933519dbdddc025, type: 3}
+  - {fileID: 8300000, guid: 2963a4ffea9b24142828bde3585eb2f5, type: 3}
+  - {fileID: 8300000, guid: 4ff8970bfeedb7049941b35d61f31d67, type: 3}
+  - {fileID: 8300000, guid: ebb783af57170d54396f2369dce191a0, type: 3}
+  - {fileID: 8300000, guid: 1a88a457f56e8244385d60e48caad4a4, type: 3}
+  - {fileID: 8300000, guid: 8a9c13bc086d38b46b4cc6b5f098d21c, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.5

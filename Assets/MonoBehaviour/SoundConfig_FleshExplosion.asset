@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_FleshExplosion
+  m_EditorClassIdentifier:
+  soundName: FleshExplosion
+  clips:
+  - {fileID: 8300000, guid: 4047eb2e504294b48bf02d2283ebf6d5, type: 3}
+  - {fileID: 8300000, guid: 7192ca3a6dc6d3349adba64848269d1b, type: 3}
+  - {fileID: 8300000, guid: c68f05874b5d09b45802584ef93335dc, type: 3}
+  - {fileID: 8300000, guid: 9c352bfdd442f964a811881f4baacb72, type: 3}
+  - {fileID: 8300000, guid: 5908c6805f9247349b25e637b83686b7, type: 3}
+  minVolume: 0.465
+  maxVolume: 0.519
+  minPitch: 0.789
+  maxPitch: 1.406
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 1
+  minDelayBetweenOccurences: 0.2

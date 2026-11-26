@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Rune_Hystery
+  m_EditorClassIdentifier:
+  itemName: Hystery
+  bonuses:
+  - type: 108
+    amount: 50
+  - type: 39
+    amount: -30
+  type: 1
+  requirement: 0
+  color: {r: 0.7960785, g: 0.7254902, b: 0.16078432, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: 3955fac41dcaf734fa8848793f96977a, type: 2}
+  mesh: {fileID: 4300000, guid: 2ac87274b8edec7428701684121e832a, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: 228edf2ff0f4a7443a666b6c7e21b992, type: 2}
+  mask: {fileID: 2800000, guid: cc813006efce3ae468eb2afa253d55b1, type: 3}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: rune_hystery
+  soundName: Rune_Hystery
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 0
+  currency: 0
+  offeringAmount: 0
+  hash: 0

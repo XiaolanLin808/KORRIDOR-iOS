@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Gem_Holy
+  m_EditorClassIdentifier:
+  itemName: Gem_Holy
+  bonuses:
+  - type: 8
+    amount: 4
+  type: 0
+  requirement: 1
+  color: {r: 0.9433962, g: 0.8895092, b: 0.5918476, a: 1}
+  unlockable: 0
+  rare: 0
+  sprite: {fileID: 21300000, guid: 5b9e34ad7ead8ed41b8948e7b385fb1a, type: 2}
+  mesh: {fileID: 4300000, guid: 73d11810d333faa4eb213fbb05ab65c7, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: 78e11c9629477fe4fb836b5b8e8df93c, type: 2}
+  mask: {fileID: 0}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: gem_holy
+  soundName: Collect_Gem_HolyCooldown
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 100
+  currency: 0
+  offeringAmount: 0
+  hash: 0

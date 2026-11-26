@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Impact_Lightning
+  m_EditorClassIdentifier:
+  soundName: Impact_Lightning
+  clips:
+  - {fileID: 8300000, guid: cc031c110b56bcb489ea2860a2016335, type: 3}
+  - {fileID: 8300000, guid: 22aa7f6f24868a743a820fd70df9ed12, type: 3}
+  - {fileID: 8300000, guid: a09edb349b780f942bdcb75a3de27527, type: 3}
+  - {fileID: 8300000, guid: 5d10d30d55fa03741bd69980ef8f270e, type: 3}
+  - {fileID: 8300000, guid: 9001fc5d68d03b54ab1d17e2babafa32, type: 3}
+  minVolume: 0.589
+  maxVolume: 0.612
+  minPitch: 0.721
+  maxPitch: 1.109
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 1.5

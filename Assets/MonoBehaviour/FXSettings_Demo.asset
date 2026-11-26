@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b81c2797befbbeeca4a4947160dd067, type: 3}
+  m_Name: FXSettings_Demo
+  m_EditorClassIdentifier:
+  fxDatas:
+  - fxName: UI_TextMessage
+    fx: {fileID: 1709254077376921, guid: 54a00f0cfcd16754e9353cce445e0d64, type: 2}
+    poolingAmount: 10
+    duration: 1.25
+    exclusiveLevel: -1
+  - fxName: textMessage_Damage
+    fx: {fileID: 1709254077376921, guid: 80abf3c07457b1b49883bb7a87e507e4, type: 2}
+    poolingAmount: 200
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: textMessage_Damage_Large
+    fx: {fileID: 1709254077376921, guid: 26c74d5e14bbba6459a9c81295cb3d51, type: 2}
+    poolingAmount: 30
+    duration: 0.7
+    exclusiveLevel: -1
+  - fxName: textMessage_Bonus
+    fx: {fileID: 1709254077376921, guid: bd81603d5398d4546a22794a391d0420, type: 2}
+    poolingAmount: 10
+    duration: 2
+    exclusiveLevel: -1
+  - fxName: textMessage_gold
+    fx: {fileID: 1709254077376921, guid: deddad0b0e530f84f8d8b56690f3fab9, type: 2}
+    poolingAmount: 20
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: BulletImpact
+    fx: {fileID: 1709254077376921, guid: ad940cd31eb465543b2571d8c20ad231, type: 2}
+    poolingAmount: 40
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: BulletImpact_Left
+    fx: {fileID: 1709254077376921, guid: e6798e6d3c62b834286f3ba11dca8a4b, type: 2}
+    poolingAmount: 30
+    duration: 0.3
+    exclusiveLevel: -1
+  - fxName: BulletImpact_Right
+    fx: {fileID: 1709254077376921, guid: 9337f70dab60a0043a1e093008a7da88, type: 2}
+    poolingAmount: 30
+    duration: 0.3
+    exclusiveLevel: -1
+  - fxName: Explosion_Troll
+    fx: {fileID: 1709254077376921, guid: aa7fa0e73ecbc4b479ea2a3aeabf4312, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: FocusImpact
+    fx: {fileID: 1709254077376921, guid: 444f2935e9b50a940ab1f87cd7f2b018, type: 2}
+    poolingAmount: 20
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: MarkGain
+    fx: {fileID: 1709254077376921, guid: 8b604ea52eac7c14c83b5c9304b3cebb, type: 2}
+    poolingAmount: 8
+    duration: 2
+    exclusiveLevel: -1
+  - fxName: InstantAttack_Philip
+    fx: {fileID: 1709254077376921, guid: 7d0db9aa7f776e746ab4e3e1358f3779, type: 2}
+    poolingAmount: 2
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: InstantAttack_Tutorial
+    fx: {fileID: 1709254077376921, guid: 02d3083893b55d54696b952fdeef84d1, type: 2}
+    poolingAmount: 2
+    duration: 2
+    exclusiveLevel: -1
+  - fxName: GoldenImp_Death
+    fx: {fileID: 1709254077376921, guid: 53ec1b05180886648a409f5997710062, type: 2}
+    poolingAmount: 10
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: Priest_Death
+    fx: {fileID: 1709254077376921, guid: 7c19606f7f56709418429d58367ef214, type: 2}
+    poolingAmount: 10
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: MarkImp_Death
+    fx: {fileID: 1709254077376921, guid: 5b7f697b61772c746a8b56a8ceb8405a, type: 2}
+    poolingAmount: 10
+    duration: 0.8
+    exclusiveLevel: -1
+  - fxName: BloodBurst
+    fx: {fileID: 1709254077376921, guid: 2dfedf4f836f0474abd6d4a87f2e6c14, type: 2}
+    poolingAmount: 30
+    duration: 0.8
+    exclusiveLevel: -1
+  - fxName: Blood_Grunt
+    fx: {fileID: 1709254077376921, guid: 40f90ea7e014787419051296c17815dd, type: 2}
+    poolingAmount: 10
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: Blood_BossImp_Philip
+    fx: {fileID: 1709254077376921, guid: 160ffa7e42877314dbdf9f07793ff5d7, type: 2}
+    poolingAmount: 10
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: TutorialBossDeath
+    fx: {fileID: 1709254077376921, guid: 153143f893f6be0469282840d249a444, type: 2}
+    poolingAmount: 1
+    duration: 3
+    exclusiveLevel: -1
+  - fxName: SpawnCloud_Philip Shield
+    fx: {fileID: 1709254077376921, guid: 11e7cb487c16469458e4cfddb95be102, type: 2}
+    poolingAmount: 8
+    duration: 1
+    exclusiveLevel: 0

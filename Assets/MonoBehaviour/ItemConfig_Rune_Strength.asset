@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Rune_Strength
+  m_EditorClassIdentifier:
+  itemName: Strength
+  bonuses:
+  - type: 1
+    amount: 12
+  - type: 27
+    amount: 20
+  type: 1
+  requirement: 0
+  color: {r: 0.86274517, g: 0.1764706, b: 0.03137255, a: 1}
+  unlockable: 0
+  rare: 0
+  sprite: {fileID: 21300000, guid: 6353de27d9e96e8478461f8b84170d39, type: 2}
+  mesh: {fileID: 4300000, guid: ad541b41745091d4d8ce7baa1ac1e473, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: bf6ea159a53e35c4b8d5926d9a8fcfbd, type: 2}
+  mask: {fileID: 2800000, guid: 6f8f5babb3a7e2f48978187276864b4b, type: 3}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: rune_strength
+  soundName: Rune_Strength
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 0
+  currency: 0
+  offeringAmount: 0
+  hash: 0

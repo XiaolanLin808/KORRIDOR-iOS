@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Flea
+  m_EditorClassIdentifier:
+  opponentName: Flea
+  prefab: {fileID: 1709254077376921, guid: 167dca1cef56ca440ad2d567a6cab0f2, type: 2}
+  poolingAmount: 400
+  baseHpPerStage: 190000004b0000009600000004010000c20100000d020000bc02000084030000
+  hpPerSegment: 0
+  hpPerSegmentPerStage: 0
+  moneyGiven: 1
+  size: 1
+  lockedVerticalIncrements: 0
+  locksInFront: 0
+  locksInBack: 0
+  locksAllSlotsOnLine: 0
+  alwaysDisplayHP: 0
+  type: 9
+  doNotDance: 0
+  deathSound: Death_Flea
+  deathDuration: 0
+  objectSpawnedOnDeath: {fileID: 0}
+  extraDeathFXNames: []
+  bloodColor: {r: 0.20754719, g: 0.16414502, b: 0.11454255, a: 0.14117648}
+  splatTextureIndex: 1
+  gibbletMeshIndex: 3
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 1

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_BossAbility_PhilipStrike
+  m_EditorClassIdentifier:
+  soundName: PhilipStrike
+  clips:
+  - {fileID: 8300000, guid: cc5b8665567fcb34e8492b32dfee68ab, type: 3}
+  - {fileID: 8300000, guid: 533d038b6fcf9ab4297995b5726e016d, type: 3}
+  - {fileID: 8300000, guid: 855710ad48ba6d64ebc029e03ad19343, type: 3}
+  - {fileID: 8300000, guid: e724d271051c0a84e9f2dd1a835da2f0, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.7

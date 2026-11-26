@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Rune_Radius
+  m_EditorClassIdentifier:
+  itemName: Radius
+  bonuses:
+  - type: 91
+    amount: 50
+  - type: 0
+    amount: 70
+  type: 1
+  requirement: 0
+  color: {r: 0.96862745, g: 0.6506082, b: 0.06274509, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: 2307ded0f2b9d704daf90bae39a9998a, type: 2}
+  mesh: {fileID: 4300000, guid: 59abe539d7678874fa8757d5d5207f8a, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: 4e6083ce53bc907489a3bba59c8d121f, type: 2}
+  mask: {fileID: 2800000, guid: 2dde4e568015b8d4eaa27ed29a8e1336, type: 3}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: rune_radius
+  soundName: Rune_Weapon
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 0
+  currency: 0
+  offeringAmount: 0
+  hash: 0

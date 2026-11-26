@@ -1,0 +1,470 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b81c2797befbbeeca4a4947160dd067, type: 3}
+  m_Name: FXSettings
+  m_EditorClassIdentifier:
+  fxDatas:
+  - fxName: UI_TextMessage
+    fx: {fileID: 1709254077376921, guid: 54a00f0cfcd16754e9353cce445e0d64, type: 2}
+    poolingAmount: 10
+    duration: 1.25
+    exclusiveLevel: -1
+  - fxName: textMessage_Damage
+    fx: {fileID: 1709254077376921, guid: 80abf3c07457b1b49883bb7a87e507e4, type: 2}
+    poolingAmount: 50
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: textMessage_Damage_Large
+    fx: {fileID: 1709254077376921, guid: 26c74d5e14bbba6459a9c81295cb3d51, type: 2}
+    poolingAmount: 30
+    duration: 0.7
+    exclusiveLevel: -1
+  - fxName: textMessage_Bonus
+    fx: {fileID: 1709254077376921, guid: bd81603d5398d4546a22794a391d0420, type: 2}
+    poolingAmount: 2
+    duration: 2
+    exclusiveLevel: -1
+  - fxName: textMessage_gold
+    fx: {fileID: 1709254077376921, guid: deddad0b0e530f84f8d8b56690f3fab9, type: 2}
+    poolingAmount: 8
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: BulletImpact
+    fx: {fileID: 1709254077376921, guid: ad940cd31eb465543b2571d8c20ad231, type: 2}
+    poolingAmount: 40
+    duration: 0.21
+    exclusiveLevel: -1
+  - fxName: BulletImpact_Shadow
+    fx: {fileID: 1709254077376921, guid: 208f00645694f6f448e9008e013c1adc, type: 2}
+    poolingAmount: 20
+    duration: 0.21
+    exclusiveLevel: -1
+  - fxName: BulletImpact_Left
+    fx: {fileID: 1709254077376921, guid: e6798e6d3c62b834286f3ba11dca8a4b, type: 2}
+    poolingAmount: 30
+    duration: 0.3
+    exclusiveLevel: -1
+  - fxName: BulletImpact_Left_Shadow
+    fx: {fileID: 1709254077376921, guid: 697fb93b12d49dd43aa529baf0e687c6, type: 2}
+    poolingAmount: 15
+    duration: 0.3
+    exclusiveLevel: -1
+  - fxName: BulletImpact_Right
+    fx: {fileID: 1709254077376921, guid: 9337f70dab60a0043a1e093008a7da88, type: 2}
+    poolingAmount: 30
+    duration: 0.3
+    exclusiveLevel: -1
+  - fxName: BulletImpact_Right_Shadow
+    fx: {fileID: 1709254077376921, guid: 9337f70dab60a0043a1e093008a7da88, type: 2}
+    poolingAmount: 15
+    duration: 0.3
+    exclusiveLevel: -1
+  - fxName: SilverBulletImpact
+    fx: {fileID: 1709254077376921, guid: d52760c4b91d0f449a1b534c2ab671bc, type: 2}
+    poolingAmount: 15
+    duration: 0.5
+    exclusiveLevel: -1
+  - fxName: HolyBulletImpact_Small
+    fx: {fileID: 1709254077376921, guid: 7929bfc19bc10fb4788fe4bf7753850c, type: 2}
+    poolingAmount: 30
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: HolyBulletImpact
+    fx: {fileID: 1709254077376921, guid: cfa469d20f45235429c27f52ea429253, type: 2}
+    poolingAmount: 10
+    duration: 0.8
+    exclusiveLevel: -1
+  - fxName: Scar
+    fx: {fileID: 1709254077376921, guid: 0fd64317813525448b6aeb2c87718d1f, type: 2}
+    poolingAmount: 20
+    duration: 0.6
+    exclusiveLevel: -1
+  - fxName: Revenge
+    fx: {fileID: 1709254077376921, guid: 968962ba8360bc14fb9e269a5cdeafb3, type: 2}
+    poolingAmount: 50
+    duration: 0.7
+    exclusiveLevel: -1
+  - fxName: Avenge
+    fx: {fileID: 1709254077376921, guid: c0d300fc0614e8b4d8be68371673ee08, type: 2}
+    poolingAmount: 10
+    duration: 0.7
+    exclusiveLevel: -1
+  - fxName: LightningImpact
+    fx: {fileID: 1709254077376921, guid: 3970080a783a3074fb771f6aea9df192, type: 2}
+    poolingAmount: 20
+    duration: 0.2
+    exclusiveLevel: -1
+  - fxName: BloodBile
+    fx: {fileID: 1709254077376921, guid: 9f6235d38c4d5b3468cc873992246b70, type: 2}
+    poolingAmount: 100
+    duration: 15
+    exclusiveLevel: -1
+  - fxName: PotFire
+    fx: {fileID: 1709254077376921, guid: 19c7f5cb2f9c88542ba57972e5c848cf, type: 2}
+    poolingAmount: 15
+    duration: 8
+    exclusiveLevel: -1
+  - fxName: OilGround
+    fx: {fileID: 1709254077376921, guid: ca78ed65c12e11a46a6237c11a468c33, type: 2}
+    poolingAmount: 6
+    duration: 3.75
+    exclusiveLevel: -1
+  - fxName: PlagueGround
+    fx: {fileID: 1709254077376921, guid: 97ad7db8f01014f4684f039cca4ce717, type: 2}
+    poolingAmount: 6
+    duration: 6
+    exclusiveLevel: -1
+  - fxName: Explosion_Plague
+    fx: {fileID: 1709254077376921, guid: 1d90aa8fc83fed34d81774df21ef5248, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: Explosion_Buff
+    fx: {fileID: 1709254077376921, guid: c8dcdc2eded4bf746ba4da9a9964fa9d, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: 1
+  - fxName: Explosion_Troll
+    fx: {fileID: 1709254077376921, guid: aa7fa0e73ecbc4b479ea2a3aeabf4312, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: 0
+  - fxName: Explosion_Priest
+    fx: {fileID: 1709254077376921, guid: 105b985ab6ad72f4897bf3b2bffd0cea, type: 2}
+    poolingAmount: 2
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: Explosion_Bombastic
+    fx: {fileID: 1709254077376921, guid: c6d49f6dd4976a242ab816a63958f16d, type: 2}
+    poolingAmount: 1
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: Explosion_Troll_Fire
+    fx: {fileID: 1709254077376921, guid: 83783f2304fbb7647bc17c22e8a7dfb2, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: 2
+  - fxName: Explosion_Troll_Plague
+    fx: {fileID: 1709254077376921, guid: 08b785ff058007243b9362fba0ef79a0, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: 3
+  - fxName: Explosion_Troll_Oil
+    fx: {fileID: 1709254077376921, guid: 3085147d04b35f2408ecb69032a68356, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: 4
+  - fxName: Explosion_Troll_Echo
+    fx: {fileID: 1709254077376921, guid: e1d8c1eb4e16c6f46887aee4ceeb99fe, type: 2}
+    poolingAmount: 6
+    duration: 2
+    exclusiveLevel: -1
+  - fxName: FireGround_Small
+    fx: {fileID: 1709254077376921, guid: 4952de25c1ac78c459aded280766e65e, type: 2}
+    poolingAmount: 18
+    duration: 2.75
+    exclusiveLevel: 2
+  - fxName: FireGround_SmallSimon
+    fx: {fileID: 1709254077376921, guid: 606746566b4f2404bb81d2a290d8df93, type: 2}
+    poolingAmount: 2
+    duration: 2.4
+    exclusiveLevel: 2
+  - fxName: FireGround_Large
+    fx: {fileID: 1709254077376921, guid: 4e2a9cae395c6a74ab136f030dd6dacb, type: 2}
+    poolingAmount: 8
+    duration: 2.75
+    exclusiveLevel: 2
+  - fxName: FireGround_Simon
+    fx: {fileID: 1709254077376921, guid: 31ca1130153c8a74e8a03b7435fe1e89, type: 2}
+    poolingAmount: 8
+    duration: 1.125
+    exclusiveLevel: 2
+  - fxName: ArcherArrow
+    fx: {fileID: 1709254077376921, guid: 4a381637f8bbd2346a128a893bb5a42d, type: 2}
+    poolingAmount: 20
+    duration: 1.75
+    exclusiveLevel: 4
+  - fxName: FocusImpact
+    fx: {fileID: 1709254077376921, guid: 444f2935e9b50a940ab1f87cd7f2b018, type: 2}
+    poolingAmount: 10
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: EchoImpact
+    fx: {fileID: 1709254077376921, guid: 55186446386e0ff4dbaf29a8169e4866, type: 2}
+    poolingAmount: 10
+    duration: 0.4
+    exclusiveLevel: -1
+  - fxName: Echo
+    fx: {fileID: 1709254077376921, guid: ae894671c73ab964e8d3442589483325, type: 2}
+    poolingAmount: 20
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: MarkGain
+    fx: {fileID: 1709254077376921, guid: 8b604ea52eac7c14c83b5c9304b3cebb, type: 2}
+    poolingAmount: 8
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: PersistentEffect_Fire
+    fx: {fileID: 1709254077376921, guid: 34b006d7aab6c184581336bf36970c71, type: 2}
+    poolingAmount: 40
+    duration: 0
+    exclusiveLevel: -1
+  - fxName: PersistentEffect_Plague
+    fx: {fileID: 1709254077376921, guid: 8ce866d4710b66f49918db94285ca561, type: 2}
+    poolingAmount: 40
+    duration: 0
+    exclusiveLevel: -1
+  - fxName: PersistentEffect_Bile
+    fx: {fileID: 1709254077376921, guid: 4748c126154f6a34e8ca13cca0b6058c, type: 2}
+    poolingAmount: 30
+    duration: 0
+    exclusiveLevel: -1
+  - fxName: PersistentEffect_Scar
+    fx: {fileID: 1709254077376921, guid: 616448dd0b080674f9e4e1b2c30a3638, type: 2}
+    poolingAmount: 40
+    duration: 0
+    exclusiveLevel: -1
+  - fxName: PersistentEffect_Gold
+    fx: {fileID: 1709254077376921, guid: 9c1795bf459d5264b96fc982c29970ab, type: 2}
+    poolingAmount: 40
+    duration: 0
+    exclusiveLevel: -1
+  - fxName: PersistentEffect_Oil
+    fx: {fileID: 1709254077376921, guid: da22e8be1a90f0b48bee0007c1d5a380, type: 2}
+    poolingAmount: 10
+    duration: 0
+    exclusiveLevel: 4
+  - fxName: PotFireSpawn
+    fx: {fileID: 1709254077376921, guid: 8ee4e8ff5b43e6f47a6a31e9c027a9fb, type: 2}
+    poolingAmount: 10
+    duration: 0.33
+    exclusiveLevel: 5
+  - fxName: PotSpawn
+    fx: {fileID: 1709254077376921, guid: cbc5033525e6ff640aa1d4829aac8bca, type: 2}
+    poolingAmount: 10
+    duration: 1.5
+    exclusiveLevel: 5
+  - fxName: Sell_Gold
+    fx: {fileID: 1709254077376921, guid: 960c047d7e9ab7d4a93b8ba5b86dad16, type: 2}
+    poolingAmount: 4
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: Puff
+    fx: {fileID: 1709254077376921, guid: b95c113e76e42664db67cedd12e564c9, type: 2}
+    poolingAmount: 6
+    duration: 0.6
+    exclusiveLevel: -1
+  - fxName: Sell_Mark
+    fx: {fileID: 1709254077376921, guid: 81be5f12badffee4cb033c394d92db42, type: 2}
+    poolingAmount: 4
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: SlothKillZone
+    fx: {fileID: 1709254077376921, guid: fe433b0450508604994db1a4ea434cf8, type: 2}
+    poolingAmount: 7
+    duration: 2
+    exclusiveLevel: 5
+  - fxName: SlothBlackHole
+    fx: {fileID: 1709254077376921, guid: 60c60b0205bd4064884e9cd5c5faa677, type: 2}
+    poolingAmount: 4
+    duration: 5
+    exclusiveLevel: 5
+  - fxName: InstantAttack_Philip
+    fx: {fileID: 1709254077376921, guid: 7d0db9aa7f776e746ab4e3e1358f3779, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: InstantAttack_Tutorial
+    fx: {fileID: 1709254077376921, guid: 02d3083893b55d54696b952fdeef84d1, type: 2}
+    poolingAmount: 2
+    duration: 2
+    exclusiveLevel: -1
+  - fxName: InstantAttack_Simon
+    fx: {fileID: 1709254077376921, guid: 1d8e4c9d4fb0eaa42a87aef140b1ddb4, type: 2}
+    poolingAmount: 2
+    duration: 0.8
+    exclusiveLevel: 2
+  - fxName: InstantAttack_HughWallFalling
+    fx: {fileID: 1709254077376921, guid: dd5a361e78d1d9548a1059a2143f6a30, type: 2}
+    poolingAmount: 6
+    duration: 1.4
+    exclusiveLevel: 1
+  - fxName: InstantAttack_BernardCrossFalling
+    fx: {fileID: 1709254077376921, guid: 7ccfad9d7fba5334ea27c64c7c201d00, type: 2}
+    poolingAmount: 2
+    duration: 1.6
+    exclusiveLevel: 4
+  - fxName: JoanVomit
+    fx: {fileID: 1709254077376921, guid: 7e93de74f8998c24d86f358288a84ba8, type: 2}
+    poolingAmount: 8
+    duration: 1.6
+    exclusiveLevel: 3
+  - fxName: KillZone_HughWallFalling
+    fx: {fileID: 1709254077376921, guid: dd5a361e78d1d9548a1059a2143f6a30, type: 2}
+    poolingAmount: 8
+    duration: 1.2
+    exclusiveLevel: 1
+  - fxName: MercenaryEffect_Holy
+    fx: {fileID: 1709254077376921, guid: 3596d44de24c2734fbe3d488215f9621, type: 2}
+    poolingAmount: 1
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: MercenaryEffect_FireRate
+    fx: {fileID: 1709254077376921, guid: 55c11fd8ed82e6245a3cc5bf5b1580da, type: 2}
+    poolingAmount: 3
+    duration: 5
+    exclusiveLevel: -1
+  - fxName: MercenaryEffect_Fire
+    fx: {fileID: 1709254077376921, guid: e3758090330b90f4a93de194e2c253f4, type: 2}
+    poolingAmount: 3
+    duration: 5
+    exclusiveLevel: -1
+  - fxName: MercenaryEffect_Giant
+    fx: {fileID: 1709254077376921, guid: 6e6c23c8bada4394cb8556c63e399eff, type: 2}
+    poolingAmount: 3
+    duration: 5
+    exclusiveLevel: -1
+  - fxName: MercenaryEffect_Reroll
+    fx: {fileID: 1709254077376921, guid: 767d4ecd0e1b6e345b8888552a3ab121, type: 2}
+    poolingAmount: 3
+    duration: 0.6
+    exclusiveLevel: -1
+  - fxName: GoldenImp_Death
+    fx: {fileID: 1709254077376921, guid: 53ec1b05180886648a409f5997710062, type: 2}
+    poolingAmount: 7
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: MarkImp_Death
+    fx: {fileID: 1709254077376921, guid: 5b7f697b61772c746a8b56a8ceb8405a, type: 2}
+    poolingAmount: 10
+    duration: 0.8
+    exclusiveLevel: -1
+  - fxName: BloodBurst
+    fx: {fileID: 1709254077376921, guid: 2dfedf4f836f0474abd6d4a87f2e6c14, type: 2}
+    poolingAmount: 30
+    duration: 0.8
+    exclusiveLevel: -1
+  - fxName: Blood_Grunt
+    fx: {fileID: 1709254077376921, guid: 40f90ea7e014787419051296c17815dd, type: 2}
+    poolingAmount: 10
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: Blood_BossImp_Philip
+    fx: {fileID: 1709254077376921, guid: 160ffa7e42877314dbdf9f07793ff5d7, type: 2}
+    poolingAmount: 10
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: TutorialBossDeath
+    fx: {fileID: 1709254077376921, guid: 153143f893f6be0469282840d249a444, type: 2}
+    poolingAmount: 1
+    duration: 3
+    exclusiveLevel: -1
+  - fxName: SpawnCloud_Philip Shield
+    fx: {fileID: 1709254077376921, guid: 11e7cb487c16469458e4cfddb95be102, type: 2}
+    poolingAmount: 2
+    duration: 1
+    exclusiveLevel: 0
+  - fxName: SpawnCloud_Grunt
+    fx: {fileID: 1709254077376921, guid: 621dfc3a5db4219498393058ce60446c, type: 2}
+    poolingAmount: 8
+    duration: 1
+    exclusiveLevel: 2
+  - fxName: PriestPreach
+    fx: {fileID: 1709254077376921, guid: b8b2394714ab9324fb99fc022edcfec5, type: 2}
+    poolingAmount: 2
+    duration: 2
+    exclusiveLevel: 4
+  - fxName: PriestTeleport
+    fx: {fileID: 1709254077376921, guid: 9f6d1279a12a12e4bb2744172c77b93f, type: 2}
+    poolingAmount: 2
+    duration: 1
+    exclusiveLevel: 2
+  - fxName: PriestSummon
+    fx: {fileID: 1709254077376921, guid: 1bc86d3c1d1c3024a8d6497dbf4808cd, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: ShadowAttack
+    fx: {fileID: 1709254077376921, guid: 160b7faf8cbb0cd46be1d7cb9cf00f30, type: 2}
+    poolingAmount: 3
+    duration: 0.5
+    exclusiveLevel: 5
+  - fxName: CupDealerTeleport
+    fx: {fileID: 1709254077376921, guid: c644a03b3c033ce4d9b9726f80fa3f92, type: 2}
+    poolingAmount: 2
+    duration: 1
+    exclusiveLevel: -1
+  - fxName: BurnTrapdoor
+    fx: {fileID: 1709254077376921, guid: 77d9839687bb06347a6c509cb23a9938, type: 2}
+    poolingAmount: 1
+    duration: 1.2
+    exclusiveLevel: -1
+  - fxName: DamageGemBuff
+    fx: {fileID: 1709254077376921, guid: 178123db9286e14478dab5edabc32205, type: 2}
+    poolingAmount: 8
+    duration: 3
+    exclusiveLevel: -1
+  - fxName: FireRateGemBuff
+    fx: {fileID: 1709254077376921, guid: ccc9da2bea2a7ce46a8e51fb34bc420a, type: 2}
+    poolingAmount: 8
+    duration: 3
+    exclusiveLevel: -1
+  - fxName: ArmorGemBuff
+    fx: {fileID: 1709254077376921, guid: 6d36b30db21f4734da56be8456b91e5f, type: 2}
+    poolingAmount: 8
+    duration: 3
+    exclusiveLevel: -1
+  - fxName: Priest_Death
+    fx: {fileID: 1709254077376921, guid: 7c19606f7f56709418429d58367ef214, type: 2}
+    poolingAmount: 10
+    duration: 1
+    exclusiveLevel: 0
+  - fxName: Priest_Monk_Death
+    fx: {fileID: 1709254077376921, guid: 7c19606f7f56709418429d58367ef214, type: 2}
+    poolingAmount: 3
+    duration: 1
+    exclusiveLevel: 1
+  - fxName: Priest_Teleport_Death
+    fx: {fileID: 1709254077376921, guid: 7c19606f7f56709418429d58367ef214, type: 2}
+    poolingAmount: 3
+    duration: 1
+    exclusiveLevel: 2
+  - fxName: Priest_Preacher_Death
+    fx: {fileID: 1709254077376921, guid: 7c19606f7f56709418429d58367ef214, type: 2}
+    poolingAmount: 3
+    duration: 1
+    exclusiveLevel: 4
+  - fxName: Priest_Doctor_Death
+    fx: {fileID: 1709254077376921, guid: 7c19606f7f56709418429d58367ef214, type: 2}
+    poolingAmount: 3
+    duration: 1
+    exclusiveLevel: 3
+  - fxName: Priest_Shadow_Death
+    fx: {fileID: 1709254077376921, guid: 7c19606f7f56709418429d58367ef214, type: 2}
+    poolingAmount: 3
+    duration: 1
+    exclusiveLevel: 5
+  - fxName: GargoyleChunks
+    fx: {fileID: 1709254077376921, guid: f9113ad3276356d449d80cd68894920d, type: 2}
+    poolingAmount: 10
+    duration: 8
+    exclusiveLevel: 1
+  - fxName: PotChunks
+    fx: {fileID: 1709254077376921, guid: 30b7dc1dbd8d8124ca1b74167dfac23d, type: 2}
+    poolingAmount: 3
+    duration: 8
+    exclusiveLevel: 5
+  - fxName: HughWallDeath
+    fx: {fileID: 1709254077376921, guid: 293851d99f4a5424f8cb720220ca331b, type: 2}
+    poolingAmount: 6
+    duration: 1
+    exclusiveLevel: -1

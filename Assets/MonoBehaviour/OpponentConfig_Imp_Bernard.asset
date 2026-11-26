@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Imp_Bernard
+  m_EditorClassIdentifier:
+  opponentName: Imp_Bernard
+  prefab: {fileID: 1709254077376921, guid: 5e35bd8fda7f627499a432d0e2159151, type: 2}
+  poolingAmount: 300
+  baseHpPerStage: 7800000068010000d002000078050000d0070000d8090000200d0000e0100000
+  hpPerSegment: 0
+  hpPerSegmentPerStage: 0
+  moneyGiven: 2
+  size: 1
+  lockedVerticalIncrements: 0
+  locksInFront: 0
+  locksInBack: 0
+  locksAllSlotsOnLine: 0
+  alwaysDisplayHP: 0
+  type: 1
+  doNotDance: 0
+  deathSound: Death_Imp_Hardcore_Muffled
+  deathDuration: 0.2
+  objectSpawnedOnDeath: {fileID: 0}
+  extraDeathFXNames: []
+  bloodColor: {r: 0.30083212, g: 0.3773585, b: 0.24741901, a: 0.36862746}
+  splatTextureIndex: 0
+  gibbletMeshIndex: 0
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 1

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa743e4038b8ee8114afd31bbd51684a, type: 3}
+  m_Name: ShopConfig_M2_Paris(Mephisto)
+  m_EditorClassIdentifier:
+  shopName: mephisto
+  offeredItems:
+  - {fileID: 11400000, guid: c1054f2d6f214184eb58973cd5e2c796, type: 2}
+  - {fileID: 11400000, guid: 2754ce311a8c3d74c8486c15509c71c8, type: 2}
+  - {fileID: 11400000, guid: e279b09cef373f144ad1d536acdfda1c, type: 2}
+  - {fileID: 11400000, guid: 473a88448f862e7419003f1fad310bfd, type: 2}
+  - {fileID: 11400000, guid: b210df196f20e0b4aa6fbbf923f6a86e, type: 2}
+  - {fileID: 11400000, guid: 371e1a4d3951bce498b561e20a314ce8, type: 2}
+  - {fileID: 11400000, guid: 4ecbc4aeb856d954cb7c8c7ff836bb67, type: 2}
+  - {fileID: 11400000, guid: 5271fcbb41e3f224995d7945e51d737f, type: 2}
+  - {fileID: 11400000, guid: 1ffcdcfba52d02b4e8e9bd3f35f6f82f, type: 2}
+  - {fileID: 11400000, guid: 900f5c0fcd6d9e842b6096c1863e0256, type: 2}
+  - {fileID: 11400000, guid: d5f35a528e6592f4981b36715e96e50c, type: 2}
+  requireGemsToMakeOffers: 0
+  requireMarksToMakeOffers: 0
+  offeringAmount: 3
+  mark: 1

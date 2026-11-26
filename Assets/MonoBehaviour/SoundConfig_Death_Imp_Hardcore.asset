@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Death_Imp_Hardcore
+  m_EditorClassIdentifier:
+  soundName: Death_Imp_Hardcore
+  clips:
+  - {fileID: 8300000, guid: ff0be11d342b0bc4696bb4ec018dd0e9, type: 3}
+  - {fileID: 8300000, guid: 4e78adf554434624fa7b13eceaade84e, type: 3}
+  - {fileID: 8300000, guid: fa9b51a22c4ea4b4fb395a9213fa4e88, type: 3}
+  - {fileID: 8300000, guid: dd2e91c5b25a44f40933b407386fbdf6, type: 3}
+  - {fileID: 8300000, guid: e2b84f27f7c0b0046a9de0d404e1c38d, type: 3}
+  - {fileID: 8300000, guid: 6b349c8725433e44e9a8513df782c75f, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 0.705
+  maxPitch: 1.442
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.9

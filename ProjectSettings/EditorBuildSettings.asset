@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Init.unity
+    guid: 1ccecd9c56b17d34988885681b90266d
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 4307a6ed38865ac4d8481c4face8403a
+  - enabled: 1
+    path: Assets/Scenes/Main.unity
+    guid: d1d788c8191050b418ae1df69217c455
+  - enabled: 1
+    path: Assets/Scenes/Catacombs.unity
+    guid: 55f27a9cf7c46654ea76c39084fbc799
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

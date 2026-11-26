@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 558582ca9edf0dc3af481c71ebaa9c61, type: 3}
+  m_Name: SegmentConfig_O_016
+  m_EditorClassIdentifier:
+  priestParameters:
+    opponent: {fileID: 11400000, guid: f8e35e1b5da53aa4e88deccec1c7b3f3, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges:
+    - range: {x: 15, y: 27}
+      slot0: 0
+      slot1: 1
+      slot2: 1
+      slot3: 1
+      slot4: 1
+      slot5: 0
+      amount: 1
+  impParameters:
+    opponent: {fileID: 11400000, guid: 04b2f47d94249b448b77090610ea5c17, type: 2}
+    amounts: {x: 2, y: 2}
+    forcedSpawnRanges: []
+  bossImpParameters:
+    opponent: {fileID: 11400000, guid: 33d203ecd6706324ba15220fef968946, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  goldenImpParameters:
+    opponent: {fileID: 11400000, guid: 2c9051a092fd12f41b7703fd02184f9e, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges:
+    - range: {x: 10, y: 30}
+      slot0: 0
+      slot1: 0
+      slot2: 0
+      slot3: 0
+      slot4: 0
+      slot5: 0
+      amount: 1
+  markImpParameters:
+    opponent: {fileID: 11400000, guid: 6b8bc89d1c2ed7a40bd8776d23fdab1b, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges:
+    - range: {x: 3, y: 30}
+      slot0: 0
+      slot1: 0
+      slot2: 0
+      slot3: 0
+      slot4: 0
+      slot5: 0
+      amount: 3
+  gruntParameters:
+    opponent: {fileID: 11400000, guid: f12e3bf043bb65740b54832eb1b2af2a, type: 2}
+    amounts: {x: 0.07, y: 0.07}
+    forcedSpawnRanges: []
+  trollParameters:
+    opponent: {fileID: 11400000, guid: ec3ae62be6e3600479cf02e5e5d4b032, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  opponentSpawnParameters:
+  - opponent: {fileID: 11400000, guid: 42e23dcfe8ee72745aabaedd716e3e8f, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  - opponent: {fileID: 11400000, guid: 47b37d195fd75eb4ead1298796f799c6, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []

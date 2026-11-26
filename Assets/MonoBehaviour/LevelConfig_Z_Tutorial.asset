@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 724f7420f42f4085981c9dd981577f8c, type: 3}
+  m_Name: LevelConfig_Z_Tutorial
+  m_EditorClassIdentifier:
+  levelID: T
+  levelName: Tutorial
+  bossName:
+  baseAcceleration: 1
+  music: {fileID: 8300000, guid: b702dcc05fd7ef14795da1945d826124, type: 3}
+  musicCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  ambianceID: 0
+  segmentLength: 42
+  segmentSpawnParameters:
+  - segments:
+    - {fileID: 11400000, guid: 10bc5e36fd81afd478875f4a84eb9757, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 525d7b52dd069b640aace18ee5a37ab7, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 6e4023348fe41454bbf1fce28734cc7a, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 54a51480e72835d4eae173972cf57c39, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: de111858fa9018044bf011d01b87c7dc, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: b3e06c7c87dd9b8418570b7118b7e55f, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 9c6b49cd955f18d40b8691e0c9151082, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: c92791c786402c64790f48f8e289bc75, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 8b49bda0561b9b74a905eb891b284756, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: aa401ba094bc9ee4a979ed166558feb2, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 970989cd646796a499684cd6bc9e999f, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7588dd91d1f70b04284cf9e3d599676b, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 6b3ae4aa451ef714f87159e574ea5327, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 26a0f04c6f4039d428693627d488644d, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 24bc2bb890e446a438d2652cf7704dac, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 5ea493932ae1c214ca6e011d1ae5cd09, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 8b33ff80e3b4b5840b3cdc5625aef8e8, type: 2}
+  epiphanySegments_11: []
+  epiphanySegments_22: []
+  bossFightDuration: 14
+  bossConfig: {fileID: 11400000, guid: 798073ba019df974d85a513f5464c30d, type: 2}
+  bossParameters:
+    dataName:
+    opponentName:
+    latinName:
+    goldValue: 0
+    opponentSprite: {fileID: 0}
+    opponentSprite_line: {fileID: 0}
+    opponentDescription:
+    positionOnPage: {x: 0, y: 0}
+    killGoal: 10000
+    triviaName:
+  epiphanyVolumeProfile: {fileID: 0}
+  pulsatingLightSpeeds:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  dancingChunks:
+  altarBorderMaterial: {fileID: 2100000, guid: aad93d692e1f6ab4b9e9da90bb2825ee, type: 2}
+  epiphanyDuration: 0
+  epiphanyValues: []
+  unlockableItems:
+  - rune_radius
+  epiphanyChargeMultiplier: 0
+  lightConfig_phase1: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_phase2: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_phase2_firstBuildup: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_phase2_secondBuildup: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_phase3: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_phase3_firstBuildup: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_preBoss: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_boss: {fileID: 11400000, guid: 4b957af3bf6b5f34cb842f95f8798442, type: 2}
+  lightConfig_preEpiphany: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_epiphany: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_end: {fileID: 11400000, guid: b34996c46d8c91649b0bca840b4d82e7, type: 2}
+  lightConfig_catacombs: {fileID: 11400000, guid: 8b3111823d12ef042811e5d594405d82, type: 2}
+  lightConfig_phase1_alt: {fileID: 0}
+  lightConfig_phase2_alt: {fileID: 0}
+  lightConfig_phase3_alt: {fileID: 0}
+  levelDoorMaterial: {fileID: 0}
+  bossColor: {r: 0.7830189, g: 0.025854412, b: 0.025854412, a: 1}
+  statConfigs: []
+  associatedYear: 0
+  historicalSequenceYear: 0
+  shortcutColor_progression: {r: 0.8773585, g: 0.5501262, b: 0.28555536, a: 1}
+  shortcutColor_trivia: {r: 0, g: 0, b: 0, a: 0}
+  shortcutColor_bossTrivia: {r: 0, g: 0, b: 0, a: 0}
+  cadreColor: {r: 0, g: 0, b: 0, a: 0}
+  drawingTitle:
+  drawing_plan: {fileID: 0}
+  drawings_color: []
+  drawings_line: []
+  drawings_shape: []
+  bestiaryFrame: {fileID: 0}
+  bestiaryFrame_line: {fileID: 0}
+  bestiaryDescriptionType: 0
+  bestiaryParameters: []
+  bestiaryDescriptionPosition: {x: 0, y: 0}

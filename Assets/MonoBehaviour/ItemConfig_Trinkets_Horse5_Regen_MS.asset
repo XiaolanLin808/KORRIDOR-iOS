@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Trinkets_Horse5_Regen_MS
+  m_EditorClassIdentifier:
+  itemName: Sermon
+  bonuses:
+  - type: 16
+    amount: 35
+  - type: 49
+    amount: 6
+  type: 2
+  requirement: 0
+  color: {r: 0.7830189, g: 0.5355987, b: 0.114498034, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: d895aaf44ed0bd44d88aa97d3a1c9618, type: 2}
+  mesh: {fileID: 4300000, guid: 1715ef459401a044a826791ddf42d06a, type: 2}
+  meshOffset: {x: 0.8, y: 0.45, z: -1.16}
+  meshRotation: {x: 0, y: 78.8, z: 0}
+  material: {fileID: 2100000, guid: 4c639b52fe599ad4f924e429bd1535d5, type: 2}
+  mask: {fileID: 0}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: trinket_regenms
+  soundName: PutDown_Wood
+  putDownSoundName: PutDown_Wood
+  requiredTrivia: D5
+  price: 1750
+  sellPrice: 875
+  currency: 0
+  offeringAmount: 1
+  hash: 0

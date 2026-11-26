@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Rune_Echo
+  m_EditorClassIdentifier:
+  itemName: Echo
+  bonuses:
+  - type: 101
+    amount: 60
+  type: 1
+  requirement: 0
+  color: {r: 0.49411768, g: 0.30588236, b: 0.9568628, a: 1}
+  unlockable: 1
+  rare: 1
+  sprite: {fileID: 21300000, guid: aefe3aa3149671d4b87b31d8bf0a0dbc, type: 2}
+  mesh: {fileID: 4300000, guid: fddf411b42cea54448b5882320f25045, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: 3a6dcd4edd9614042be4c5160fe28050, type: 2}
+  mask: {fileID: 2800000, guid: 9dfc37b7149bcb44a8e316b94b39725a, type: 3}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: rune_echo
+  soundName: Rune_Magic
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 0
+  currency: 0
+  offeringAmount: 0
+  hash: 0

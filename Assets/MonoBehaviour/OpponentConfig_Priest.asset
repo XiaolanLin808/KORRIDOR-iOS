@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Priest
+  m_EditorClassIdentifier:
+  opponentName: Priest
+  prefab: {fileID: 1709254077376921, guid: 7b2b16b2bfa7d494a9eea1147ae931c9, type: 2}
+  poolingAmount: 8
+  baseHpPerStage: 3200000064000000c800000090010000bc020000f401000058020000bc020000
+  hpPerSegment: 50
+  hpPerSegmentPerStage: 50
+  moneyGiven: 0
+  size: 1
+  lockedVerticalIncrements: 3
+  locksInFront: 1
+  locksInBack: 1
+  locksAllSlotsOnLine: 0
+  alwaysDisplayHP: 1
+  type: 4
+  doNotDance: 0
+  deathSound: Death_Priest
+  deathDuration: 0
+  objectSpawnedOnDeath: {fileID: 1709254077376921, guid: fc51266e384ca0a4789e6b5ac4151613, type: 2}
+  extraDeathFXNames:
+  - Priest_Death
+  bloodColor: {r: 0, g: 0, b: 0, a: 0}
+  splatTextureIndex: 0
+  gibbletMeshIndex: 0
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 0

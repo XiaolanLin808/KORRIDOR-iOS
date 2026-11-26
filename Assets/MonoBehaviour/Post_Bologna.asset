@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 250344640, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
+  m_Name: Post_Bologna
+  m_EditorClassIdentifier:
+  components:
+  - {fileID: 11400000, guid: 113f32b4f7c3da541a6b346c5d239ab5, type: 2}
+  - {fileID: 11400000, guid: 68a0ba226006b4c4b9bc29b5e9ca6ab1, type: 2}
+  - {fileID: 11400000, guid: 3b498590e3e0c2146bdc5422813358ae, type: 2}
+  - {fileID: 11400000, guid: 45fcf8ea2488a184d8fee5b89299c1dd, type: 2}
+  - {fileID: 11400000, guid: ae10b0ed83b76f24b8fae93fe85de05d, type: 2}
+  - {fileID: 11400000, guid: 19f14b126d4f6f04dad812af7ab6dec8, type: 2}
+  - {fileID: 11400000, guid: c4c2f2fcff071dd41a5c2968948f5835, type: 2}
+  - {fileID: 11400000, guid: a83dc9d753b57cd4bb60338ae5a50d76, type: 2}
+  - {fileID: 11400000, guid: 2c387a00aeb753443a90ebde8fe2b8fb, type: 2}
+  - {fileID: 11400000, guid: 0249d2f104274234e96acee93717546a, type: 2}
+  - {fileID: 11400000, guid: 0ab66ef431cc5884ca831ade4d470521, type: 2}
+  - {fileID: 11400000, guid: bfc6a8386f3d7eb46b36a05ef9d3aab5, type: 2}
+  - {fileID: 11400000, guid: 08b65448f2883834c9c7cf4e10d12984, type: 2}
+  - {fileID: 11400000, guid: 7c2257596bc114c40832fc6d5863f3aa, type: 2}
+  - {fileID: 11400000, guid: ea16fa061429e34479dfbb74d41c6f7f, type: 2}
+  - {fileID: 11400000, guid: 244da224149a6e54fbcdb78e44e476c3, type: 2}
+  - {fileID: 11400000, guid: 8d2e8576e75b3834a969b2d6fb297519, type: 2}
+  - {fileID: 11400000, guid: c097f3fb56038d543ae0b14da12be358, type: 2}
+  - {fileID: 11400000, guid: d5d27d043d847ff4fa50c959cfef887a, type: 2}

@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6a554166fff0eae785c808540e42c9b, type: 3}
+  m_Name: BossPatternConfig_Tutorial
+  m_EditorClassIdentifier:
+  patterns:
+  - spawnsObject: 0
+    spawnedObject: {fileID: 0}
+    playsFX: 0
+    fxName:
+    spawnFXName:
+    bossAbility: 9
+    opponentConfig: {fileID: 0}
+    slots:
+    delayBetweenSlots: 0
+    launchAmount: 0
+    delayBetweenLaunchOnSameSlot: 0
+    zOffset: 0
+    delayBeforeNextWave: 0
+    animate: 0
+  - spawnsObject: 0
+    spawnedObject: {fileID: 0}
+    playsFX: 0
+    fxName:
+    spawnFXName:
+    bossAbility: 0
+    opponentConfig: {fileID: 11400000, guid: 2e7803b1dfa1ce049a7b5d75b3d633ff, type: 2}
+    slots: 00000000010000000400000005000000
+    delayBetweenSlots: 0
+    launchAmount: 8
+    delayBetweenLaunchOnSameSlot: 0.25
+    zOffset: 0
+    delayBeforeNextWave: 3.5
+    animate: 0
+  - spawnsObject: 0
+    spawnedObject: {fileID: 0}
+    playsFX: 0
+    fxName:
+    spawnFXName:
+    bossAbility: 8
+    opponentConfig: {fileID: 0}
+    slots:
+    delayBetweenSlots: 0
+    launchAmount: 0
+    delayBetweenLaunchOnSameSlot: 0
+    zOffset: 0
+    delayBeforeNextWave: 0
+    animate: 0
+  - spawnsObject: 0
+    spawnedObject: {fileID: 0}
+    playsFX: 0
+    fxName:
+    spawnFXName:
+    bossAbility: 0
+    opponentConfig: {fileID: 11400000, guid: 2e7803b1dfa1ce049a7b5d75b3d633ff, type: 2}
+    slots: 02000000030000000400000005000000
+    delayBetweenSlots: 0
+    launchAmount: 8
+    delayBetweenLaunchOnSameSlot: 0.25
+    zOffset: 0
+    delayBeforeNextWave: 3.5
+    animate: 0
+  - spawnsObject: 0
+    spawnedObject: {fileID: 0}
+    playsFX: 0
+    fxName:
+    spawnFXName:
+    bossAbility: 10
+    opponentConfig: {fileID: 0}
+    slots:
+    delayBetweenSlots: 0
+    launchAmount: 0
+    delayBetweenLaunchOnSameSlot: 0
+    zOffset: 0
+    delayBeforeNextWave: 0
+    animate: 0
+  - spawnsObject: 0
+    spawnedObject: {fileID: 0}
+    playsFX: 0
+    fxName:
+    spawnFXName:
+    bossAbility: 0
+    opponentConfig: {fileID: 11400000, guid: 2e7803b1dfa1ce049a7b5d75b3d633ff, type: 2}
+    slots: 00000000010000000200000003000000
+    delayBetweenSlots: 0
+    launchAmount: 8
+    delayBetweenLaunchOnSameSlot: 0.25
+    zOffset: 0
+    delayBeforeNextWave: 3.5
+    animate: 0
+  patterns_phase2:
+  - spawnsObject: 0
+    spawnedObject: {fileID: 0}
+    playsFX: 0
+    fxName:
+    spawnFXName:
+    bossAbility: 0
+    opponentConfig: {fileID: 11400000, guid: 2e7803b1dfa1ce049a7b5d75b3d633ff, type: 2}
+    slots: 000000000100000002000000030000000400000005000000
+    delayBetweenSlots: 0
+    launchAmount: 15
+    delayBetweenLaunchOnSameSlot: 0.2
+    zOffset: 0
+    delayBeforeNextWave: 3
+    animate: 0
+  patterns_phase3: []

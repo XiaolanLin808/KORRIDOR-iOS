@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Imp_Swarm
+  m_EditorClassIdentifier:
+  opponentName: Imp_Swarm
+  prefab: {fileID: 1709254077376921, guid: a6a9886a892d30643815100bd4cc9dfd, type: 2}
+  poolingAmount: 300
+  baseHpPerStage: 2300000064000000c80000004d010000f4010000bc020000a5030000b0040000
+  hpPerSegment: 0
+  hpPerSegmentPerStage: 0
+  moneyGiven: 1
+  size: 1
+  lockedVerticalIncrements: 0
+  locksInFront: 0
+  locksInBack: 0
+  locksAllSlotsOnLine: 0
+  alwaysDisplayHP: 0
+  type: 0
+  doNotDance: 0
+  deathSound: Death_Imp
+  deathDuration: 0.2
+  objectSpawnedOnDeath: {fileID: 0}
+  extraDeathFXNames: []
+  bloodColor: {r: 0.4056604, g: 0.20728052, b: 0.18560877, a: 0.09803922}
+  splatTextureIndex: 0
+  gibbletMeshIndex: 0
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 1

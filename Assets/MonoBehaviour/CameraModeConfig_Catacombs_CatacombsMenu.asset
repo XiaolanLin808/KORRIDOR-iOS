@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7720de7ec691b616da4b37328e6b4054, type: 3}
+  m_Name: CameraModeConfig_Catacombs_CatacombsMenu
+  m_EditorClassIdentifier:
+  position: {x: 1.2, y: 2.82, z: 0.94}
+  eulerRotation: {x: 13.1, y: -7.35, z: 0}
+  fov: 39
+  transitionTime: 1.2

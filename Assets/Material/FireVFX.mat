@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FireVFX
+  m_Shader: {fileID: 4800000, guid: 024139d31b6618241ae9d8f4b183c83f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _Base_Scale: 1
+      _Base_Speed: 4
+      _Blend_Opacity: 1
+      _Core_Power: 1.76
+      _Core_Strength: 3
+      _METALNESS: 0
+      _Overlay_Scale: 4
+      _Overlay_Speed: 2
+      _QueueControl: 0
+      _QueueOffset: 0
+      _Radial_Gradient_Power: 0.57
+      _SPECULAR_IOR: 1.5
+      _SPECULAR_ROUGHNESS: 0
+      _Vertical_Gradient_Power: 1.94
+      _Width_Adjustment: 0.29
+    m_Colors:
+      _BASE_COLOR: {r: 0, g: 0, b: 0, a: 0}
+      _Color_1: {r: 9.858966, g: 4.3300557, b: 0.36132348, a: 0}
+      _Color_2: {r: 4.924577, g: 2.7926962, b: 0, a: 0}
+      _EMISSION_COLOR: {r: 0, g: 0, b: 0, a: 0}
+      _SPECULAR_COLOR: {r: 1, g: 1, b: 1, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

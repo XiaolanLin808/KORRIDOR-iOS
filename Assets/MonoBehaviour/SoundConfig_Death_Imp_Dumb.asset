@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Death_Imp_Dumb
+  m_EditorClassIdentifier:
+  soundName: Death_Imp_Dumb
+  clips:
+  - {fileID: 8300000, guid: 8735d48621945564cb1f71bfd05598f9, type: 3}
+  - {fileID: 8300000, guid: b059f3df094afeb498964bd5032e993b, type: 3}
+  - {fileID: 8300000, guid: 70e75613a8d31a440830b020b2c8c054, type: 3}
+  - {fileID: 8300000, guid: 14448484d0530a648bfb5f557db98946, type: 3}
+  - {fileID: 8300000, guid: 64e223f53d19a7e49a2d8986e47ed99b, type: 3}
+  - {fileID: 8300000, guid: e0a3068ba8181274aa4192ea07916d4b, type: 3}
+  - {fileID: 8300000, guid: a9383307a82e89649a05d0ee459592d4, type: 3}
+  - {fileID: 8300000, guid: bab5b743db5acde40a571ac7360efc37, type: 3}
+  - {fileID: 8300000, guid: b5a081a2a6da0a74f9076affd6a7225f, type: 3}
+  - {fileID: 8300000, guid: 8a596b3f0468ffc428834c0beb6fe771, type: 3}
+  - {fileID: 8300000, guid: d195ff569a784784584fefc96dc8ac51, type: 3}
+  - {fileID: 8300000, guid: 3a3c07620ec51e04e95bbf64deaa79b2, type: 3}
+  - {fileID: 8300000, guid: 2fe3a7b936fee8d4fabac46c1d67ec4d, type: 3}
+  minVolume: 0.647
+  maxVolume: 0.694
+  minPitch: 0.953
+  maxPitch: 1.101
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.7

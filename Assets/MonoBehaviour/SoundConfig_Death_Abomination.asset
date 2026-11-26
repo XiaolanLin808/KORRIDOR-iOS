@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Death_Abomination
+  m_EditorClassIdentifier:
+  soundName: Death_Abomination
+  clips:
+  - {fileID: 8300000, guid: beb2307a8a89a05418e846d02a40df26, type: 3}
+  - {fileID: 8300000, guid: c8c16673a02fbc441b9fcde9d922bc14, type: 3}
+  - {fileID: 8300000, guid: 81f8817add9905e49913def799f01b45, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.3

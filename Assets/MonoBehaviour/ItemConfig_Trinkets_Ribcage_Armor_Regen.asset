@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Trinkets_Ribcage_Armor_Regen
+  m_EditorClassIdentifier:
+  itemName: Ribcage
+  bonuses:
+  - type: 14
+    amount: 30
+  - type: 40
+    amount: 10
+  type: 2
+  requirement: 0
+  color: {r: 0.7830189, g: 0.5355987, b: 0.114498034, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: fe87d27c08a73d144831cfc3c7f02add, type: 2}
+  mesh: {fileID: 4300000, guid: 473d47a6dd6d48d4fb7e2e4bb1877b88, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: c99f5e29206d11d4e90f24209d1fbbd8, type: 2}
+  mask: {fileID: 0}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: trinket_armorregen
+  soundName: Collect_Bone
+  putDownSoundName: PutDown_Bone
+  requiredTrivia:
+  price: 1750
+  sellPrice: 875
+  currency: 0
+  offeringAmount: 1
+  hash: 0

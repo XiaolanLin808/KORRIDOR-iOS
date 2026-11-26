@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Imp_Mercenary_Brawler
+  m_EditorClassIdentifier:
+  opponentName: Imp_Mercenary_Brawler
+  prefab: {fileID: 1709254077376921, guid: 949929e2f1b0cd84ba91fbb18e7ba684, type: 2}
+  poolingAmount: 3
+  baseHpPerStage: 90010000e8030000d0070000800c0000f811000070170000401f0000f82a0000983a0000204e00003075000060ea0000f0490200
+  hpPerSegment: 0
+  hpPerSegmentPerStage: 0
+  moneyGiven: 20
+  size: 1
+  lockedVerticalIncrements: 0
+  locksInFront: 0
+  locksInBack: 0
+  locksAllSlotsOnLine: 0
+  alwaysDisplayHP: 1
+  type: 1
+  doNotDance: 0
+  deathSound: BuyMercenary
+  deathDuration: 0
+  objectSpawnedOnDeath: {fileID: 0}
+  extraDeathFXNames:
+  - MercenaryEffect_Giant
+  bloodColor: {r: 0.13363294, g: 0.18315805, b: 0.3679245, a: 0.34117648}
+  splatTextureIndex: 2
+  gibbletMeshIndex: 0
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 1

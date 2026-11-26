@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa743e4038b8ee8114afd31bbd51684a, type: 3}
+  m_Name: ShopConfig_Ge1_Constantinople
+  m_EditorClassIdentifier:
+  shopName: constantinople
+  offeredItems:
+  - {fileID: 11400000, guid: 940a7e555ae10c348a4ffb12bae79bf3, type: 2}
+  - {fileID: 11400000, guid: fad9fd60b72657b40a747819cc72182d, type: 2}
+  - {fileID: 11400000, guid: 004b79aecc3490f44adc57ec9216b40f, type: 2}
+  - {fileID: 11400000, guid: 1319717d109ca7a4cb2d16ce3fb0cec9, type: 2}
+  - {fileID: 11400000, guid: 9447d207216a23640b371086afe63345, type: 2}
+  - {fileID: 11400000, guid: a657bcca3529dc3408a17baa4d97313a, type: 2}
+  - {fileID: 11400000, guid: a2f797adda764fb408b1c8315483a5e9, type: 2}
+  - {fileID: 11400000, guid: 8b6c9d9404dfe2145b15b7b52b7a619c, type: 2}
+  - {fileID: 11400000, guid: 3ca25344ed46dfd49ac8371390fc11ca, type: 2}
+  - {fileID: 11400000, guid: 9346f2c9351b3e4488a316b809d5e9d9, type: 2}
+  - {fileID: 11400000, guid: f0aa0a9a5bb8b424bb7422ed4d67034e, type: 2}
+  - {fileID: 11400000, guid: 29696b2430ddd0d46908b2938986f365, type: 2}
+  requireGemsToMakeOffers: 0
+  requireMarksToMakeOffers: 1
+  offeringAmount: 2
+  mark: 1

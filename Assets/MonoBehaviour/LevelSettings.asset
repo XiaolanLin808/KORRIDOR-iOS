@@ -1,0 +1,224 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 215833703bf604d416c473f8e7e9c55e, type: 3}
+  m_Name: LevelSettings
+  m_EditorClassIdentifier:
+  tutorialLevel: {fileID: 11400000, guid: be0ae37d253b86b44bad2cbc0b9ce2c6, type: 2}
+  levels:
+  - {fileID: 11400000, guid: 504739c4219dd6349aa67faf903ba77c, type: 2}
+  - {fileID: 11400000, guid: a7dce92857e3bce4286393f419e0be64, type: 2}
+  - {fileID: 11400000, guid: dca7c153576232f4a9793edbcc5d593a, type: 2}
+  - {fileID: 11400000, guid: fad591bd8fd56ac499cb78168d79b86b, type: 2}
+  - {fileID: 11400000, guid: 366ee975b8124c94ea34d98802320a2f, type: 2}
+  - {fileID: 11400000, guid: cb271ece665417a45a88af568baf70c0, type: 2}
+  altLevel0SegmentSpawnParameters:
+  - segments:
+    - {fileID: 11400000, guid: 84abe4cc50951314ca4c925c02309929, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 07678ce22c8323640abfbca185fae1f1, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: c2146af5aa4723c4b8c1180d2754d933, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 2f575ab561f167a489e9f8e7e14d7458, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7f4df49538eba1249882c625a001475e, type: 2}
+    - {fileID: 11400000, guid: b3e86c1607036024baa6f56a676618e5, type: 2}
+    - {fileID: 11400000, guid: f7afad5dec976374f96413543f5ea0d7, type: 2}
+    - {fileID: 11400000, guid: 8ca85dda3430a804fa2ececdcd9d46dd, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: a313aa806becc244ebe818e6eff6cc80, type: 2}
+    - {fileID: 11400000, guid: be65080419a21bb4e9971ce2e03f502a, type: 2}
+    - {fileID: 11400000, guid: 3ac0e794ab1681c4d8c1b0dd6b87c3b5, type: 2}
+    - {fileID: 11400000, guid: 61e23e98e2dbc334996fd9d6eb7f3b54, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 6b761a64f4d36864c9297f371c7b3ebd, type: 2}
+    - {fileID: 11400000, guid: 1b33a3089d0273e4a91795db7c0ef3c1, type: 2}
+    - {fileID: 11400000, guid: 25f7f01b4a6aa894283a59624a305197, type: 2}
+    - {fileID: 11400000, guid: 8bccccabb89ac0e49a2c42d6f192f4cf, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 8176736d8ced3004885c2eb3a2e6ca88, type: 2}
+    - {fileID: 11400000, guid: 9a05e259f79f5b5438ee893a4fd555fd, type: 2}
+    - {fileID: 11400000, guid: 307542483adae264890c80d52cb4f216, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 88092e95a94a3e448ac1578ee7e22e6c, type: 2}
+    - {fileID: 11400000, guid: f1860770b54332e4eadda0dca75d6b0c, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7b221e8df766fb045b48fcb21debde74, type: 2}
+    - {fileID: 11400000, guid: 0ed319e021765a546a9cd1c550ed6e87, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 30a2a00edf6aac3499b8790f245d916c, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 6aaa0a9cf41569042b6a5e876dc01f17, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 4eab8ecc5fa463f46b7d415b0c6ca47f, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 0a64a7e73d39cf0498ab800a217c4cdf, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 3fa357e3bacaf0c4c96e631b8f20097e, type: 2}
+    - {fileID: 11400000, guid: 87509aa50dd283b43acbb2851f687312, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: c6b7808adffadc14d9a2d7cbfae64da5, type: 2}
+    - {fileID: 11400000, guid: 0a74e7be6b4187145abdc4f1b7632b42, type: 2}
+    - {fileID: 11400000, guid: efefcaf8f9227744baf411eedea2cd63, type: 2}
+    - {fileID: 11400000, guid: 766ea44639d68a548b69782c855dbbf9, type: 2}
+    - {fileID: 11400000, guid: 0280d7e0ce31b224a887c9af66883a6c, type: 2}
+    - {fileID: 11400000, guid: f876b1b862e731146a655b0eab650e20, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 534b2e3a27da840438871ad997a47522, type: 2}
+    - {fileID: 11400000, guid: 40c60e6a2c2a6e14f83d741f9616960b, type: 2}
+    - {fileID: 11400000, guid: ce24eb7980a429e4481c66db4ea302a0, type: 2}
+    - {fileID: 11400000, guid: ea500039503f6174abb3715759a9192f, type: 2}
+    - {fileID: 11400000, guid: ca7a5539bd95bbe4285f72a623fcbeef, type: 2}
+    - {fileID: 11400000, guid: ce2511eb00cc07e499f56a2004b2e701, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: f876ad9a2225c79439c1a2c6e95ca76a, type: 2}
+    - {fileID: 11400000, guid: ade1ef3810c4d9f43a8f80e4d12fd0e4, type: 2}
+    - {fileID: 11400000, guid: 256d71d9e6ba98249af615c8aef7b33f, type: 2}
+    - {fileID: 11400000, guid: b43cc7ae40c1175438fa3178c9d37e8f, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: f189c66c552792c43a00b0357a16d423, type: 2}
+    - {fileID: 11400000, guid: dddf0d46a67f0ce4b96b29803340504a, type: 2}
+    - {fileID: 11400000, guid: 36cf33fe596d3aa41a101de82869b03b, type: 2}
+    - {fileID: 11400000, guid: 1511a6281d30e1c4c8d94cc9f07ebce8, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: c00594ec777183a40a1c2206d024c47b, type: 2}
+    - {fileID: 11400000, guid: dbcababc75baa91409c3313f90787d93, type: 2}
+    - {fileID: 11400000, guid: c19e685fa0bea604aaa15681aaf7b370, type: 2}
+    - {fileID: 11400000, guid: c5793564ad246ea41a3030f3816367ec, type: 2}
+    - {fileID: 11400000, guid: 86c1eebdf41ecff49ac40f7164e567f4, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: bddc592bbb50822478c8ec01419ee1e3, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7fad3cdd565149645a23c6d5dae096ee, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 998ce68187d8be640b92353d119d4d85, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7b00ad5ea6dd2c842abac149fb0b0617, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 32c3429f199c7e945be10f3c3dce9f14, type: 2}
+    - {fileID: 11400000, guid: f1c3dbd7fe6989a4aa665e385936e3cb, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 8d354c5ee0e13c54b95a6349fb3e6a5d, type: 2}
+    - {fileID: 11400000, guid: 23d0e9999d88d2a44ab67154378e618e, type: 2}
+    - {fileID: 11400000, guid: 42ce687421630f743bf0cb0206b0ad73, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 1ee1a61890983f547b91fc759beffead, type: 2}
+    - {fileID: 11400000, guid: 242569ccdd7c0614d9f2f49cf036b6c2, type: 2}
+    - {fileID: 11400000, guid: a894f46bd0939c343b0cfb472d75cf80, type: 2}
+    - {fileID: 11400000, guid: 9590b34da5eaa9745ab6f502bae3caf5, type: 2}
+    - {fileID: 11400000, guid: 2bac2b135418cb3438388cb93c0a0976, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 60e3c7e861b3e0d4da813c5410eb9e90, type: 2}
+    - {fileID: 11400000, guid: 54523c75d7988ef4c9a35da34b5b52b6, type: 2}
+    - {fileID: 11400000, guid: 89c63bc3882b4be4986703e2f8ac791a, type: 2}
+    - {fileID: 11400000, guid: 86fd99b0d3f69be42b88f61ca7693ee6, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: f600c627abcd3f846b23dba4782a72a5, type: 2}
+    - {fileID: 11400000, guid: b6ec455e1295c31438429ae11ea4a48d, type: 2}
+    - {fileID: 11400000, guid: 4ab560b59d4770d448a00969ad128fed, type: 2}
+    - {fileID: 11400000, guid: 822896047803e224eb6c2d99e127954b, type: 2}
+    - {fileID: 11400000, guid: bdf3080343aa98046aecf3448af2fcea, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 9fe8b015bcab9074da89ea48d6c5cc49, type: 2}
+    - {fileID: 11400000, guid: da5ac8a64edf03e46b4cd1bf1e0a0b70, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 882c08c0ca3206a41ba9d877543f3d6c, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: ce59240ab8a0d49429ad645a584a432a, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 63527c413d36d7a4eb84819a92bec74e, type: 2}
+  finalBossSecondPhasePatterns: {fileID: 11400000, guid: 1798572bfbdc32b43a7736526872f230, type: 2}
+  segmentGenerationAmount: 2
+  firstSegmentAddedDistance: 43
+  firstSegmentAddedDistance_tutorial: 41.4
+  pulsatingLightSpeeds:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 8
+  - 8
+  - 8
+  - 8
+  - 4
+  - 4
+  - 2
+  - 1
+  - 4
+  - 4
+  - 8
+  - 8
+  - 8
+  - 4
+  - 8
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  dancingChunks: 0e000000190000001a000000
+  opponentSpawnIncrementCount: 33
+  opponentSlotsAmount: 6
+  opponentSpawnWidth: 7
+  opponentDistanceFromSegmentStart: 4.5
+  opponentDistanceFromSegmentEnd: 3
+  mammonConfig: {fileID: 0}
+  mercenariesConfigs:
+  - {fileID: 11400000, guid: f743c050dfbf04149a5ba9af51b62b7f, type: 2}
+  - {fileID: 11400000, guid: bda4b760576b5c14fab85b9e94bb6cfa, type: 2}
+  - {fileID: 11400000, guid: 86f02788f818b6b418a23d3aceecef58, type: 2}
+  - {fileID: 11400000, guid: 607ad5deeeb4b454aada9c467ccbc950, type: 2}
+  - {fileID: 11400000, guid: 47c917e9588e073449df7f3cd13c24b8, type: 2}
+  - {fileID: 11400000, guid: 98ec32ac9fde41548bc373948c37e3a8, type: 2}
+  gateBound: -2
+  gemItemPool: {fileID: 11400000, guid: 89d9b71c5e2bdc0409ba8bd6d34819ce, type: 2}
+  runeItemPool: {fileID: 11400000, guid: 03ea53f86413e794086a51456a84c276, type: 2}
+  altar: {fileID: 1709254077376921, guid: 59dd78f528db42a499cbc56383f7c17b, type: 2}
+  altarSegments: 0a00000015000000
+  maxSpawnIncrementBeforeAltar: 13
+  maxSpawnIncrementBeforeMammon: 27
+  runeSegments: 03000000080000000d00000013000000180000001d000000
+  runeGateColor: {r: 0.8207547, g: 0.19626743, b: 0, a: 1}
+  runeSegments_endlessLevel1: 010000000f0000001a000000
+  runeSegments_endlessLevel2: 06000000110000001f000000
+  runeSegments_endlessLevel3: 040000000f0000001c000000
+  runeSegments_endlessLevel4: 070000001400000019000000
+  runeSegments_endlessLevel5: 050000000c0000001b000000
+  unlockableItems_demo:
+  - rune_sidecannons
+  - rune_bloodlust
+  - rune_giant
+  - rune_focus
+  - rune_passion
+  shops:
+  - {fileID: 11400000, guid: 1f165069afefc1448823bc35e1d43a73, type: 2}
+  - {fileID: 11400000, guid: ccdea386dcc3e5544b783cd646c09aba, type: 2}
+  - {fileID: 11400000, guid: ed6f2e17f3ce52b4fa332b758a9c1cda, type: 2}
+  - {fileID: 11400000, guid: 5268ad7594c99cc42a4dbcd2d75ed94b, type: 2}
+  - {fileID: 11400000, guid: ca1a5b50b7b82304c816d88181facff1, type: 2}
+  - {fileID: 11400000, guid: a04b65a25ba10f64c9072ad055e37dd1, type: 2}
+  - {fileID: 11400000, guid: 90cf1e53c74b5d04fb0b6322643a16e0, type: 2}
+  bossFightDistance: 12
+  bossSpawnDistance: 21.825
+  bossHalfLifeMultiplier: 1.5
+  bossKilledGoldBonus: 400

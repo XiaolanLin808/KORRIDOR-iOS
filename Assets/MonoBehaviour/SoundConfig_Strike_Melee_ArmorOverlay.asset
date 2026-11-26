@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Strike_Melee_ArmorOverlay
+  m_EditorClassIdentifier:
+  soundName: Strike_Melee_ArmorOverlay
+  clips:
+  - {fileID: 8300000, guid: bbde8263b1579e34f87d260b96bdbf3b, type: 3}
+  - {fileID: 8300000, guid: aa432e6dca58a6f46b09e25f5f42e0c3, type: 3}
+  - {fileID: 8300000, guid: b30f0f25c06c379409f0f6061cd4db47, type: 3}
+  - {fileID: 8300000, guid: 27248e8fb66836f469c1a1fd35c9e5cc, type: 3}
+  - {fileID: 8300000, guid: fa76216db8697644287ea3bd4fc5ab75, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0

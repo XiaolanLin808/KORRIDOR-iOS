@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Troll_Sick
+  m_EditorClassIdentifier:
+  opponentName: Troll_Sick
+  prefab: {fileID: 1709254077376921, guid: 95067dcebd0047043952d06ed86f7e9c, type: 2}
+  poolingAmount: 10
+  baseHpPerStage: d007000070170000e02e0000f0550000a08c000010a40000c0da000040190100
+  hpPerSegment: 0
+  hpPerSegmentPerStage: 0
+  moneyGiven: 10
+  size: 2
+  lockedVerticalIncrements: 3
+  locksInFront: 0
+  locksInBack: 0
+  locksAllSlotsOnLine: 0
+  alwaysDisplayHP: 1
+  type: 6
+  doNotDance: 0
+  deathSound:
+  deathDuration: 0
+  objectSpawnedOnDeath: {fileID: 0}
+  extraDeathFXNames:
+  - Explosion_Troll_Plague
+  bloodColor: {r: 0.15452507, g: 0.4245283, b: 0.13016199, a: 0.36862746}
+  splatTextureIndex: 1
+  gibbletMeshIndex: 0
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 1

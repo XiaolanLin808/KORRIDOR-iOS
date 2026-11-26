@@ -1,0 +1,245 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31276b65418f0e9b7e94b20d51c007e4, type: 3}
+  m_Name: GameSettings
+  m_EditorClassIdentifier:
+  version: 1
+  majorPatch: 0
+  minorPatch: 1
+  gameMode: 0
+  startingScene: Menu
+  useSteam: 1
+  sendPlayerData: 1
+  playTutorial: 1
+  doLoadingScreen: 1
+  enableMusic: 1
+  enableUI: 1
+  steamDebugGUI: 0
+  canOpenConsole: 0
+  debugCommands: 0
+  resetOnPlay: 0
+  godMode: 0
+  itemsUnlockedCount: 0
+  banPagesUnlockedCount: 0
+  permanentRerollsCount: 0
+  openCatacombs: 0
+  skipLevelsFromCatacombs: 0
+  unlockBook: 0
+  unlockBed: 0
+  instantKillBoss: 0
+  customStart: 0
+  customStart_stage: 0
+  customStart_level: 0
+  customStart_segment: 0
+  currentCustomStartConfigID: 0
+  customStartConfigs:
+  - {fileID: 11400000, guid: b8a2e40056c0c0d47a6d91d9d4234df0, type: 2}
+  - {fileID: 11400000, guid: 4ca07c2e841783447bc53430c6e77450, type: 2}
+  - {fileID: 11400000, guid: 2f72b8813689d7041be4772fcf399175, type: 2}
+  - {fileID: 11400000, guid: 5ec5643e24dfc6045b96c1af2aa5f23f, type: 2}
+  priestGem: {fileID: 1709254077376921, guid: fc51266e384ca0a4789e6b5ac4151613, type: 2}
+  bonusTypeConfigs:
+  - {fileID: 11400000, guid: 5e031911d4b06554d9ac6ee84116bf79, type: 2}
+  - {fileID: 11400000, guid: 406b7ad202cc6a64ca9157cac9e8024b, type: 2}
+  - {fileID: 11400000, guid: 281cd97dbd98cee4594c06236de57752, type: 2}
+  - {fileID: 11400000, guid: a24d0e80867fbac459a2e041021faecc, type: 2}
+  - {fileID: 11400000, guid: 627f6e81be65a5a43832dc482eca5fa5, type: 2}
+  - {fileID: 11400000, guid: 2a18329b75f34f644af850990c2d6210, type: 2}
+  - {fileID: 11400000, guid: a86d65848182d8d4c82c3ca968b5b0f1, type: 2}
+  - {fileID: 11400000, guid: 2b7a0837546b56741aa0236101ba4069, type: 2}
+  - {fileID: 11400000, guid: 727f38b53404aef49b2a5fb60b5c6d58, type: 2}
+  - {fileID: 11400000, guid: bb22337717d8433488940a546a861d41, type: 2}
+  - {fileID: 11400000, guid: a1d07823190523a44b29f1eba2af14e9, type: 2}
+  - {fileID: 11400000, guid: c17972c83821eee40845aa99675661a1, type: 2}
+  - {fileID: 11400000, guid: 70d6813bd6ca0b34881e5b6c21444e72, type: 2}
+  - {fileID: 11400000, guid: 8bd732f7687b6b14486a66ce1893f7f2, type: 2}
+  - {fileID: 11400000, guid: 5155a95b9a4851d49b936276767d0c5f, type: 2}
+  - {fileID: 11400000, guid: bb49e1db04f96854f95fbe33c4be47ac, type: 2}
+  - {fileID: 11400000, guid: 84f942e28ad290b458b6158b02840208, type: 2}
+  - {fileID: 11400000, guid: 096c4be249d1c1d4da25318eeba217fc, type: 2}
+  - {fileID: 11400000, guid: d1690a6d6a5576c468d2f12857029e7e, type: 2}
+  - {fileID: 11400000, guid: b2a8d13baeb86624792a2cbfd734d959, type: 2}
+  - {fileID: 11400000, guid: 839590a814602fb4d815825c4525937d, type: 2}
+  - {fileID: 11400000, guid: 7ec0f6ad64f8ac74b86a9f759757c246, type: 2}
+  - {fileID: 11400000, guid: f90856152a769c444b9d16958390bd6a, type: 2}
+  - {fileID: 11400000, guid: 07b2d56e31a42424c990615005dbadf3, type: 2}
+  - {fileID: 11400000, guid: 0eee998149835a44884f1e5315de3158, type: 2}
+  - {fileID: 11400000, guid: 4118fda5e8407204080e6daa128fe14f, type: 2}
+  - {fileID: 11400000, guid: 704affe6d1a1ddd43ba3fbf00eecae69, type: 2}
+  - {fileID: 11400000, guid: 698837c5aa6ac93499a91e6567c01ba8, type: 2}
+  - {fileID: 11400000, guid: b8093ead2a97cfc458a5876fe873b8f4, type: 2}
+  - {fileID: 11400000, guid: d9dac68d67e814f4ba7fa841bd2acfff, type: 2}
+  - {fileID: 11400000, guid: 51e93ad77d9f3774fac9e26c4f393617, type: 2}
+  - {fileID: 11400000, guid: d4ee5ed97e8287248b1cfe53fd08d178, type: 2}
+  - {fileID: 11400000, guid: c91bc02c3bdea714c9020afc64ab41ce, type: 2}
+  - {fileID: 11400000, guid: 94f1a5291e98b6542a1eae0e06a7bd9d, type: 2}
+  - {fileID: 11400000, guid: b88a2c5d8b63b524793aebd3771a1ec0, type: 2}
+  - {fileID: 11400000, guid: d67efa50300333a4398407a144495044, type: 2}
+  - {fileID: 11400000, guid: b950009459d5d344d9ff5762cd2d5f47, type: 2}
+  - {fileID: 11400000, guid: 20c7f89abd4b1cc44a7bb31eaeb8ead1, type: 2}
+  - {fileID: 11400000, guid: 2172348ed44cb5247a2c1272faedb525, type: 2}
+  - {fileID: 11400000, guid: 4781c07e4498dcd4197c71cde30355d4, type: 2}
+  - {fileID: 11400000, guid: e070a45fa94d3ec41bd5112b5b5e0d07, type: 2}
+  - {fileID: 11400000, guid: ffb22de840128774ba1f238aa9fdf059, type: 2}
+  - {fileID: 11400000, guid: 06bace0a3e494744b987cfdd798d3bc9, type: 2}
+  - {fileID: 11400000, guid: cc70fbca912861f4ba586cd9a9e30a36, type: 2}
+  - {fileID: 11400000, guid: b346ff3a0c3c68f478a4649ce41c0031, type: 2}
+  - {fileID: 11400000, guid: d4f62188dfb71844a93c1238a9167713, type: 2}
+  - {fileID: 11400000, guid: 091c6016e3b5f5243a84534143124920, type: 2}
+  - {fileID: 11400000, guid: 5c8ee234d697f294190618ea7e21f132, type: 2}
+  - {fileID: 11400000, guid: d3fba607998aab24eb0323214d876aac, type: 2}
+  - {fileID: 11400000, guid: d5551d12a3c96ef4c87f4a4b8b0a40a8, type: 2}
+  - {fileID: 11400000, guid: 1fbcd9e5e7d915a44aa723a39aeff262, type: 2}
+  - {fileID: 11400000, guid: b8b37276dea5ff44fb72ac2391bf4db2, type: 2}
+  - {fileID: 11400000, guid: ee8f446b25ca856408e733c7ac2c2f17, type: 2}
+  - {fileID: 11400000, guid: 73a3fe86361c3714584176b7f2f5c52b, type: 2}
+  - {fileID: 11400000, guid: 7b2f28c133b433c4288ff6a0c57fd3c5, type: 2}
+  - {fileID: 11400000, guid: 4a8c9d326a7f1f6489811df2d97de752, type: 2}
+  - {fileID: 11400000, guid: 3fb85ef461a6f63478d445baf1ef4292, type: 2}
+  - {fileID: 11400000, guid: c19e00e742cbab1489b42851d4cbab3b, type: 2}
+  - {fileID: 11400000, guid: ef99b09e0df42d24995e787bf3af9d0f, type: 2}
+  - {fileID: 11400000, guid: 5a8f6d57a7b06b045a3e2ec2291f0393, type: 2}
+  - {fileID: 11400000, guid: 2b57ec6881540e541bc0d23256cb621a, type: 2}
+  - {fileID: 11400000, guid: 7f780adaffa541f499d278aae917028e, type: 2}
+  - {fileID: 11400000, guid: 07f749f5fd8345346bb61a6dbee9feeb, type: 2}
+  - {fileID: 11400000, guid: 98979bad09191a048ba38e50e2ce2dcf, type: 2}
+  - {fileID: 11400000, guid: 45ea71642f68a07438a1e52880083a09, type: 2}
+  - {fileID: 11400000, guid: fa78ed25a1fd3e5428ba8e4d66aa09ec, type: 2}
+  - {fileID: 11400000, guid: 1f67b2550cfcffa47b675d5c56e1b338, type: 2}
+  - {fileID: 11400000, guid: 174e188006b7e5c4fa8fa2b2942e4516, type: 2}
+  - {fileID: 11400000, guid: 5b97e5f62bc4d9544aff30d0e0ebe48c, type: 2}
+  - {fileID: 11400000, guid: bdc245a70a0dd234ea6153bd96e2412d, type: 2}
+  - {fileID: 11400000, guid: 88ac827c579047e4b833cc39bdff54fc, type: 2}
+  - {fileID: 11400000, guid: b7d8f61c9537340449ae46a253634d88, type: 2}
+  - {fileID: 11400000, guid: 9a686e2f798e03449b7459269af8aa0f, type: 2}
+  - {fileID: 11400000, guid: 4e075dbc2fa0d3041b567829938ba986, type: 2}
+  - {fileID: 11400000, guid: 0506d7012bd09f842bf1a224eac37c6c, type: 2}
+  - {fileID: 11400000, guid: 3222a563bc128374c9d763e9deb2af17, type: 2}
+  - {fileID: 11400000, guid: 7912b7c61437b854b98b0f6309442aa3, type: 2}
+  - {fileID: 11400000, guid: 7651f7a66e929c946803dba6771bae62, type: 2}
+  - {fileID: 11400000, guid: 1f62d8e05c06b494caa3024c7999cc21, type: 2}
+  - {fileID: 11400000, guid: a6647d7d92c84eb4a86fd28296f6e3f8, type: 2}
+  - {fileID: 11400000, guid: cfca5d5ae5e7e8d428abf41ad6a95685, type: 2}
+  - {fileID: 11400000, guid: dd7f052d869847f47abb49f5ab631fea, type: 2}
+  - {fileID: 11400000, guid: 031e8f732423727498c6826ff4593635, type: 2}
+  - {fileID: 11400000, guid: 497a08a659855ee49a309953d0176ba6, type: 2}
+  - {fileID: 11400000, guid: 40ba180933a7e864fafb206d174f5fd9, type: 2}
+  - {fileID: 11400000, guid: ff817c1af0a85e2498e42607439a767d, type: 2}
+  - {fileID: 11400000, guid: 8eb2db4f0af6207498a42648098b6e61, type: 2}
+  - {fileID: 11400000, guid: 8909807cc8f586244925f79d5abf19ef, type: 2}
+  - {fileID: 11400000, guid: a4a4a46334e22dc4890afbe03c646c99, type: 2}
+  - {fileID: 11400000, guid: e9f36067bf90f634c9e1bdcf0ac985b3, type: 2}
+  - {fileID: 11400000, guid: 6d541cf3c12444e40a2fe44c204912dc, type: 2}
+  - {fileID: 11400000, guid: 6a18ce446030fe34caeb574f2a4a29cd, type: 2}
+  - {fileID: 11400000, guid: d7c9d55e501d3d44eb5431e8417a3267, type: 2}
+  - {fileID: 11400000, guid: c206e48ea623b3e47bcd3bb261cd3247, type: 2}
+  - {fileID: 11400000, guid: 2e6aee2283e5e8c49b9a08a93498af75, type: 2}
+  - {fileID: 11400000, guid: 160babd194c5bac4bb0cf7e0defaace2, type: 2}
+  - {fileID: 11400000, guid: 376fc25f147be744f9467ccf147318e6, type: 2}
+  - {fileID: 11400000, guid: 5d71251ac55b0974e91063d206795389, type: 2}
+  - {fileID: 11400000, guid: 032a78ed8d33ab74482d45b8fdda30b5, type: 2}
+  - {fileID: 11400000, guid: c766df999f5885645ba26bb01f4affc7, type: 2}
+  - {fileID: 11400000, guid: 8c9e455079db7d84998a2369d035f1a7, type: 2}
+  - {fileID: 11400000, guid: e6f7be307c78e1e4db711d1f2ab404e6, type: 2}
+  - {fileID: 11400000, guid: 362fb00ee357fa946a88d5332a3457c0, type: 2}
+  - {fileID: 11400000, guid: a375d3fb4b741ac4f85b3dff5c3fec4d, type: 2}
+  - {fileID: 11400000, guid: 3af836c3d6b7d4644b6b7100f883f8c8, type: 2}
+  - {fileID: 11400000, guid: 48c649f05e89a304583965ae86e66c8a, type: 2}
+  - {fileID: 11400000, guid: 250f8b7b9d777604582f721132097e09, type: 2}
+  - {fileID: 11400000, guid: 28ba3da63ff2f9246852fbd81fea857b, type: 2}
+  - {fileID: 11400000, guid: e7b2cc02ecc363249be1a243554c8e22, type: 2}
+  - {fileID: 11400000, guid: 68497f3bc6c4dcf46a03584fcef0311c, type: 2}
+  - {fileID: 11400000, guid: b997a70e594ae7d4980a691f37f14aac, type: 2}
+  - {fileID: 11400000, guid: c5673c733295466479e7b7576a4df97e, type: 2}
+  - {fileID: 11400000, guid: 1d88b08341bedd74e9337146cc4672f2, type: 2}
+  - {fileID: 11400000, guid: f17da47d3f055374089dab5d44ce2362, type: 2}
+  - {fileID: 11400000, guid: 26e4935eb71e54a498e9783e39fc1db0, type: 2}
+  - {fileID: 11400000, guid: 0f9bed7b7861ad94e9de99efceb4b892, type: 2}
+  - {fileID: 11400000, guid: 8bf647ad6a1c69944bfb09474d852890, type: 2}
+  baseScrollSpeed: 3
+  corridorScrollSpeedMultiplier: 0.25
+  boundsWidth: 3
+  fadeInfoZ: 45
+  fadeInfoSpeed: 1
+  hpMeleeZ: 9
+  leftKeys: 140100007100000061000000
+  rightKeys: 1301000064000000
+  holyKeys: 65000000110100007a00000077000000
+  toggleAutoHolyKeys: 7400000012010000
+  enterKeys: 0d000000
+  pauseKeys: 1b000000200000000d000000
+  rerollKeys: 7200000031010000
+  loadingScreenTime: 5
+  specialBestiaryParameters:
+  - dataName: Imp_Mercenary_Bombastic
+    opponentName: Mining Company Imp
+    latinName: scelus leodiense
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 2aa3913179a477a46bd6c5690fab5b67, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 0377ae9658cf2c341800eedb247cc951, type: 2}
+    opponentDescription: Explodes when killed
+    positionOnPage: {x: -13, y: -190.57}
+    killGoal: 50
+    triviaName: M1
+  - dataName: Imp_Mercenary_Bone
+    opponentName: Great Company Imp
+    latinName: scelus anglicum
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 5fd20d24bb1af474385942a9435a0ce2, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: c910cde60b9a7af4da33fa8778b929ed, type: 2}
+    opponentDescription: Grants a Reroll Dice when killed
+    positionOnPage: {x: 371.95, y: -190.57}
+    killGoal: 50
+    triviaName: M2
+  - dataName: Imp_Mercenary_Beast
+    opponentName: Genoan Imp
+    latinName: scelus genuense
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 5f757616da453bb49a23095ea7699c87, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 2a24254bacd0e154ba80c6d69f21d99d, type: 2}
+    opponentDescription: Grants a temporary fire rate bonus when killed
+    positionOnPage: {x: 177.3, y: -190.57}
+    killGoal: 50
+    triviaName: M3
+  - dataName: Imp_Mercenary_Bishop
+    opponentName: Indulged Imp
+    latinName: scelus levanticum
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 3ab8ab265c180c34ebb53ec2a5432965, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 75a401e5becb81b40a1fc8576ecd06e5, type: 2}
+    opponentDescription: Refreshes your holy spell when killed
+    positionOnPage: {x: -10.3, y: -7.6}
+    killGoal: 50
+    triviaName: M4
+  - dataName: Imp_Mercenary_Burner
+    opponentName: Brabançon Imp
+    latinName: scelus brabantinum
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: eb90da99c5ea3894fa58525eead37679, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 812c4721338667d42b95679d137c433f, type: 2}
+    opponentDescription: Gives you temporary fire, pierce, and makes enemies combust when killed
+    positionOnPage: {x: 175.73, y: -7.6}
+    killGoal: 50
+    triviaName: M5
+  - dataName: Imp_Mercenary_Brawler
+    opponentName: Swiss Imp
+    latinName: scelus helveticum
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: dcd111a2805a4d94483d4da12f16fcc6, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 3386d3f389bffbe49bf8f299cca34e00, type: 2}
+    opponentDescription: Gives you temporary size, movement speed and regen when killed
+    positionOnPage: {x: 370.61, y: -7.6}
+    killGoal: 50
+    triviaName: M6
+  specialBestiaryDescriptionPosition: {x: -42.48, y: -205.6}
+  localizationSheet: {fileID: 4900000, guid: e57b141d82165034fa274a0204aa2be5, type: 3}
+  generateMusicCurves: 0

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_PlagueExplosion
+  m_EditorClassIdentifier:
+  soundName: PlagueExplosion
+  clips:
+  - {fileID: 8300000, guid: fa56d408ed68b864c95f5f33cee7887e, type: 3}
+  - {fileID: 8300000, guid: a9d18a9076d22034b851f61e62dacc43, type: 3}
+  - {fileID: 8300000, guid: 772d5a78ba5db8e44bf6a3ffd306bd9e, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 0.95
+  maxPitch: 1
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.1

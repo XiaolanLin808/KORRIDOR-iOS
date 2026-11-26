@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b1e2812e3b628db7dd52892abbf5da8, type: 3}
+  m_Name: CustomStartConfig_Showcase
+  m_EditorClassIdentifier:
+  nickName: Bruiser
+  customStart_priestCreditsPerStage: 15
+  customStart_goldPerLevel: 100000
+  customStart_marksPerLevel: 100
+  customStart_runes:
+  - rune_fire
+  - rune_lightning
+  - rune_noise
+  - rune_scar
+  - rune_silverbullet
+  - rune_onde
+  customStart_gemProportions:
+  - 0.3
+  - 0.45
+  - 0.1
+  - 0.15
+  - 0
+  customStart_trinketsPerStage: 4
+  customStart_trinkets:
+  - trinket_extensionsilverbullet
+  - trinket_rerollperlevelrome
+  - trinket_fireratemultipliersmall
+  - trinket_fireratedamage
+  - trinket_hppermark
+  - trinket_priestsexplode
+  - trinket_hppermark
+  - trinket_hppermark
+  - trinket_extensionscar
+  - trinket_fireratemultipliersmall
+  - trinket_fireratemultipliersmall

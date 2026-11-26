@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mat_Items_SeveredEye_GemVersion_Sacred
+  m_Shader: {fileID: 4800000, guid: e9b73e5c49643d444b65112f2bf2ea6d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _ColorMap:
+        m_Texture: {fileID: 2800000, guid: 2397f70a01c8e8444a9fe45a6fcf6db2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MAOSMap:
+        m_Texture: {fileID: 2800000, guid: f4446e55b6a257d46be21e3f6e077383, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NormalMap:
+        m_Texture: {fileID: 2800000, guid: dd5297c9285128e4183a925dfb316f97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _SampleTexture2D_76f0a01a3a054f92b55265ac361c44b2_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: e8222a9cc9aa68e4fb2c1e0ea9114c24, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _Blend_Opacity: 0.2
+      _BumpScale: 0.5
+      _ENVIRONMENTREFLECTIONS_OFF: 0
+      _EmissionStrength: 3
+      _Height_Parallax: 0.005
+      _Highlight_Blend_Opacity: 0.2
+      _Metallic_Strength: 1
+      _Occlusion_Strength: 0
+      _QueueControl: 0
+      _QueueOffset: 0
+      _Smoothness_Strength: 0.75
+    m_Colors:
+      _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+      _GemColor: {r: 1, g: 0.9450981, b: 0.58431375, a: 1}
+      _Offset: {r: 0, g: 0, b: 0, a: 0}
+      _Tiling: {r: 1, g: 1, b: 0, a: 0}
+      _TintColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

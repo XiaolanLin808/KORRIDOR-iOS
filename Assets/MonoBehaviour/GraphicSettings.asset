@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7612ef7147930d37d6a7521b374300ce, type: 3}
+  m_Name: GraphicSettings
+  m_EditorClassIdentifier:
+  blackScreenFadeSpeed: 1
+  playerAttackResetTimer: 0.33
+  debug_animatorCombatSpeedMultiplier: 1
+  attackDistance_left_x: -0.85
+  attackDistance_left_z: 1
+  damageColorByType:
+  - {r: 0.7529412, g: 0.7529412, b: 0.7529412, a: 1}
+  - {r: 0.7529412, g: 0.7529412, b: 0.7529412, a: 1}
+  - {r: 0.49803922, g: 0.30980393, b: 0.9529412, a: 1}
+  - {r: 0.8784314, g: 0.5686275, b: 0, a: 1}
+  - {r: 0.9056604, g: 0.9056604, b: 0.9056604, a: 1}
+  - {r: 0.9811321, g: 0.9811321, b: 0.9811321, a: 1}
+  - {r: 0.6886792, g: 0.4305722, b: 0.25663045, a: 1}
+  - {r: 0.82745105, g: 0.20784315, b: 0.25882354, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.88088876, g: 0.8867924, b: 0.8324136, a: 1}
+  - {r: 0.7411765, g: 0.79215693, b: 0.03137255, a: 1}
+  - {r: 0.74509805, g: 0.24313726, b: 0.34509805, a: 1}
+  - {r: 0.8396226, g: 0.7643734, b: 0.77965844, a: 1}
+  - {r: 0.25490198, g: 0.5019608, b: 0.14117648, a: 1}
+  - {r: 0.32156864, g: 0.18431373, b: 0.8705883, a: 1}
+  - {r: 0.9056604, g: 0.63025326, b: 0.23495908, a: 1}
+  - {r: 0.7169812, g: 0.091313645, b: 0.11047821, a: 1}
+  - {r: 0.45882353, g: 0.15294118, b: 0.6901961, a: 1}
+  moneyColor: {r: 1, g: 0.85490197, b: 0.4117647, a: 1}
+  markColor: {r: 0.11372549, g: 0.32156864, b: 0.11764706, a: 1}
+  bulletColor_fire: {r: 0.8784314, g: 0.5686275, b: 0, a: 1}
+  bulletColor_plague: {r: 0.7411765, g: 0.7921569, b: 0.03137255, a: 1}
+  bulletColor_scar: {r: 0.74509805, g: 0.24313726, b: 0.34509805, a: 1}
+  bulletColor_firePlague: {r: 0.8784314, g: 0.7871211, b: 0, a: 1}
+  bulletColor_fireScar: {r: 0.8784314, g: 0.2425111, b: 0, a: 1}
+  bulletColor_plagueScar: {r: 0.7921569, g: 0.43905526, b: 0.03137254, a: 1}
+  bulletColor_firePlagueScar: {r: 0.8207547, g: 0.1601703, b: 0, a: 1}
+  bulletColor_silver: {r: 0.6132076, g: 0.6132076, b: 0.6132076, a: 1}
+  bulletColor_normal: {r: 0.9150943, g: 0.9150943, b: 0.9150943, a: 1}
+  auraColor_base: {r: 0.30980393, g: 0.6784314, b: 0.7176471, a: 1}
+  itemFamiliesColors:
+  - {r: 0.12941177, g: 0.12941177, b: 0.12941177, a: 1}
+  - {r: 0.26666668, g: 0.30980393, b: 0.29803923, a: 1}
+  - {r: 0.6132076, g: 0.6132076, b: 0.6132076, a: 1}
+  - {r: 0.6117647, g: 0.6117647, b: 0.6117647, a: 1}
+  - {r: 0.2784314, g: 0.31764707, b: 0.2509804, a: 1}
+  - {r: 0.8000001, g: 0.454902, b: 0, a: 1}
+  - {r: 0.38431376, g: 0.42352945, b: 0.43921572, a: 1}
+  - {r: 0.38431373, g: 0.42352942, b: 0.4392157, a: 1}
+  - {r: 0.6415094, g: 0.6142755, b: 0.6142755, a: 1}
+  - {r: 0.49339727, g: 0.6132076, b: 0.46569064, a: 1}
+  - {r: 0.42181063, g: 0.4245283, b: 0.38648096, a: 1}
+  font_health: {fileID: 11400000, guid: 20813be0eeee81644b1f4351878a41a1, type: 2}
+  font_danger: {fileID: 11400000, guid: 01be3a2d776a19a46bcd67c89cc0715d, type: 2}
+  font_health_armorkillable: {fileID: 11400000, guid: 81401c52852eed74282879bf3d522b0e, type: 2}
+  debugCameraModes: 1
+  cameraMode_normal: {fileID: 11400000, guid: 711cb21d3b3108148856033b10077b85, type: 2}
+  cameraMode_epiphany: {fileID: 11400000, guid: e1064b5fecaa6be498b39d62991163f7, type: 2}
+  cameraMode_choice: {fileID: 11400000, guid: 3893ebbf38818ca47b08557da77359d0, type: 2}
+  cameraMode_boss: {fileID: 11400000, guid: d890a9c783a084342a727014a6641e6c, type: 2}
+  cameraMode_bossIntense: {fileID: 11400000, guid: 25aa3996dec91df4e9b040f24a8ce76f, type: 2}
+  cameraMode_bossFinisher: {fileID: 11400000, guid: 6e2dff2c5dbaaf74597c9387174aab7a, type: 2}
+  cameraMode_finalBossSecondPhase: {fileID: 11400000, guid: da5e0418625d538459c66356c0729bbc, type: 2}
+  cameraMode_end: {fileID: 11400000, guid: c82ff625bce39db4fa52d0b6a78f2e87, type: 2}
+  cameraMode_start: {fileID: 11400000, guid: 711cb21d3b3108148856033b10077b85, type: 2}
+  cameraMode_pact: {fileID: 11400000, guid: a130dd642b2788a4e84b7cb23975f867, type: 2}
+  cameraMode_catacombsMenu: {fileID: 11400000, guid: d12cac4e296e5944d8bae5dfac872b43, type: 2}
+  shakeStrength_damage: 0.028
+  shakeDuration_damage: 0.125
+  shakeStrength_pray: 0.04
+  shakeDuration_pray: 14
+  shakeStrength_holyBullet: 0.01
+  shakeDuration_holyBullet: 0.06
+  shakeStrength_bossArrival: 0.3
+  shakeDuration_bossArrival: 0.2
+  shakeStrength_boss: 0.025
+  shakeStrength_troll: 0.015
+  shakeDuration_troll: 0.1
+  shakeStrength_bossDeath: 0.07
+  sprite_altarClock: {fileID: 21300000, guid: e535a01d875d89044bdfb853d8c0306b, type: 2}
+  sprite_banPage: {fileID: 21300000, guid: 9110f70cdd74e6e47b3c488721c999bb, type: 2}
+  corridorLight_endless_phase1: {fileID: 11400000, guid: 8c609e3a1eea4964f84e1e57f18f0c3a, type: 2}
+  corridorLight_endless_phase2: {fileID: 11400000, guid: 1f7a0d716b870a345b5b373f273b05d3, type: 2}
+  corridorLight_endless_phase3: {fileID: 11400000, guid: c39a01ce2293bda4baa28b8027d296bc, type: 2}
+  corridorLight_endless_epiphany: {fileID: 11400000, guid: 70da8be3f9bb8664d837e4586ac558f8, type: 2}
+  mat_playersun: {fileID: 2100000, guid: 4f89b91b796f67c4bbea86ce383b1bbf, type: 2}
+  profiles_colorblindness:
+  - {fileID: 11400000, guid: f38239cbd095b66468f10bf6daff3a2d, type: 2}
+  - {fileID: 11400000, guid: dd01ae0b5f32984439afc0949c95256f, type: 2}
+  - {fileID: 11400000, guid: 9e4f548160eed6b4cbc57c5afbf5bfcb, type: 2}
+  - {fileID: 11400000, guid: 52cb7c25806bbc3438c184b191434731, type: 2}
+  - {fileID: 11400000, guid: a8665dd5263b2fa4496ec3cb83b15c9c, type: 2}
+  - {fileID: 11400000, guid: 8a40de5d3967887449e1d53e08c0cde7, type: 2}
+  - {fileID: 11400000, guid: fd952b2123913e343853a22d318c4034, type: 2}
+  - {fileID: 11400000, guid: 07f8c00cbcc6cd64588e9607a116baa6, type: 2}
+  - {fileID: 11400000, guid: 6d1125eb0fad55a42beedbef68c98dc8, type: 2}
+  font_korean: {fileID: 11400000, guid: 7a7b9ee652d1b404083569d2cc3b2d9f, type: 2}
+  font_japanese: {fileID: 11400000, guid: f5275d33418bc844b87533ca3a391c9f, type: 2}
+  font_turkish: {fileID: 11400000, guid: d612fd13d214f6d4b8b4dd47894c7df1, type: 2}
+  font_russian: {fileID: 11400000, guid: 7a7b9ee652d1b404083569d2cc3b2d9f, type: 2}
+  font_chinese: {fileID: 11400000, guid: f348621d21a4e134fb46f29e1544722f, type: 2}

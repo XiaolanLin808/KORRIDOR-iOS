@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa743e4038b8ee8114afd31bbd51684a, type: 3}
+  m_Name: ShopConfig_G4_Lyon
+  m_EditorClassIdentifier:
+  shopName: lyon
+  offeredItems:
+  - {fileID: 11400000, guid: 8f6010be14809c7428ec5e3c90557abe, type: 2}
+  - {fileID: 11400000, guid: d1de1462644f32245842705f06b6c717, type: 2}
+  - {fileID: 11400000, guid: 1894ffda85d405c419a1875a578bc5f7, type: 2}
+  - {fileID: 11400000, guid: bd6ac8f8db2b6f74d942eeb87a4bb554, type: 2}
+  - {fileID: 11400000, guid: f4dc8c4f75e932049ba58599fe6c07c3, type: 2}
+  - {fileID: 11400000, guid: b9e83de9ff905cf46ab31f702c7e6b2f, type: 2}
+  - {fileID: 11400000, guid: 18ba4d458c3c1694a8a8ad02a8b9202a, type: 2}
+  - {fileID: 11400000, guid: 88fefc5993e72194e93ffe7dad0ab32b, type: 2}
+  - {fileID: 11400000, guid: 39dfc6ccbdac2a4409682f8f36515acf, type: 2}
+  - {fileID: 11400000, guid: 1b905713971663b458a1eaaf70a26543, type: 2}
+  - {fileID: 11400000, guid: 9ec131722f41a834fa0a519c3b79495a, type: 2}
+  - {fileID: 11400000, guid: 63d9d25fe8f327e488009d2bb93ea3f1, type: 2}
+  - {fileID: 11400000, guid: fac5727e062077e4c8f88a32852fadc9, type: 2}
+  - {fileID: 11400000, guid: 6577fa7c98d924b4ca975a693b8dc933, type: 2}
+  - {fileID: 11400000, guid: 1bfb23072ad78b440ba722440dbebc8a, type: 2}
+  - {fileID: 11400000, guid: 5d158291d27108c4d9258c648443cfaf, type: 2}
+  - {fileID: 11400000, guid: d0d945fd2cd76e4409b4aefc2f7bd23a, type: 2}
+  requireGemsToMakeOffers: 0
+  requireMarksToMakeOffers: 1
+  offeringAmount: 3
+  mark: 0

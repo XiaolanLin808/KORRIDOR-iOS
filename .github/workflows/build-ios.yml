@@ -1,0 +1,88 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build KORRIDOR for iPhone
+    runs-on: macos-15
+    timeout-minutes: 180
+
+    steps:
+      - name: Check out private project
+        uses: actions/checkout@v4
+
+      - name: Cache Unity imports
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: unity-library-ios-6000.2.14f1-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            unity-library-ios-6000.2.14f1-
+
+      - name: Generate the iOS Xcode project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: .
+          targetPlatform: iOS
+          unityVersion: 6000.2.14f1
+          buildName: KORRIDOR
+          buildsPath: build
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.3'
+
+      - name: Compile and package unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          project_path="$(find build/iOS -maxdepth 3 -name '*.xcodeproj' -print -quit)"
+          if [[ -z "$project_path" ]]; then
+            echo "Unity did not produce an Xcode project under build/iOS" >&2
+            exit 1
+          fi
+
+          scheme="$(basename "$project_path" .xcodeproj)"
+          derived_data="$GITHUB_WORKSPACE/build/DerivedData"
+
+          xcodebuild \
+            -project "$project_path" \
+            -scheme "$scheme" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$derived_data" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY='' \
+            build
+
+          app_path="$(find "$derived_data/Build/Products/Release-iphoneos" -maxdepth 1 -type d -name '*.app' -print -quit)"
+          if [[ -z "$app_path" ]]; then
+            echo "Xcode did not produce an iOS app bundle" >&2
+            exit 1
+          fi
+
+          package_dir="$GITHUB_WORKSPACE/build/unsigned-ipa"
+          mkdir -p "$package_dir/Payload"
+          ditto "$app_path" "$package_dir/Payload/$(basename "$app_path")"
+          (cd "$package_dir" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/build/KORRIDOR-unsigned.ipa" Payload)
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: KORRIDOR-unsigned-ipa-${{ github.run_number }}
+          path: build/KORRIDOR-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7

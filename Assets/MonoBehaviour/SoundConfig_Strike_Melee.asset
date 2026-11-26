@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Strike_Melee
+  m_EditorClassIdentifier:
+  soundName: Strike_Melee
+  clips:
+  - {fileID: 8300000, guid: f629c3dabc4ba9142810fa11fc8d094b, type: 3}
+  - {fileID: 8300000, guid: fd32b49a5fe99fa438941c605c2633b7, type: 3}
+  - {fileID: 8300000, guid: fa85a2fefd0ba184cb2e809379656b76, type: 3}
+  - {fileID: 8300000, guid: 9f83a694e8cd3e641a6d1f7a292109dd, type: 3}
+  - {fileID: 8300000, guid: 1518eab3b60525245921af8a3ca3f621, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 235e29369e13743bde2d5a74de5fd1d8, type: 3}
+  m_Name: CorridorLightConfig_A_Phase3
+  m_EditorClassIdentifier:
+  lightData_back:
+    color: {r: 0.67058825, g: 0.28627452, b: 0.06666667, a: 1}
+    intensity: 145
+    position: {x: 0, y: 5.43, z: -1.35}
+  lightData_middle:
+    color: {r: 0.375256, g: 0.13363299, b: 0.7264151, a: 1}
+    intensity: 10
+    position: {x: 0, y: 7.63, z: 8.61}
+  lightData_front:
+    color: {r: 0.28235295, g: 0.28235295, b: 0.9254902, a: 1}
+    intensity: 78.4
+    position: {x: 0, y: 7.43, z: 23.9}
+  color_pulsatingLight: {r: 0.77254903, g: 0.25882354, b: 0.25882354, a: 1}
+  uiColor: {r: 1, g: 1, b: 1, a: 1}

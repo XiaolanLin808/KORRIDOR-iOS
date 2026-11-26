@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Bloodlust
+  m_EditorClassIdentifier:
+  soundName: Bloodlust
+  clips:
+  - {fileID: 8300000, guid: ab591312ff87bc048a8e16305e69cf46, type: 3}
+  - {fileID: 8300000, guid: 227be17a31e0d5147b4a5710e87ff79c, type: 3}
+  - {fileID: 8300000, guid: 9d4bff9795598294f860f2ee5bc74d22, type: 3}
+  - {fileID: 8300000, guid: eb57fb362d7caa549bde3dc5bcf4793c, type: 3}
+  minVolume: 0.5
+  maxVolume: 0.6
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.7

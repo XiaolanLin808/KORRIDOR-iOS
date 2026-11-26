@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 235e29369e13743bde2d5a74de5fd1d8, type: 3}
+  m_Name: CorridorLightConfig_E_Boss
+  m_EditorClassIdentifier:
+  lightData_back:
+    color: {r: 0.07329121, g: 0.16404663, b: 0.5754717, a: 1}
+    intensity: 183.1
+    position: {x: 0, y: 5.43, z: -4.07}
+  lightData_middle:
+    color: {r: 1, g: 0.98221636, b: 0.9009434, a: 1}
+    intensity: 0
+    position: {x: 0, y: 6.66, z: 3.44}
+  lightData_front:
+    color: {r: 0.4274498, g: 0.735849, b: 0.19090424, a: 1}
+    intensity: 46.7
+    position: {x: -1.43, y: 7.13, z: 10.83}
+  color_pulsatingLight: {r: 0, g: 0, b: 0, a: 0}
+  uiColor: {r: 1, g: 1, b: 1, a: 1}

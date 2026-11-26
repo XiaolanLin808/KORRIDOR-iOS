@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37ec0ede6daef0797968b55f1773678f, type: 3}
+  m_Name: ItemPoolConfig_Gems
+  m_EditorClassIdentifier:
+  items:
+  - {fileID: 11400000, guid: 21a6149dc200fd64d939843b930d58b1, type: 2}
+  - {fileID: 11400000, guid: c548759ceca4c2e49ab3ed42b02d8fa1, type: 2}
+  - {fileID: 11400000, guid: 21a0e52e51c6b914b8722e40055e1136, type: 2}
+  - {fileID: 11400000, guid: e6b154273352fbd4b97c495c3d44c2e5, type: 2}
+  - {fileID: 11400000, guid: 34620e0780aa06a44a46e395465bd662, type: 2}

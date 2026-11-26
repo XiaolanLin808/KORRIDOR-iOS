@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Death_Centaur
+  m_EditorClassIdentifier:
+  soundName: Death_Centaur
+  clips:
+  - {fileID: 8300000, guid: 9b287542e9ea6614f8ffa4f7a554744e, type: 3}
+  - {fileID: 8300000, guid: 8f182afc0d40a44499c8be20e3739902, type: 3}
+  - {fileID: 8300000, guid: 3b76aa4098a774e419b95bde1e20327b, type: 3}
+  - {fileID: 8300000, guid: 7b593bdab31a04c4f9628fce8464f23f, type: 3}
+  - {fileID: 8300000, guid: f0e1d1f2bdc99e6448725934fc589df0, type: 3}
+  - {fileID: 8300000, guid: 9e72efa2df84aed44b7fd35addd450a1, type: 3}
+  - {fileID: 8300000, guid: f8fe607b2549c864287dd58f4570fc88, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.5

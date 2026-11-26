@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa743e4038b8ee8114afd31bbd51684a, type: 3}
+  m_Name: ShopConfig_M1_Carcassonne(Mercs)
+  m_EditorClassIdentifier:
+  shopName: mercs
+  offeredItems:
+  - {fileID: 11400000, guid: 88d662f30b5e35b4aa3bc6db81af2704, type: 2}
+  - {fileID: 11400000, guid: dcf3227c26f7bab4e8e3601a7d21a981, type: 2}
+  - {fileID: 11400000, guid: beea5ffb26d5f9f4dbdadec4ced7e6e7, type: 2}
+  - {fileID: 11400000, guid: bcda77fe095c1654d96e566432adf009, type: 2}
+  - {fileID: 11400000, guid: 60ea4251540f445459482944e4537532, type: 2}
+  - {fileID: 11400000, guid: ca980f535a4dc0843ba75316caaf5472, type: 2}
+  - {fileID: 11400000, guid: d34963acc2ff2ff42b47350373ab6657, type: 2}
+  - {fileID: 11400000, guid: 665d7206d55487048ae739e146d02bf3, type: 2}
+  - {fileID: 11400000, guid: d62901cc1eafa9f4ea8e2a9a2d343561, type: 2}
+  - {fileID: 11400000, guid: 4858535716f08c7468d40c32e1c1855f, type: 2}
+  - {fileID: 11400000, guid: dee9ec07fd0d4a946b4ee11133e1e6b3, type: 2}
+  - {fileID: 11400000, guid: 2cea18f54b208c448bfbce4325b04af8, type: 2}
+  requireGemsToMakeOffers: 0
+  requireMarksToMakeOffers: 1
+  offeringAmount: 3
+  mark: 1

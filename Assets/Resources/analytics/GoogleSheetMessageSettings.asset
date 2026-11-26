@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba75b130f380cb6d747391f3272bf534, type: 3}
+  m_Name: GoogleSheetMessageSettings
+  m_EditorClassIdentifier:
+  sheetUrl: https://script.google.com/macros/s/AKfycbzSSY-lyBgH3uVejxrNadldSSLax-pT2bZsxxGKiNY1SyfxxuJmUeQWSAcNbyK744rC/exec
+  FullSheetUrl: https://script.google.com/macros/s/AKfycbzSSY-lyBgH3uVejxrNadldSSLax-pT2bZsxxGKiNY1SyfxxuJmUeQWSAcNbyK744rC/exec
+  BetaSheetUrl: https://script.google.com/macros/s/AKfycbyoIkBjoJ46cD6CfX_WrREfOHNOj7y1DvqVeYTnZIUWV6LoyHCIUoTJM5LUdd-KT9gZnA/exec
+  DemoSheetUrl: https://script.google.com/macros/s/AKfycbyf7FJ3mYebegFR1AThfq52mZyDOpRjkC5ep5GGQoRWIFFMW_hn9NPVN77dL8NbHsf1/exec
+  sheetData:
+    DataType: 0
+    segmentCount: 0
+    playerID: DefaultPlayerID
+    playerSteamID: 0
+    gameVersion: v1.4.2 - E
+    country:
+    language:
+    sessionCount: 8
+    gamesCount: 4
+    sessionId: nty9vu9f
+    sessionPlayTime: 345.11
+    enemyThatKilledPlayer: Philip Shield
+    levelMeleeKills: 13
+    levelTotalKills: 1265
+    gameCollectedTrinketList:
+    gameCollectedPermaRuneList:
+    gameShopUsedGold: 0
+    gameTotalEarnedGold: 3479
+    gameMarks: 28
+    gameWon: 0
+    StageCount: 0
+    Stage_CurrentStage: 00000000
+    Stage_HasKilledBoss: 01000000
+    Stage_LastSegmentPlayed: 20000000
+    Stage_LevelID:
+    - A0
+    Stage_Clean:
+    - 36.63481
+    Stage_TotalEnemyKills: f1040000
+    Stage_Dps: []
+    Stage_TotalEarnedGold: 970d0000
+    Stage_GoldFromGoldenImp: ab000000
+    gameGimpGold: 171
+    gameGems: 3 / 14 / 0 / 4 / 9
+    Stage_UsedGold: 00000000
+    Stage_MeleeKills: 0d000000
+    Stage_TimeToKillBoss: []
+    Stage_EnemyThatKilledPlayer:
+    - 
+    Stage_SoldItems:
+    - 
+    Stage_CollectedRunesList:
+    - 'rune_bloodlust | rune_strength | rune_focus | rune_strength | rune_bloodlust | rune_reload | '
+    Stage_GameCollectedTrinketList:
+    - 
+    Stage_CollectedTrinketList:
+    - 
+    Stage_OfferedTrinketList:
+    - 
+    Stage_BannedRunesList:
+    - 
+    Stage_PermaRunesList:
+    - 
+    Stage_Gem_Armor_Count: 03000000
+    Stage_Gem_Damage_Count: 09000000
+    Stage_Gem_Holy_Count: 00000000
+    Stage_Gem_Reload_Count: 07000000
+    Stage_Gem_Regen_Count: 03000000
+    Stage_KillCount_Imp_Normal: a9020000
+    Stage_KillCount_Imp_Gold: 12000000
+    Stage_KillCount_Imp_Boss: ba010000
+    Stage_KillCount_Imp_Mark: 1c000000
+    Stage_KillCount_Grunt: 3f000000
+    Stage_KillCount_Priest: 0a000000
+    Stage_KillCount_Troll: 0c000000
+    Stage_KillCount_Gargoyle: 00000000
+    Stage_KillCount_Abomination: 00000000
+    Stage_KillCount_Centaur: 00000000
+    Stage_KillCount_Undertaker: 00000000
+    Stage_KillCount_Wheelbarrow: 00000000
+    Stage_KillCount_Flea: 00000000
+    Stage_BossKillCount: 02000000

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 558582ca9edf0dc3af481c71ebaa9c61, type: 3}
+  m_Name: SegmentConfig_A_32_OnlyBossImps
+  m_EditorClassIdentifier:
+  priestParameters:
+    opponent: {fileID: 11400000, guid: 4275a7d3157fb9c41bf84a0e0b9fd3d3, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  impParameters:
+    opponent: {fileID: 11400000, guid: 2e7803b1dfa1ce049a7b5d75b3d633ff, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  bossImpParameters:
+    opponent: {fileID: 11400000, guid: eafef33fc10395243a5b0644092962f5, type: 2}
+    amounts: {x: 2.75, y: 3.25}
+    forcedSpawnRanges: []
+  goldenImpParameters:
+    opponent: {fileID: 11400000, guid: 2c9051a092fd12f41b7703fd02184f9e, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  markImpParameters:
+    opponent: {fileID: 11400000, guid: 6b8bc89d1c2ed7a40bd8776d23fdab1b, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  gruntParameters:
+    opponent: {fileID: 11400000, guid: 0697f883bea498a4085b9d98bcfca832, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  trollParameters:
+    opponent: {fileID: 11400000, guid: 5669e148d4575f142b0a693e36753d4c, type: 2}
+    amounts: {x: 0, y: 0}
+    forcedSpawnRanges: []
+  opponentSpawnParameters: []

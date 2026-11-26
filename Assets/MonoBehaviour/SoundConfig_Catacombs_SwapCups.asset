@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Catacombs_SwapCups
+  m_EditorClassIdentifier:
+  soundName: SwapCups
+  clips:
+  - {fileID: 8300000, guid: 7aa38b3b05269ad4f809d0dcd0feff67, type: 3}
+  - {fileID: 8300000, guid: 703bfb2d6d46dc8408cc77726b81d74b, type: 3}
+  - {fileID: 8300000, guid: 8601bb9f6e509184cbf0ca307848af0d, type: 3}
+  minVolume: 0.5
+  maxVolume: 0.6
+  minPitch: 0.97
+  maxPitch: 1.03
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0

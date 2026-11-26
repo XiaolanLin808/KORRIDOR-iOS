@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37ec0ede6daef0797968b55f1773678f, type: 3}
+  m_Name: ItemPoolConfig_Runes_Demo
+  m_EditorClassIdentifier:
+  items:
+  - {fileID: 11400000, guid: 3aaa950c98c96084cb4bb376a83c9f9f, type: 2}
+  - {fileID: 11400000, guid: 7a77815c8a3e53f4ca63eecf6360b071, type: 2}
+  - {fileID: 11400000, guid: 74e4bb2498662704aa8c7f2788a98d43, type: 2}
+  - {fileID: 11400000, guid: d470b7adcc30789448a66c1218c9cb97, type: 2}
+  - {fileID: 11400000, guid: b6566b1eaefd13b4d9781241d2242a3e, type: 2}
+  - {fileID: 11400000, guid: 2ae0840e7d0fe9e4fa3d33e18ebc0934, type: 2}
+  - {fileID: 11400000, guid: ca275964f26ac7f4f9aaa30578d4cb79, type: 2}
+  - {fileID: 11400000, guid: 607ea42943c87c74b88c23848dbb379e, type: 2}
+  - {fileID: 11400000, guid: 400de8b1a708caa428715e4cd4494fe6, type: 2}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 250344640, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
+  m_Name: PPP_Epiphany_A
+  m_EditorClassIdentifier:
+  components:
+  - {fileID: 11400000, guid: 7dade86000ab8104ca5950c63cc1ae54, type: 2}
+  - {fileID: 11400000, guid: cbe47741afccc42438dc2065dd9f2b66, type: 2}
+  - {fileID: 11400000, guid: 548d1d032871b634fa0b3c9d116bf397, type: 2}
+  - {fileID: 11400000, guid: d9fec0dc11146dc4faa2d04198a6b8cd, type: 2}
+  - {fileID: 11400000, guid: 253a38350a1417843a766928aa34bafd, type: 2}
+  - {fileID: 11400000, guid: b024020e315cb114bb40a75d34e779e2, type: 2}
+  - {fileID: 11400000, guid: f6e03302da6c922489da542d080ef60e, type: 2}
+  - {fileID: 11400000, guid: 1fc7aa90bb6c8554f85f1518ddd23641, type: 2}
+  - {fileID: 11400000, guid: f9d62d332ffa1b14d80aed3511ed6770, type: 2}
+  - {fileID: 11400000, guid: 71d9430a2f28a0446b878c5c42a59ffb, type: 2}

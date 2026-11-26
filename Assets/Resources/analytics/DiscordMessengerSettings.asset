@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10567794cc353fdc0f9ea3b04a1cb1d, type: 3}
+  m_Name: DiscordMessengerSettings
+  m_EditorClassIdentifier:
+  webhookURL: https://discord.com/api/webhooks/1368915813947670538/PMJFELE5bDnEKMCoW9fqM88WsHzCRYx4t3uzjaxC0Fvoq52fOu-yUKPXeg6WYUddP8Gm
+  segmentWebhookURL: https://discord.com/api/webhooks/1375378833167089675/VP168FGsLGqj6xUjwNA4IyoRQrWnzWk6Mx39BmYBEAOSjwbZWH57Om-oJdxveMcn97CB
+  SendGameVersion: 1
+  SendDate: 1
+  SendRetention: 0
+  SendTotalPlayTime: 1
+  SendAvgSessionPlayTime: 0
+  SendAudioSettings: 0
+  SendPlayerID: 1
+  SendSessionID: 1
+  SendGameCount: 1
+  SendPlayedLevel: 1
+  SendDefeat: 0
+  SendGateData: 0
+  SendGateRuneData: 0
+  SendMostPopularGateRune: 0
+  SendMostPopularGem: 1
+  SendTotalSessionPlayedTime: 1
+  SendBossKilledCount: 0
+  SendPlayerAccuracy: 0
+  SendTotalMeleeKills: 0
+  AttachTextFile: 0

@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 724f7420f42f4085981c9dd981577f8c, type: 3}
+  m_Name: LevelConfig_D_Inab
+  m_EditorClassIdentifier:
+  levelID: D
+  levelName: Inab Wastes
+  bossName: Bernard of Clairvaux
+  baseAcceleration: 1.05
+  music: {fileID: 8300000, guid: 013f06b62d2e93e46896ca0c9cd7a79c, type: 3}
+  musicCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  ambianceID: 2
+  segmentLength: 42
+  segmentSpawnParameters:
+  - segments:
+    - {fileID: 11400000, guid: 14012af69e17d024a9deac6810f2230a, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 05cb241e6c951c044a0da50c9f020b4e, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 79436e60d4dfa1d479a4bdaf79b40f29, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: e77751e4a65a5c041a1cde5010f8170a, type: 2}
+    - {fileID: 11400000, guid: 4d46a82dd0d95bf408ba59c729d12559, type: 2}
+    - {fileID: 11400000, guid: 6ce4cf9852f9bfc4d8a32245eed9a457, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 87646891ab1e4b84cb9b5c7f8a5817c4, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 337f089804370594e90708907cf155f7, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 07e1b366d1a616f49a1bcfc97d18b66c, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 530000b7b5576544ea2f914ab211123f, type: 2}
+    - {fileID: 11400000, guid: 3281294fb9a767a42a836a4873dff767, type: 2}
+    - {fileID: 11400000, guid: de87b9c2f04e72e42a9c2955f77a7c77, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 4ba55d23358c1b24da89c337c5c1959b, type: 2}
+    - {fileID: 11400000, guid: f744e56ffdaaf1844a62339efd0fb62d, type: 2}
+    - {fileID: 11400000, guid: 51b15597e67a8ff44b427fa894a9b4a4, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 13d9d27459bfbb44f86ee94966f1886a, type: 2}
+    - {fileID: 11400000, guid: b3cbc2eae06885d4585309909bfd64fb, type: 2}
+    - {fileID: 11400000, guid: 21e056fc509680d4d8f4b6b590b8aa59, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 965fb11ad85398c4fa7145dab5fdc576, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 68aac2704bb8c9042be44dfa054e572a, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 8e3a0e0d5194f1d4da50883b90dfc56b, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 19f5999d8154cb44ba364c9a17182265, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 36ed7976a2d3a1e4584d467ebdbcd5d7, type: 2}
+    - {fileID: 11400000, guid: 6e3e5faa287f44640a70bc56890f00a5, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: b29fa4b94e505b148b696aefb64827d0, type: 2}
+    - {fileID: 11400000, guid: fe829f48a70df3b468377a38165f6d62, type: 2}
+    - {fileID: 11400000, guid: ba088ec7e8383c6469cc93dd64e3edd5, type: 2}
+    - {fileID: 11400000, guid: 5b681631598114d44a8972afcf6dc5d3, type: 2}
+    - {fileID: 11400000, guid: 0883dbe45103d5c4e9b8da1befdc586e, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: df9b172fb8475cd45a9dcb88087e6bd3, type: 2}
+    - {fileID: 11400000, guid: 4d00e4d642c9a474a98ee23c2117ecce, type: 2}
+    - {fileID: 11400000, guid: 26a8b55e53f56d74180c7139bb797392, type: 2}
+    - {fileID: 11400000, guid: a80ed43b6b6e533438c56b27709680d9, type: 2}
+    - {fileID: 11400000, guid: 6787643f087197d47baf5eb6f5b61ae1, type: 2}
+    - {fileID: 11400000, guid: f1a4ac57aef2c7e43943b2e714da2a04, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: e44dab3657c73e2489c87f79e4edc559, type: 2}
+    - {fileID: 11400000, guid: 70da6a196936b124da7b097b8be4b1db, type: 2}
+    - {fileID: 11400000, guid: bfad49919e5bd544cba479de464a1faa, type: 2}
+    - {fileID: 11400000, guid: 389edb7f9ac159c4980cae50f1f8e1ee, type: 2}
+    - {fileID: 11400000, guid: 264b467173de4d649b74bba47c86416c, type: 2}
+    - {fileID: 11400000, guid: 17d53bae25eae4e4e9b716fecf4d0e37, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: d4be4c73f4dcddf4facd130015817742, type: 2}
+    - {fileID: 11400000, guid: 940fbf3dc5582bd42a8fa2d2f88ce07a, type: 2}
+    - {fileID: 11400000, guid: c2a1299155bddf44eaf1c36c059b617a, type: 2}
+    - {fileID: 11400000, guid: 40f37a87379ee1745bbcf0195869ee06, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: cdf17b8da1984cc45bb05c74ea0abdb5, type: 2}
+    - {fileID: 11400000, guid: fb1d35819cbbd79458ed918b07a73a6b, type: 2}
+    - {fileID: 11400000, guid: 4685318e0ac0e7d47859404bd02ce77a, type: 2}
+    - {fileID: 11400000, guid: 78f92801828a8a349a9ff9ceb6556b64, type: 2}
+    - {fileID: 11400000, guid: e345f609050eb2a44b5174902c2bfe87, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 24f7177868b7abd4383de8235596822d, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: b520cd6ee9aacda439915fb56bb747fd, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 1532ab8bbf8970047bbed17f91a22553, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 4465ba5c0c81fa0468358ee0361fc9e5, type: 2}
+    - {fileID: 11400000, guid: 15228782e6f4bce4392a6379ea401996, type: 2}
+    - {fileID: 11400000, guid: 3e047c49d4994e241819b9b7256f7cb2, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: f553332893624774aa2b623c99e4b2ed, type: 2}
+    - {fileID: 11400000, guid: 62db0cb19995ce14abdec7a6f6f8f387, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 7fb6962279afcdc439b5a0dbc555486a, type: 2}
+    - {fileID: 11400000, guid: 839b2da141733bb4e91cf3f3b3de0fa7, type: 2}
+    - {fileID: 11400000, guid: 9f4adb7185b2cee409ed358cac220d59, type: 2}
+    - {fileID: 11400000, guid: 87fa1861ded5e1c41a671df783dde880, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 977281b6ac48fd74da5246d6c72eb498, type: 2}
+    - {fileID: 11400000, guid: 80db85b7e19bf5346bfdb71e8a995460, type: 2}
+    - {fileID: 11400000, guid: 980e0790a8e22cb49bcfce7e695d979a, type: 2}
+    - {fileID: 11400000, guid: af2b5ba28ca0ff1458b64aa003fd35b9, type: 2}
+    - {fileID: 11400000, guid: b5e7e25a7ebbc5149aee661fe188a416, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: de577e03d41bdb244a2acb6f907a1452, type: 2}
+    - {fileID: 11400000, guid: b5c6b25d6bd817245868c16c7a6a11db, type: 2}
+    - {fileID: 11400000, guid: c03d1e8985053f944825ce50a4bdccd5, type: 2}
+    - {fileID: 11400000, guid: 08fbfb1eda3f8804680ef1a095ffe3cf, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: f9f569f2457a0f541bc54b14412cd52e, type: 2}
+    - {fileID: 11400000, guid: 23ee0dec0a96120468cbeb6d79120f1b, type: 2}
+    - {fileID: 11400000, guid: 9391a3726edc84949b6506753536a06f, type: 2}
+    - {fileID: 11400000, guid: 03f4ec36d0d59b144b281c39dc446fd9, type: 2}
+    - {fileID: 11400000, guid: 370cce630b9fa8544bcff5158d1d8b61, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 9d66e1421a83a214c90f45dfb2b17a1b, type: 2}
+    - {fileID: 11400000, guid: 35cfa250784016f42ac22412a8ce9afe, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: f62cb3358726cae4bb10ae0d2b27516c, type: 2}
+    - {fileID: 11400000, guid: 5d15e72d04024a2429906ee8db7de781, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: d36d866759eeaa14888dc9b9d4f795cf, type: 2}
+    - {fileID: 11400000, guid: 2040c751dcc551a4d969587e01213116, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 951e716d93c0ffd4ba8df14002ab20c3, type: 2}
+    - {fileID: 11400000, guid: 63caac14b4851a444abf7b9cfeaa3553, type: 2}
+  epiphanySegments_11:
+  - segments:
+    - {fileID: 11400000, guid: 68aac2704bb8c9042be44dfa054e572a, type: 2}
+    - {fileID: 11400000, guid: 68aac2704bb8c9042be44dfa054e572a, type: 2}
+    - {fileID: 11400000, guid: 68aac2704bb8c9042be44dfa054e572a, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 134d46db07aab9e47b2a40d4c4ce1870, type: 2}
+    - {fileID: 11400000, guid: 134d46db07aab9e47b2a40d4c4ce1870, type: 2}
+    - {fileID: 11400000, guid: 134d46db07aab9e47b2a40d4c4ce1870, type: 2}
+  epiphanySegments_22:
+  - segments:
+    - {fileID: 11400000, guid: 25e10441b707d0d4ebee84f49634cba3, type: 2}
+    - {fileID: 11400000, guid: 25e10441b707d0d4ebee84f49634cba3, type: 2}
+    - {fileID: 11400000, guid: 25e10441b707d0d4ebee84f49634cba3, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: bf8b0a4721c8c804797033383c606f3b, type: 2}
+    - {fileID: 11400000, guid: bf8b0a4721c8c804797033383c606f3b, type: 2}
+    - {fileID: 11400000, guid: bf8b0a4721c8c804797033383c606f3b, type: 2}
+  - segments:
+    - {fileID: 11400000, guid: 1532ab8bbf8970047bbed17f91a22553, type: 2}
+    - {fileID: 11400000, guid: 1532ab8bbf8970047bbed17f91a22553, type: 2}
+    - {fileID: 11400000, guid: 1532ab8bbf8970047bbed17f91a22553, type: 2}
+  bossFightDuration: 42
+  bossConfig: {fileID: 11400000, guid: 51fd880bb742f8449aa96705617bfdc3, type: 2}
+  bossParameters:
+    dataName:
+    opponentName: Bernard of Clairvaux
+    latinName:
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 9f853212f77a8324bb35bcb1fff5203a, type: 2}
+    opponentSprite_line: {fileID: 0}
+    opponentDescription:
+    positionOnPage: {x: 0, y: 0}
+    killGoal: 10000
+    triviaName:
+  epiphanyVolumeProfile: {fileID: 11400000, guid: 12a754673d63a29458431e0cb3aeed3e, type: 2}
+  pulsatingLightSpeeds:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 1
+  - 8
+  - 8
+  - 8
+  - 8
+  - 4
+  - 4
+  - 2
+  - 1
+  - 4
+  - 4
+  - 8
+  - 8
+  - 8
+  - 4
+  - 8
+  - 8
+  - 8
+  - 8
+  - 8
+  - 4
+  - 1
+  dancingChunks: 0e0000000f0000001000000011000000120000001f000000190000001a0000001c0000001d0000001e00000013000000
+  altarBorderMaterial: {fileID: 2100000, guid: 1cf2e9a1753f0a946998774bade4eb62, type: 2}
+  epiphanyDuration: 15
+  epiphanyValues:
+  - 7
+  - 5
+  unlockableItems:
+  - rune_damocles
+  - rune_holyhammer
+  - rune_hystery
+  - rune_holycollapse
+  - rune_destroyer
+  epiphanyChargeMultiplier: 1.6
+  lightConfig_phase1: {fileID: 11400000, guid: 269d34034115a3942a9f8f54e8514523, type: 2}
+  lightConfig_phase2: {fileID: 11400000, guid: bb8626fc931990346b777e1a67bc5b7d, type: 2}
+  lightConfig_phase2_firstBuildup: {fileID: 11400000, guid: 17082146fa9c66344aa91060b3bc907f, type: 2}
+  lightConfig_phase2_secondBuildup: {fileID: 11400000, guid: c59a21d93edf381499a04d3459035f01, type: 2}
+  lightConfig_phase3: {fileID: 11400000, guid: 2c4f6d1883b3c9440a3aae377c238f5e, type: 2}
+  lightConfig_phase3_firstBuildup: {fileID: 11400000, guid: 1875c1be811ba174789fef3ee51039a6, type: 2}
+  lightConfig_preBoss: {fileID: 11400000, guid: e834996e0e8bf5e4fab88b47b4c4dd09, type: 2}
+  lightConfig_boss: {fileID: 11400000, guid: 627ef7c54c0d1fa4faff51efe347dab4, type: 2}
+  lightConfig_preEpiphany: {fileID: 11400000, guid: deacf7a35bc47d143a2078d09a3c21be, type: 2}
+  lightConfig_epiphany: {fileID: 11400000, guid: 7f426a0f5f1e3c843aa74df7a6661dc9, type: 2}
+  lightConfig_end: {fileID: 11400000, guid: 074f8956eb257db40a98b6bdabe7b9c1, type: 2}
+  lightConfig_catacombs: {fileID: 11400000, guid: 26f4009b19b871a44885ee763e92a4f4, type: 2}
+  lightConfig_phase1_alt: {fileID: 11400000, guid: dc9277c668e24e945bb3bb64494dd87e, type: 2}
+  lightConfig_phase2_alt: {fileID: 11400000, guid: 878b1ee055956574a9e29d2394fc913d, type: 2}
+  lightConfig_phase3_alt: {fileID: 11400000, guid: 71584b5e36fc2424d91f9258c3c61db9, type: 2}
+  levelDoorMaterial: {fileID: 2100000, guid: aad93d692e1f6ab4b9e9da90bb2825ee, type: 2}
+  bossColor: {r: 0.6509434, g: 0.19344072, b: 0.19344072, a: 1}
+  statConfigs:
+  - type: 4
+    max: 20000
+    padding: {x: 21.4, y: 16.44, z: 27.5, w: 42.92}
+    triviaName: D2
+  - type: 7
+    max: 50
+    padding: {x: 147.2, y: 743.5, z: 390.6, w: 14.25}
+    triviaName: D11
+  - type: 13
+    max: 500
+    padding: {x: 40.6, y: 89.12, z: 40.9, w: 267.2}
+    triviaName: D7
+  - type: 12
+    max: 400
+    padding: {x: 139.7, y: 36.3, z: 142.1, w: 481.8}
+    triviaName: D10
+  - type: 0
+    max: 5
+    padding: {x: 245, y: 99, z: 233.9, w: 92.1}
+    triviaName: D1
+  associatedYear: 1149
+  historicalSequenceYear: 1146
+  shortcutColor_progression: {r: 0.7254902, g: 0.52495897, b: 0.20392157, a: 1}
+  shortcutColor_trivia: {r: 0.3764685, g: 0.5660378, b: 0.48612133, a: 1}
+  shortcutColor_bossTrivia: {r: 0.34042364, g: 0.4716981, b: 0.4212079, a: 1}
+  cadreColor: {r: 0.20536669, g: 0.3991298, b: 0.6698113, a: 1}
+  drawingTitle: Battle of Inab, 1149
+  drawing_plan: {fileID: 21300000, guid: def4e8416d919fe409361aa4d20f1ac1, type: 2}
+  drawings_color:
+  - {fileID: 21300000, guid: b723204418408214aae86bd18afeab29, type: 2}
+  - {fileID: 21300000, guid: cf9ebb9c540d75d49ac889b2b0a348e4, type: 2}
+  - {fileID: 21300000, guid: ef44450ca40049c44a7e2bdb76d4cc82, type: 2}
+  - {fileID: 21300000, guid: a7007dd57fd6ea141951cb7303c0e031, type: 2}
+  - {fileID: 21300000, guid: d3e9dbf200004104badf63de96f05112, type: 2}
+  drawings_line:
+  - {fileID: 21300000, guid: 27f39ab5af8257f4890ef7228571d56a, type: 2}
+  - {fileID: 21300000, guid: 64e95aca9c57f1249a1bb81b57e7023f, type: 2}
+  - {fileID: 21300000, guid: 9229ef24e962c85418a57591cfd6fd20, type: 2}
+  - {fileID: 21300000, guid: c6e9addb54c13da4fb0a9cc64d5f588d, type: 2}
+  - {fileID: 21300000, guid: 4fad7546f9ea128438425591f5e0bd3f, type: 2}
+  drawings_shape:
+  - {fileID: 21300000, guid: e6f093f439ce04144a2e90f778e40c9a, type: 2}
+  - {fileID: 21300000, guid: d8763073dbd26d145b11a84c58c0367a, type: 2}
+  - {fileID: 21300000, guid: 520464e115231eb43949c6ba7360e016, type: 2}
+  - {fileID: 21300000, guid: f4d1be83d3c03ee4eb6666ca789269e7, type: 2}
+  - {fileID: 21300000, guid: 7c0a5067a4247c649adf12c9d30ee2d4, type: 2}
+  bestiaryFrame: {fileID: 21300000, guid: 3522cbe694427144596df7880ec1fe5d, type: 2}
+  bestiaryFrame_line: {fileID: 21300000, guid: 0e62a72e4b52be843a0df3e6d2a85bab, type: 2}
+  bestiaryDescriptionType: 1
+  bestiaryParameters:
+  - dataName: Imp_Assassin
+    opponentName: Assassin
+    latinName: scelus necans
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: b1e9c823b3e1f3b47a9d9b460d1463f9, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 2a24254bacd0e154ba80c6d69f21d99d, type: 2}
+    opponentDescription: Dashes forward when first struck
+    positionOnPage: {x: 17.6, y: -355.5}
+    killGoal: 20000
+    triviaName: D9
+  - dataName: Priest_Preacher
+    opponentName: Preacher
+    latinName: praedicator
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: 57aa921e305d037498b4ac52f7fdc46c, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 0e018a17c4f40e64d9324e0baecc482a, type: 2}
+    opponentDescription: "Gathers other opponents while charging forward\nDrops a gem when killed"
+    positionOnPage: {x: 17.2, y: 28.8}
+    killGoal: 100
+    triviaName: D3
+  - dataName: Grunt_Shielded
+    opponentName: Shielded Grunt
+    latinName: bellua scutata
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: b40e4b6624b486e49852b359128c4d8f, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: dd26194251834d843a0ee89896769171, type: 2}
+    opponentDescription: Prevents damage, then charges forward very quickly
+    positionOnPage: {x: 324.3, y: -166.7}
+    killGoal: 200
+    triviaName: D8
+  - dataName: Troll_Oil
+    opponentName: Oily Troll
+    latinName: orcus oleosus
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: c4c6d16e49d8bff4e86309dd9f5376a7, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: 4f62785085a47f64dbeb512ff05c9eaa, type: 2}
+    opponentDescription: Leaves a pool of slowing Oil when killed
+    positionOnPage: {x: 17.1, y: -165.6}
+    killGoal: 200
+    triviaName: D5
+  - dataName: Centaur
+    opponentName: Centaur
+    latinName: centaurus
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: fb2887857a0716846ba8230c4983106a, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: fc5ea2e48ca95d244a2c9a079709176d, type: 2}
+    opponentDescription: Throws a javelin that stuns you
+    positionOnPage: {x: 324.3, y: 28.9}
+    killGoal: 1000
+    triviaName: D4
+  - dataName: Imp_Bernard
+    opponentName: Expiating Imp
+    latinName: scelus piaculare
+    goldValue: 0
+    opponentSprite: {fileID: 21300000, guid: c0b27e01feaa7bd4ab2b262c687d1783, type: 2}
+    opponentSprite_line: {fileID: 21300000, guid: dbb4a6bc5a4c9ac498c9bf85cd140c94, type: 2}
+    opponentDescription:
+    positionOnPage: {x: 16.7, y: -545.9}
+    killGoal: 25000
+    triviaName: D12
+  bestiaryDescriptionPosition: {x: 33.2, y: -197.7}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 250344640, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
+  m_Name: PPP_Boss
+  m_EditorClassIdentifier:
+  components:
+  - {fileID: 11400000, guid: 98da66893ac29f9439cf0fbeaee9c622, type: 2}
+  - {fileID: 11400000, guid: a5fb253da4c2dad489bbdcc1cfd20fc2, type: 2}
+  - {fileID: 11400000, guid: b2433db9282f8a14e9a08c6cc19334f6, type: 2}
+  - {fileID: 11400000, guid: a0a2c6b9f826d0340a5b619ddec979ff, type: 2}
+  - {fileID: 11400000, guid: c7bb1fa7199777345a45e33e62539e16, type: 2}
+  - {fileID: 11400000, guid: 8df52729ccef59e4bb274c03a1d1f2b7, type: 2}
+  - {fileID: 11400000, guid: 0fa9832a05ef23049b83d637ebe6c5cf, type: 2}
+  - {fileID: 11400000, guid: db31097a14329c64d91211abcacf4ad7, type: 2}

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Pot
+  m_EditorClassIdentifier:
+  opponentName: Pot
+  prefab: {fileID: 1709254077376921, guid: e3c47fddf6d80094393a6264cf19c77c, type: 2}
+  poolingAmount: 20
+  baseHpPerStage: 0000000000000000000000000000000000000000204e0000409c000080380100f049020090d0030020a1070040420f00
+  hpPerSegment: 0
+  hpPerSegmentPerStage: 0
+  moneyGiven: 5
+  size: 2
+  lockedVerticalIncrements: 2
+  locksInFront: 1
+  locksInBack: 1
+  locksAllSlotsOnLine: 1
+  alwaysDisplayHP: 1
+  type: 8
+  doNotDance: 0
+  deathSound: Death_Pot
+  deathDuration: 0
+  objectSpawnedOnDeath: {fileID: 0}
+  extraDeathFXNames:
+  - PotChunks
+  bloodColor: {r: 0, g: 0, b: 0, a: 0}
+  splatTextureIndex: 0
+  gibbletMeshIndex: 0
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 0

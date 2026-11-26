@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_BossAbility_WallFalling
+  m_EditorClassIdentifier:
+  soundName: WallFalling
+  clips:
+  - {fileID: 8300000, guid: 0ae2738b1d1451c40bb4f153a739f96d, type: 3}
+  - {fileID: 8300000, guid: 951aad61c128b2745b13c9f52c3b3c2e, type: 3}
+  - {fileID: 8300000, guid: b06f9d0fb68c220478e13e5e22be3857, type: 3}
+  - {fileID: 8300000, guid: 72764dde26385c54caa8e8e28c45d2f6, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0

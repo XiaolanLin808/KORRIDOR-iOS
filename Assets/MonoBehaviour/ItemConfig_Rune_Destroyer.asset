@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Rune_Destroyer
+  m_EditorClassIdentifier:
+  itemName: Destroyer
+  bonuses:
+  - type: 1
+    amount: 70
+  - type: 27
+    amount: 180
+  - type: 6
+    amount: 1
+  type: 1
+  requirement: 0
+  color: {r: 0.63529414, g: 0.03529412, b: 0.03137255, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: 940d07b86fce76541b58762e3b22f00a, type: 2}
+  mesh: {fileID: 4300000, guid: 7dd6ebd6501c59644b99d29ece71556c, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: 62da0787d9f226643b7d6f3686e24eca, type: 2}
+  mask: {fileID: 2800000, guid: ac7dbe13e4b35914dbbb6a740c947579, type: 3}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: rune_destroyer
+  soundName: Rune_Strength
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 0
+  currency: 0
+  offeringAmount: 0
+  hash: 0

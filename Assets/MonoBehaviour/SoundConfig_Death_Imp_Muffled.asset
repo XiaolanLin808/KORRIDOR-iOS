@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Death_Imp_Muffled
+  m_EditorClassIdentifier:
+  soundName: Death_Imp_Muffled
+  clips:
+  - {fileID: 8300000, guid: c5a71564fe7d90f49b95420b286ebffe, type: 3}
+  - {fileID: 8300000, guid: 2d8f1b7d0a6cb444fb3e4dc80003b866, type: 3}
+  - {fileID: 8300000, guid: adbb969d3f90d994dab870b96085606c, type: 3}
+  - {fileID: 8300000, guid: 4dc027f0ab213d740b6d68ea9f6975d8, type: 3}
+  - {fileID: 8300000, guid: e6f0ed3d44ebc3f42831035a36c7d7bb, type: 3}
+  - {fileID: 8300000, guid: dc42c7783c611194ba14ef002075948b, type: 3}
+  - {fileID: 8300000, guid: 096f9c1bb3bfdd648a9ddd11e9c419c0, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 0.93
+  maxPitch: 1.155
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.5

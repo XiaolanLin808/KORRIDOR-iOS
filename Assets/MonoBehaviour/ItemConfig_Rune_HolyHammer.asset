@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Rune_HolyHammer
+  m_EditorClassIdentifier:
+  itemName: Holy Cleanse
+  bonuses:
+  - type: 59
+    amount: 400
+  - type: 73
+    amount: 1
+  type: 1
+  requirement: 0
+  color: {r: 0.9150943, g: 0.8512627, b: 0.6517889, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: d0bd53bf3e07afd4b88ac81305a5b962, type: 2}
+  mesh: {fileID: 4300000, guid: d6a7bcda764677f46b39a05e28629d44, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: ebda63931ac169c46aa096744ced0203, type: 2}
+  mask: {fileID: 2800000, guid: c9c05ddbaac18bc4fbc087f4f4541cee, type: 3}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: rune_holyhammer
+  soundName: Rune_Holy
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 0
+  currency: 0
+  offeringAmount: 0
+  hash: 0

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82b4a784ff3c632b101770aa376884, type: 3}
+  m_Name: OpponentConfig_Imp_Philip
+  m_EditorClassIdentifier:
+  opponentName: Imp_Philip
+  prefab: {fileID: 1709254077376921, guid: cb1d33b153687c6418ee462a18bc1cdc, type: 2}
+  poolingAmount: 300
+  baseHpPerStage: 7800000068010000d002000078050000d0070000c4090000200d0000cc100000
+  hpPerSegment: 0
+  hpPerSegmentPerStage: 0
+  moneyGiven: 2
+  size: 1
+  lockedVerticalIncrements: 0
+  locksInFront: 0
+  locksInBack: 0
+  locksAllSlotsOnLine: 0
+  alwaysDisplayHP: 0
+  type: 1
+  doNotDance: 0
+  deathSound: Death_Imp_Hardcore
+  deathDuration: 0.2
+  objectSpawnedOnDeath: {fileID: 0}
+  extraDeathFXNames: []
+  bloodColor: {r: 0.07876469, g: 0.081868365, b: 0.2830189, a: 0.39607844}
+  splatTextureIndex: 2
+  gibbletMeshIndex: 0
+  gibbletAmountRange: {x: 4, y: 10}
+  spawnBloodSplat: 1

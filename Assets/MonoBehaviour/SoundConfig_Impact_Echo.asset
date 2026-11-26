@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Impact_Echo
+  m_EditorClassIdentifier:
+  soundName: Impact_Echo
+  clips:
+  - {fileID: 8300000, guid: 71a1bc10f8dd3d34caea9f9ac0e7acf8, type: 3}
+  - {fileID: 8300000, guid: ae1378f950ef6ba4299af5c63682c295, type: 3}
+  - {fileID: 8300000, guid: 17ea19575545b844084cf02c0ceb73bb, type: 3}
+  - {fileID: 8300000, guid: 95cd4991c3a28e54d9d1f7cec9c6938a, type: 3}
+  - {fileID: 8300000, guid: 045db102eef4df84c92123c3443b36d2, type: 3}
+  - {fileID: 8300000, guid: 4909d1d359b6072458ab9448219121ba, type: 3}
+  minVolume: 0.698
+  maxVolume: 0.705
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.07

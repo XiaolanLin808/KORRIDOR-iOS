@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_TrollExplosion_Echo
+  m_EditorClassIdentifier:
+  soundName: TrollExplosion_Echo
+  clips:
+  - {fileID: 8300000, guid: 49ade6eca8d7fd743a8d8bd78c11c91f, type: 3}
+  - {fileID: 8300000, guid: aaa1f3eb5fa873f45a4332a180c6f452, type: 3}
+  - {fileID: 8300000, guid: a3a9c31a4cdefb94599eda141988b6b7, type: 3}
+  - {fileID: 8300000, guid: 7fadc8ea977d3524dbdefb5e51dac127, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 0.798
+  maxPitch: 1.178
+  spatialBlend: 0.5
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.5

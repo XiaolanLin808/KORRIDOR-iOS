@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Rune_HolyBash
+  m_EditorClassIdentifier:
+  itemName: Holy Bash
+  bonuses:
+  - type: 74
+    amount: 1
+  - type: 14
+    amount: 10
+  - type: 29
+    amount: 30
+  type: 1
+  requirement: 0
+  color: {r: 0.8301887, g: 0.8147507, b: 0.6696333, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: 6259ebc822f68524bb4b988c1c4a7016, type: 2}
+  mesh: {fileID: 4300000, guid: 35b030bdc17f53642934d62834b66412, type: 2}
+  meshOffset: {x: 0, y: 0, z: 0}
+  meshRotation: {x: 0, y: 0, z: 0}
+  material: {fileID: 2100000, guid: 026c156eab74bd847bd7feff82009d67, type: 2}
+  mask: {fileID: 2800000, guid: e2bb849dc8cfab9479044a35cb2d6b29, type: 3}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: rune_holybash
+  soundName: Rune_HolyBash
+  putDownSoundName:
+  requiredTrivia:
+  price: 0
+  sellPrice: 0
+  currency: 0
+  offeringAmount: 0
+  hash: 0

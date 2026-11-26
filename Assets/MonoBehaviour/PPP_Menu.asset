@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 250344640, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
+  m_Name: PPP_Menu
+  m_EditorClassIdentifier:
+  components:
+  - {fileID: 11400000, guid: c2c2f36bd837e014cb6dc63c34aae660, type: 2}
+  - {fileID: 11400000, guid: d59a16ad61170074db906aeee049b6a1, type: 2}
+  - {fileID: 11400000, guid: 6839021f41eb4b64f99e40f67c63c8e6, type: 2}
+  - {fileID: 11400000, guid: e227508111c959047bec9308dc949f25, type: 2}
+  - {fileID: 11400000, guid: 3e029caf88f5a7446b91f873e02e2cc9, type: 2}
+  - {fileID: 11400000, guid: 5158be1f625910149b47c128b143ff33, type: 2}
+  - {fileID: 11400000, guid: 2ffa2703bee8cf04a957bfdab791d23a, type: 2}

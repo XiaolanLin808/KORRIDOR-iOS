@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_PlayerDeath
+  m_EditorClassIdentifier:
+  soundName: PlayerDeath
+  clips:
+  - {fileID: 8300000, guid: 36dc2534091ab7044a84a1603aa0cecd, type: 3}
+  - {fileID: 8300000, guid: 74d9387bc8f46c542ad0e58ccf305625, type: 3}
+  - {fileID: 8300000, guid: c5435068ba68f784f896e0a95a7bea17, type: 3}
+  - {fileID: 8300000, guid: 41d22ef75071b1544a87ef6789869508, type: 3}
+  minVolume: 0.829
+  maxVolume: 0.829
+  minPitch: 1
+  maxPitch: 1
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0

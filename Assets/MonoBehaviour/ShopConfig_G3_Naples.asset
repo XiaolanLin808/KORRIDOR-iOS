@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa743e4038b8ee8114afd31bbd51684a, type: 3}
+  m_Name: ShopConfig_G3_Naples
+  m_EditorClassIdentifier:
+  shopName: naples
+  offeredItems:
+  - {fileID: 11400000, guid: 1168da8cd0e45ba46a234adcc0eaa455, type: 2}
+  - {fileID: 11400000, guid: 8ca89ce68ed38a945b1823b602d15d94, type: 2}
+  - {fileID: 11400000, guid: 1ff800c6db9b7254684370b598fcdf8c, type: 2}
+  - {fileID: 11400000, guid: 67b4ffc2d7050c94a96bc0400a0e5f60, type: 2}
+  - {fileID: 11400000, guid: b3367c485f62be741a5f6de963de4656, type: 2}
+  - {fileID: 11400000, guid: 10dbed40469831849b747e64364b6b0b, type: 2}
+  - {fileID: 11400000, guid: 46eb5f75122c316488d5dc94fd9d8b9f, type: 2}
+  - {fileID: 11400000, guid: 424ab8cc8a7f65c4b8d5cdd73f3c7b07, type: 2}
+  - {fileID: 11400000, guid: 45a42a5396ad24a4dbb4ca45dee7223d, type: 2}
+  - {fileID: 11400000, guid: b68b1ddd3406a4348bf3e43bbedba911, type: 2}
+  - {fileID: 11400000, guid: f53a0e922ed84a142bcfe037af87c9ea, type: 2}
+  - {fileID: 11400000, guid: 41e8b213ede123d448c9b48e6d403f37, type: 2}
+  - {fileID: 11400000, guid: 032df959a2a778647829bc71a1132605, type: 2}
+  - {fileID: 11400000, guid: 840f78588db65484bb0ddc8e328ffd33, type: 2}
+  - {fileID: 11400000, guid: 7c5859da2b1e1784d8efa1c3ead9d30b, type: 2}
+  - {fileID: 11400000, guid: 09c5c7337d7c38d4da481d38573cb10b, type: 2}
+  - {fileID: 11400000, guid: 535782abea6a385428d3d1a82f02298e, type: 2}
+  - {fileID: 11400000, guid: 2b23707ef249bc742939230c5a56322f, type: 2}
+  - {fileID: 11400000, guid: ae2f44e488267e649b8d35f5bdde5ce4, type: 2}
+  - {fileID: 11400000, guid: 936ca144f9483de44a82c17ef04746a3, type: 2}
+  - {fileID: 11400000, guid: 0573285bae27b404fb434666a62f746b, type: 2}
+  - {fileID: 11400000, guid: 0c20c6f3501bb14428b7d745f3310cc9, type: 2}
+  - {fileID: 11400000, guid: ab1e55899b9070545b0f08a601c8ad16, type: 2}
+  - {fileID: 11400000, guid: abffeda4bbd83f34c8d9cccdecb96287, type: 2}
+  - {fileID: 11400000, guid: c538f9ce34cd6104ea6b4eafadf24104, type: 2}
+  - {fileID: 11400000, guid: 25819910a364e2c48bd1292d80567d6c, type: 2}
+  - {fileID: 11400000, guid: b4b46b75159026b43a77d2d09a7409dd, type: 2}
+  - {fileID: 11400000, guid: d0d945fd2cd76e4409b4aefc2f7bd23a, type: 2}
+  requireGemsToMakeOffers: 1
+  requireMarksToMakeOffers: 0
+  offeringAmount: 4
+  mark: 0

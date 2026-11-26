@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Shot_HolyLaser
+  m_EditorClassIdentifier:
+  soundName: Shot_HolyLaser
+  clips:
+  - {fileID: 8300000, guid: 4b17c32e7d5f6b343a87f209533ef9f2, type: 3}
+  - {fileID: 8300000, guid: df5ee6cbbf94c0f4383f7690813712b8, type: 3}
+  - {fileID: 8300000, guid: de153662a74ebe648a3c340f552086ab, type: 3}
+  - {fileID: 8300000, guid: 6503cfcb2c865b745b1edd32ea8e2c8b, type: 3}
+  minVolume: 0.744
+  maxVolume: 0.825
+  minPitch: 1.016
+  maxPitch: 0.935
+  spatialBlend: 0
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.05

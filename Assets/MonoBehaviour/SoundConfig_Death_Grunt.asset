@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6890fc9fb62a6a5d29f6e2715469c384, type: 3}
+  m_Name: SoundConfig_Death_Grunt
+  m_EditorClassIdentifier:
+  soundName: Death_Grunt
+  clips:
+  - {fileID: 8300000, guid: 24bdaeca1ec552c4e92cdbfb8de05d18, type: 3}
+  - {fileID: 8300000, guid: c473e233d1b4dd84aa2e30235a36e940, type: 3}
+  - {fileID: 8300000, guid: 8c4295cbfa825a24786dfe13f8f49255, type: 3}
+  - {fileID: 8300000, guid: 7fed15701fae90749824d5e3e1e70f75, type: 3}
+  - {fileID: 8300000, guid: ad77c2ea831c52740969584be146196a, type: 3}
+  - {fileID: 8300000, guid: 51d3ea3826654c0489907d1c9879b948, type: 3}
+  - {fileID: 8300000, guid: f3fb3f881dddc3c4daa7c04c6b9c37bd, type: 3}
+  - {fileID: 8300000, guid: 7f78a73ffc54c28408f01c8c541b3fa4, type: 3}
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 0.798
+  maxPitch: 1.078
+  spatialBlend: 1
+  loops: 0
+  randomizeClips: 0
+  minDelayBetweenOccurences: 0.5

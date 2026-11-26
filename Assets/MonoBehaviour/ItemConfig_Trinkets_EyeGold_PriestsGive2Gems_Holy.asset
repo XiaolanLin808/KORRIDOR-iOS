@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463c6f061cb9b8808c2a5e20d98861b5, type: 3}
+  m_Name: ItemConfig_Trinkets_EyeGold_PriestsGive2Gems_Holy
+  m_EditorClassIdentifier:
+  itemName: Gold Eye
+  bonuses:
+  - type: 100
+    amount: 1
+  type: 2
+  requirement: 1
+  color: {r: 0.7830189, g: 0.5355987, b: 0.114498034, a: 1}
+  unlockable: 1
+  rare: 0
+  sprite: {fileID: 21300000, guid: 7b7d938cd88d0a24280d287d4e70c1fe, type: 2}
+  mesh: {fileID: 4300000, guid: 70765e1a0babdfa49890bb844ea20b39, type: 2}
+  meshOffset: {x: 0, y: 0.83, z: 0}
+  meshRotation: {x: 0, y: 133.1, z: 0}
+  material: {fileID: 2100000, guid: 3148d96b985a97a488a421838cf989b0, type: 2}
+  mask: {fileID: 0}
+  gateColor: {r: 0, g: 0, b: 0, a: 0}
+  associatedRune:
+  ItemId: trinket_priestsgive2gemsholy
+  soundName: BigGem
+  putDownSoundName: PutDown_Gem
+  requiredTrivia: A5
+  price: 3200
+  sellPrice: 1600
+  currency: 0
+  offeringAmount: 1
+  hash: 0

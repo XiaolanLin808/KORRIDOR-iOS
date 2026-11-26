@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa743e4038b8ee8114afd31bbd51684a, type: 3}
+  m_Name: ShopConfig_G1_Rome
+  m_EditorClassIdentifier:
+  shopName: rome
+  offeredItems:
+  - {fileID: 11400000, guid: faaa38a4c0dd98a40a4d521307d6620e, type: 2}
+  - {fileID: 11400000, guid: b1718c75f63b14541aeba47a2d7af8c2, type: 2}
+  - {fileID: 11400000, guid: 1f64c7e6b89891245993535d8abb4f99, type: 2}
+  - {fileID: 11400000, guid: 4081b890ebd39e741a026a14c4646848, type: 2}
+  - {fileID: 11400000, guid: f6959029a8fa67c43aeb21b986739a7c, type: 2}
+  - {fileID: 11400000, guid: 7aee876548333a146bf7103a737d2115, type: 2}
+  - {fileID: 11400000, guid: 0573b61e6a7c24c439958719dba77e17, type: 2}
+  - {fileID: 11400000, guid: 7d952892694120f45aa4fe564262314b, type: 2}
+  - {fileID: 11400000, guid: d3b9b2c89e68d194885f4dbcfc6fc4aa, type: 2}
+  - {fileID: 11400000, guid: cf9cef7a245302e4bac989cb0d5872a9, type: 2}
+  - {fileID: 11400000, guid: e009609f1461f7c46b751b6b40b2d8e9, type: 2}
+  - {fileID: 11400000, guid: 99360795d0a247e499fd9fbf550ce539, type: 2}
+  - {fileID: 11400000, guid: 0c9edd09dad3d0d40b0866bdecdc25aa, type: 2}
+  - {fileID: 11400000, guid: ff5a00ceae57d724bade0b9c56ea22fa, type: 2}
+  - {fileID: 11400000, guid: 185b08da097a10f4381448603da54956, type: 2}
+  - {fileID: 11400000, guid: 318acf1b4bf8a394ebb33e441c99e366, type: 2}
+  - {fileID: 11400000, guid: 54e5b847839c83d4abb22091130215fb, type: 2}
+  - {fileID: 11400000, guid: f5d2f790db4b7944982a37d2153b8dc0, type: 2}
+  - {fileID: 11400000, guid: 30339dca34a0a8f4aa72973001c5ebe4, type: 2}
+  - {fileID: 11400000, guid: baeee365070b2fe458732114d11d2ff3, type: 2}
+  - {fileID: 11400000, guid: 853ec3c59914f0945ab2354dc38c2509, type: 2}
+  - {fileID: 11400000, guid: d0d945fd2cd76e4409b4aefc2f7bd23a, type: 2}
+  requireGemsToMakeOffers: 1
+  requireMarksToMakeOffers: 0
+  offeringAmount: 3
+  mark: 0
