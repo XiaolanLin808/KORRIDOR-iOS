@@ -46,6 +46,10 @@ public class SteamManager : MonoBehaviour
 
 	protected virtual void Awake()
 	{
+		if (Application.platform == RuntimePlatform.IPhonePlayer)
+		{
+			return;
+		}
 		if (!R.gs.useSteam)
 		{
 			return;
