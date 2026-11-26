@@ -20,6 +20,20 @@ The overlay is shown during gameplay and boss fights. The build targets landscap
 
 The workflow creates an unsigned IPA; it does not use or store an Apple signing certificate. A Unity license and GitHub Actions access are required for the cloud build. The first run imports the full asset set and can take a while.
 
+## CircleCI setup
+
+CircleCI builds are configured in `.circleci/config.yml` and run only when manually triggered with the `run_ios_build` pipeline parameter enabled. The Unity orb exports both device and simulator Xcode projects; the macOS job signs the device IPA with the existing ad hoc profile, launches the simulator build, and stores the IPA and screenshot as CircleCI artifacts. The OTA page files are not modified by this workflow.
+
+Create a CircleCI context named `korridor` and add these environment variables as secrets:
+
+- `UNITY_LICENSE` — base64-encoded contents of the activated Unity `.ulf` file.
+- `UNITY_EMAIL` and `UNITY_PASSWORD` — your Unity sign-in credentials.
+- `IOS_P12_BASE64` — base64-encoded signing `.p12` file.
+- `IOS_P12_PASSWORD` — password for the `.p12` file.
+- `IOS_PROFILE_BASE64` — base64-encoded ad hoc `.mobileprovision` file.
+
+After the context is configured, trigger a pipeline with `run_ios_build` set to `true`. Download `KORRIDOR-signed.ipa` and `KORRIDOR-simulator.png` from the completed macOS job's Artifacts tab. CircleCI free credits stop builds when exhausted; leave paid billing disabled.
+
 ## OpenCode
 
 OpenCode CLI is installed on the Windows machine. From this project folder, run `opencode`. The project config uses OpenRouter's Nemotron 3.5 Lightning for the default coding model; use `/models` to switch the session to `openrouter/nvidia/nemotron-3-ultra-550b-a55b` for more demanding work. You can also ask the default agent to use the `nemotron-ultra` subagent for a separate Ultra analysis.
