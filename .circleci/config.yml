@@ -12,6 +12,40 @@ functions:
   setup-aws: github.com/circleci-functions/setup-aws@v0.4.0
 
 jobs:
+  export-ios-projects:
+    macos:
+      xcode: "26.4.1"
+    resource_class: m4pro.medium
+    steps:
+      - checkout
+      - unity/prepare-env:
+          project-path: .
+          unity-license-var-name: UNITY_LICENSE
+          unity-email-var-name: UNITY_EMAIL
+          unity-password-var-name: UNITY_PASSWORD
+      - run:
+          name: Install Unity iOS Build Support
+          command: unity install-modules -e 6000.2.14f1 -m ios
+      - run:
+          name: Export device and simulator Xcode projects
+          command: |
+            set -euo pipefail
+            editor="/Applications/Unity/Hub/Editor/6000.2.14f1/Unity.app/Contents/MacOS/Unity"
+            "$editor" \
+              -quit \
+              -batchmode \
+              -nographics \
+              -projectPath "$PWD" \
+              -buildTarget iOS \
+              -executeMethod CircleCIiOSBuild.Build \
+              -logFile /dev/stdout
+      - persist_to_workspace:
+          root: .
+          paths:
+            - Builds/iOS/Device
+            - Builds/iOS/Simulator
+            - Builds/iOS/CircleCI
+
   package-and-smoke-test-ios:
     macos:
       xcode: "26.4.1"
@@ -39,24 +73,7 @@ workflows:
   build-and-smoke-test-ios:
     when: << pipeline.parameters.run_ios_build >>
     jobs:
-      - unity/build:
-          name: export-ios-projects
-          step-name: Export device and simulator Xcode projects
-          executor:
-            name: unity/ubuntu
-            target_platform: ios
-            editor_version: 6000.2.14f1
-            resource_class: large
-          project-path: .
-          build-target: iOS
-          build-name: KORRIDOR
-          build-method: CircleCIiOSBuild.Build
-          unity-license-var-name: UNITY_LICENSE
-          unity-email-var-name: UNITY_EMAIL
-          unity-password-var-name: UNITY_PASSWORD
-          compress: false
-          store-artifacts: false
-          persist-to-workspace: true
+      - export-ios-projects:
           context: korridor
       - package-and-smoke-test-ios:
           requires:
