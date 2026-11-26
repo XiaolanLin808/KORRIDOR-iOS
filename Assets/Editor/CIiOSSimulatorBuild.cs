@@ -6,11 +6,14 @@ using UnityEditor.Callbacks;
 
 public sealed class CIiOSSimulatorBuild : IPostprocessBuildWithReport
 {
+    private static bool simulatorBuildInProgress;
+
     public int callbackOrder => 1000;
 
     public void OnPostprocessBuild(BuildReport report)
     {
-        if (report.summary.platform != BuildTarget.iOS ||
+        if (simulatorBuildInProgress ||
+            report.summary.platform != BuildTarget.iOS ||
             report.summary.outputPath.Replace('\\', '/').Contains("build/iOS-Simulator"))
         {
             return;
@@ -30,10 +33,18 @@ public sealed class CIiOSSimulatorBuild : IPostprocessBuildWithReport
             options = BuildOptions.None
         };
 
-        var simulatorReport = BuildPipeline.BuildPlayer(options);
-        if (simulatorReport.summary.result != BuildResult.Succeeded)
+        simulatorBuildInProgress = true;
+        try
         {
-            throw new System.Exception($"iOS Simulator build failed: {simulatorReport.summary.result}");
+            var simulatorReport = BuildPipeline.BuildPlayer(options);
+            if (simulatorReport.summary.result != BuildResult.Succeeded)
+            {
+                throw new System.Exception($"iOS Simulator build failed: {simulatorReport.summary.result}");
+            }
+        }
+        finally
+        {
+            simulatorBuildInProgress = false;
         }
     }
 }
