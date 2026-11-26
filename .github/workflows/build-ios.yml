@@ -24,7 +24,7 @@ jobs:
           restore-keys: |
             unity-library-ios-6000.2.14f1-
 
-      - name: Generate the iOS Xcode project
+      - name: Generate device and simulator Xcode projects
         uses: game-ci/unity-builder@v6.0.0
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -37,21 +37,7 @@ jobs:
           cliVersion: v0.1.77
           buildName: KORRIDOR
           buildsPath: build
-
-      - name: Generate iOS Simulator Xcode project
-        uses: game-ci/unity-builder@v6.0.0
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-        with:
-          projectPath: .
-          targetPlatform: iOS
-          cliVersion: v0.1.77
-          buildName: KORRIDOR-Simulator
-          buildsPath: build
-          buildMethod: CIiOSSimulatorBuild.Build
+          buildMethod: CircleCIiOSBuild.Build
           allowDirtyBuild: true
 
       - name: Select Xcode
@@ -108,9 +94,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          project_path="$(find build/iOS -maxdepth 3 -name '*.xcodeproj' -print -quit)"
+          project_path="$(find Builds/iOS/Device -maxdepth 3 -name '*.xcodeproj' -print -quit)"
           if [[ -z "$project_path" ]]; then
-            echo "Unity did not produce an Xcode project under build/iOS" >&2
+            echo "Unity did not produce an iOS device Xcode project under Builds/iOS/Device" >&2
             exit 1
           fi
 
@@ -255,7 +241,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          project_path="$(find build/iOS-Simulator -maxdepth 3 -name '*.xcodeproj' -print -quit)"
+          project_path="$(find Builds/iOS/Simulator -maxdepth 3 -name '*.xcodeproj' -print -quit)"
           scheme="$(basename "$project_path" .xcodeproj)"
           simulator_udid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for group in data["devices"].values() for d in group if d["name"].startswith("iPhone")))')"
           derived_data="$RUNNER_TEMP/korridor-simulator-build"
