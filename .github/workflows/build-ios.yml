@@ -43,6 +43,31 @@ jobs:
         with:
           xcode-version: '26.3'
 
+      - name: Generate iOS Simulator Xcode project
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          set -euo pipefail
+          unity_path="/Applications/Unity/Hub/Editor/6000.2.14f1/Unity.app/Contents/MacOS/Unity"
+          if [[ ! -x "$unity_path" ]]; then
+            unity_path="$(command -v Unity || command -v unity-editor || true)"
+          fi
+          if [[ -z "$unity_path" || ! -x "$unity_path" ]]; then
+            echo "Could not locate the installed Unity editor for the simulator build" >&2
+            exit 1
+          fi
+          "$unity_path" \
+            -batchmode \
+            -nographics \
+            -quit \
+            -projectPath "$GITHUB_WORKSPACE" \
+            -executeMethod CIiOSSimulatorBuild.Build \
+            -logFile "$RUNNER_TEMP/unity-ios-simulator.log"
+
       - name: Import signing certificate and provisioning profile
         shell: bash
         env:
@@ -239,7 +264,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          project_path="$(find build/iOS -maxdepth 3 -name '*.xcodeproj' -print -quit)"
+          project_path="$(find build/iOS-Simulator -maxdepth 3 -name '*.xcodeproj' -print -quit)"
           scheme="$(basename "$project_path" .xcodeproj)"
           simulator_udid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for group in data["devices"].values() for d in group if d["name"].startswith("iPhone")))')"
           derived_data="$RUNNER_TEMP/korridor-simulator-build"
