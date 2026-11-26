@@ -1,3 +1,4 @@
+using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
@@ -12,7 +13,9 @@ public sealed class CIiOSSimulatorBuild : IPostprocessBuildWithReport
 
     public void OnPostprocessBuild(BuildReport report)
     {
+        var markerPath = Path.Combine(Directory.GetCurrentDirectory(), "Library", "ios-simulator-build-in-progress");
         if (simulatorBuildInProgress ||
+            File.Exists(markerPath) ||
             report.summary.platform != BuildTarget.iOS ||
             report.summary.outputPath.Replace('\\', '/').Contains("build/iOS-Simulator"))
         {
@@ -34,6 +37,7 @@ public sealed class CIiOSSimulatorBuild : IPostprocessBuildWithReport
         };
 
         simulatorBuildInProgress = true;
+        File.WriteAllText(markerPath, "simulator build in progress");
         try
         {
             var simulatorReport = BuildPipeline.BuildPlayer(options);
@@ -44,6 +48,7 @@ public sealed class CIiOSSimulatorBuild : IPostprocessBuildWithReport
         }
         finally
         {
+            File.Delete(markerPath);
             simulatorBuildInProgress = false;
         }
     }
