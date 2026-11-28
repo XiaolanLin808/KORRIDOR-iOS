@@ -13,11 +13,24 @@ public static class Data
 
 	public static bool noAnim;
 
+	// Laptop test builds (KORRIDOR_DIAG) share company/product with the Steam game, so keep
+	// their save apart from the real one.
+	private static string SavePath()
+	{
+#if KORRIDOR_DIAG
+		string dir = Path.Combine(Application.persistentDataPath, "diag");
+		Directory.CreateDirectory(dir);
+		return Path.Combine(dir, "SaveFile.data");
+#else
+		return Path.Combine(Application.persistentDataPath, "SaveFile.data");
+#endif
+	}
+
 	public static void Load()
 	{
 		if (string.IsNullOrEmpty(_path))
 		{
-			_path = Path.Combine(Application.persistentDataPath, "SaveFile.data");
+			_path = SavePath();
 		}
 		if (R.gs.resetOnPlay)
 		{
@@ -54,7 +67,7 @@ public static class Data
 		string contents = JsonUtility.ToJson(saveFile, prettyPrint: true);
 		if (string.IsNullOrEmpty(_path))
 		{
-			_path = Path.Combine(Application.persistentDataPath, "SaveFile.data");
+			_path = SavePath();
 		}
 		File.WriteAllText(_path, contents);
 		if (noAnim)

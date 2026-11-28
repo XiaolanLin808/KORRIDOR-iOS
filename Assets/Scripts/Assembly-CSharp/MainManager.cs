@@ -494,7 +494,7 @@ public class MainManager : MonoBehaviour
 				elapser += Time.deltaTime;
 				yield return new WaitForEndOfFrame();
 			}
-			vfx_introBook.Play();
+			VfxCompat.Play(vfx_introBook);
 			elapser = 0f;
 			while (elapser < 18.25f)
 			{
@@ -715,7 +715,7 @@ public class MainManager : MonoBehaviour
 		}
 		forceMenuTimer = 20f;
 		playerDeathEffect.transform.position = PlayerMovement.I.transform.position;
-		playerDeathEffect.Play();
+		VfxCompat.Play(playerDeathEffect);
 		RegisterScore();
 		GameDefeat();
 		if (R.gs.gameMode == GameMode.video || Data.saveFile.sleeping)

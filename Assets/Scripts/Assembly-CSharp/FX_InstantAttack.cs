@@ -46,7 +46,7 @@ public class FX_InstantAttack : FX
 		damageParent.SetActive(value: false);
 		if ((bool)vfx_telegraph)
 		{
-			vfx_telegraph.Play();
+			VfxCompat.Play(vfx_telegraph);
 		}
 		t = 0f;
 	}
@@ -80,7 +80,7 @@ public class FX_InstantAttack : FX
 			{
 				if ((bool)vfx_telegraph)
 				{
-					vfx_telegraph.Stop();
+					VfxCompat.Stop(vfx_telegraph);
 				}
 				telegraph = false;
 				t = 0f;
@@ -122,7 +122,7 @@ public class FX_InstantAttack : FX
 	{
 		if ((bool)vfx_telegraph)
 		{
-			vfx_telegraph.Stop();
+			VfxCompat.Stop(vfx_telegraph);
 		}
 		base.Repool();
 	}

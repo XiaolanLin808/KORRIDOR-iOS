@@ -6,7 +6,7 @@ public class FX_PersistentEffect : FX
 	{
 		if ((bool)vfx)
 		{
-			vfx.Play();
+			VfxCompat.Play(vfx);
 		}
 	}
 

@@ -74,6 +74,10 @@ public static class In
 
 	public static bool LeftPressed()
 	{
+		if (MobileTouchControls.LeftPressedThisFrame)
+		{
+			return true;
+		}
 		if (Data.saveFile.controlMode == ControlMode.gamepad && DetectingGamePad() && Gamepad.current.buttonWest.wasPressedThisFrame)
 		{
 			return true;
@@ -92,6 +96,10 @@ public static class In
 
 	public static bool RightPressed()
 	{
+		if (MobileTouchControls.RightPressedThisFrame)
+		{
+			return true;
+		}
 		if (Data.saveFile.controlMode == ControlMode.gamepad && DetectingGamePad() && Gamepad.current.buttonEast.wasPressedThisFrame)
 		{
 			return true;

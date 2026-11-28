@@ -145,10 +145,10 @@ public class ShadowDisplay : MonoBehaviour
 
 	public void HolyBash()
 	{
-		vfx_holybash.Play();
+		VfxCompat.Play(vfx_holybash);
 		if (Player.WiderHolyBash())
 		{
-			vfx_holybash_cross.Play();
+			VfxCompat.Play(vfx_holybash_cross);
 		}
 	}
 

@@ -37,8 +37,8 @@ Shader "Shader Graphs/VFX_Damocles_Sword_Fresnel" {
     float4 _Color;
             CBUFFER_END
             
-            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; };
+            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 tangentOS : TANGENT; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; float4 tangentWS : TEXCOORD4; };
             V vert(A v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
@@ -46,6 +46,7 @@ Shader "Shader Graphs/VFX_Damocles_Sword_Fresnel" {
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+                o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
                 o.uv = v.uv;
                 o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;

@@ -216,11 +216,11 @@ public class BulletBehavior : MonoBehaviour
 		if (Player.Aura() > 0f)
 		{
 			auraDistance = 22f - Player.Aura() * 2f;
-			aura.SetVector4("Color_Bullet_Aura", shadow ? R.graphic.damageColorByType[14] : R.graphic.auraColor_base);
-			aura.SetBool("HasFire", Player.ScarDamage() > 0f);
-			aura.SetBool("HasPlague", Player.PlagueDamage() > 0f);
-			aura.SetBool("HasScar", Player.FireDamage() > 0f);
-			aura.Play();
+			VfxCompat.SetVector4(aura, "Color_Bullet_Aura", shadow ? R.graphic.damageColorByType[14] : R.graphic.auraColor_base);
+			VfxCompat.SetBool(aura, "HasFire", Player.ScarDamage() > 0f);
+			VfxCompat.SetBool(aura, "HasPlague", Player.PlagueDamage() > 0f);
+			VfxCompat.SetBool(aura, "HasScar", Player.FireDamage() > 0f);
+			VfxCompat.Play(aura);
 		}
 		else
 		{

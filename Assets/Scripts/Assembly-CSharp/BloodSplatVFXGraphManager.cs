@@ -102,7 +102,16 @@ public class BloodSplatVFXGraphManager : MonoBehaviour
 	private void Update()
 	{
 		float f = ((MainManager.I.gameState != GameState.play) ? 0f : (MainManager.I.ScrollSpeed() * R.gs.corridorScrollSpeedMultiplier));
-		vfx.SetFloat(groundSpeedPropertyID, f);
+		VfxCompat.SetFloat(vfx, groundSpeedPropertyID, f);
+		if (requests.Count != 0 && vfx != null && vfx.visualEffectAsset == null)
+		{
+			// Port: the splat VFX graph is gone; burst the particle stand-in at each request.
+			foreach (SplatData d in requests)
+			{
+				VfxCompat.EmitAt(vfx, d.Position, (Color)d.Color, Mathf.Max(1, d.Size) * 0.5f);
+			}
+			requests.Clear();
+		}
 		if (requests.Count != 0)
 		{
 			int count = requests.Count;
@@ -119,8 +128,8 @@ public class BloodSplatVFXGraphManager : MonoBehaviour
 				uploadArray[i] = requests[i];
 			}
 			buffer.SetData(uploadArray);
-			vfx.SetGraphicsBuffer(bufferPropertyID, buffer);
-			vfx.SendEvent(playEventID);
+			VfxCompat.SetGraphicsBuffer(vfx, bufferPropertyID, buffer);
+			VfxCompat.SendEvent(vfx, playEventID);
 			requests.Clear();
 		}
 	}

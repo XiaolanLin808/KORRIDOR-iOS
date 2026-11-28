@@ -6,7 +6,7 @@ Shader "Shader Graphs/RuneMaterialShader_2" {
 		[NoScaleOffset] _Stone_Texture_Color ("Stone_Texture_Color", 2D) = "white" {}
 		[NoScaleOffset] _Stone_Texture_MAOS ("Stone_Texture_MAOS", 2D) = "white" {}
 		_Stone_Height_Parallax ("Stone_Height/Parallax", Range(0.005, 0.08)) = 0.005
-		[NoScaleOffset] _Stone_NormalMap ("Stone_NormalMap", 2D) = "white" {}
+		[NoScaleOffset] _Stone_NormalMap ("Stone_NormalMap", 2D) = "bump" {}
 		_Stone_BumpScale ("Stone_BumpScale", Float) = 0.05
 		_Rune_Color ("Rune_Color", Vector) = (0,0,0,1)
 		[NoScaleOffset] _Rune_MaskTexture ("Rune_MaskTexture", 2D) = "white" {}
@@ -42,11 +42,16 @@ Shader "Shader Graphs/RuneMaterialShader_2" {
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             CBUFFER_START(UnityPerMaterial)
-
+    float4 _Rune_EmissionColor;
+    float _Stone_BumpScale;
+    float _Rune_EmissionStrength;
             CBUFFER_END
             TEXTURE2D(_Stone_Texture_Color); SAMPLER(sampler__Stone_Texture_Color);
-            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; };
+TEXTURE2D(_Stone_NormalMap); SAMPLER(sampler__Stone_NormalMap);
+TEXTURE2D(_Stone_Texture_MAOS); SAMPLER(sampler__Stone_Texture_MAOS);
+TEXTURE2D(_Rune_MaskTexture); SAMPLER(sampler__Rune_MaskTexture);
+            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 tangentOS : TANGENT; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; float4 tangentWS : TEXCOORD4; };
             V vert(A v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
@@ -54,6 +59,7 @@ Shader "Shader Graphs/RuneMaterialShader_2" {
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+                o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
                 o.uv = v.uv;
                 o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
@@ -62,17 +68,29 @@ Shader "Shader Graphs/RuneMaterialShader_2" {
             {
     float2 uv = IN.uv;
     half4 c = SAMPLE_TEXTURE2D(_Stone_Texture_Color, sampler__Stone_Texture_Color, uv);
-    Light mainLight = GetMainLight(TransformWorldToShadowCoord(IN.positionWS));
-    half3 n = normalize(IN.normalWS);
-    half3 col = c.rgb * (SampleSH(n) + mainLight.color * (mainLight.distanceAttenuation * mainLight.shadowAttenuation * saturate(dot(n, mainLight.direction))));
-#if defined(_ADDITIONAL_LIGHTS)
-    uint count = GetAdditionalLightsCount();
-    for (uint li = 0u; li < count; ++li)
-    {
-        Light l = GetAdditionalLight(li, IN.positionWS, half4(1,1,1,1));
-        col += c.rgb * l.color * (l.distanceAttenuation * l.shadowAttenuation * saturate(dot(n, l.direction)));
-    }
-#endif
+    half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_Stone_NormalMap, sampler__Stone_NormalMap, uv), _Stone_BumpScale);
+    float3 bit = cross(IN.normalWS, IN.tangentWS.xyz) * IN.tangentWS.w;
+    half3 n = normalize(TransformTangentToWorld(nTS, half3x3(IN.tangentWS.xyz, bit, IN.normalWS)));
+    half4 maos = SAMPLE_TEXTURE2D(_Stone_Texture_MAOS, sampler__Stone_Texture_MAOS, uv);
+    float3 viewWS = GetWorldSpaceNormalizeViewDir(IN.positionWS);
+    InputData id = (InputData)0;
+    id.positionWS = IN.positionWS;
+    id.normalWS = n;
+    id.viewDirectionWS = viewWS;
+    id.shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
+    id.fogCoord = IN.fog;
+    id.bakedGI = SampleSH(n);
+    id.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(IN.positionCS);
+    id.shadowMask = half4(1,1,1,1);
+    SurfaceData sd = (SurfaceData)0;
+    sd.albedo = c.rgb;
+    sd.alpha = c.a;
+    sd.metallic = 0;  // no reflection probes in these scenes: metal would render near-black
+    sd.smoothness = 0.3h;
+    sd.occlusion = 1.0h;
+    sd.normalTS = half3(0,0,1);
+    sd.emission = SAMPLE_TEXTURE2D(_Rune_MaskTexture, sampler__Rune_MaskTexture, uv).r * _Rune_EmissionColor.rgb * _Rune_EmissionStrength;
+    half3 col = UniversalFragmentPBR(id, sd).rgb;
     col = MixFog(col, IN.fog);
     return half4(col, 1);
             }
@@ -91,9 +109,14 @@ Shader "Shader Graphs/RuneMaterialShader_2" {
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             CBUFFER_START(UnityPerMaterial)
-
+    float4 _Rune_EmissionColor;
+    float _Stone_BumpScale;
+    float _Rune_EmissionStrength;
             CBUFFER_END
             TEXTURE2D(_Stone_Texture_Color); SAMPLER(sampler__Stone_Texture_Color);
+TEXTURE2D(_Stone_NormalMap); SAMPLER(sampler__Stone_NormalMap);
+TEXTURE2D(_Stone_Texture_MAOS); SAMPLER(sampler__Stone_Texture_MAOS);
+TEXTURE2D(_Rune_MaskTexture); SAMPLER(sampler__Rune_MaskTexture);
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
             float3 _LightDirection;
             float3 _LightPosition;
@@ -135,9 +158,14 @@ Shader "Shader Graphs/RuneMaterialShader_2" {
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             CBUFFER_START(UnityPerMaterial)
-
+    float4 _Rune_EmissionColor;
+    float _Stone_BumpScale;
+    float _Rune_EmissionStrength;
             CBUFFER_END
             TEXTURE2D(_Stone_Texture_Color); SAMPLER(sampler__Stone_Texture_Color);
+TEXTURE2D(_Stone_NormalMap); SAMPLER(sampler__Stone_NormalMap);
+TEXTURE2D(_Stone_Texture_MAOS); SAMPLER(sampler__Stone_Texture_MAOS);
+TEXTURE2D(_Rune_MaskTexture); SAMPLER(sampler__Rune_MaskTexture);
             struct A { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct V { float4 positionCS : SV_POSITION; };
             V vert(A v) { UNITY_SETUP_INSTANCE_ID(v); V o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); return o; }

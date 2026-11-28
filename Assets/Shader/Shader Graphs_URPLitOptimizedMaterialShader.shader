@@ -11,7 +11,7 @@ Shader "Shader Graphs/URPLitOptimizedMaterialShader" {
 		_Metallic_Strength ("Metallic Strength", Range(0, 1)) = 1
 		_Occlusion_Strength ("Occlusion Strength", Range(0, 1)) = 0
 		_Smoothness_Strength ("Smoothness Strength", Range(0, 1)) = 0.5
-		[NoScaleOffset] _NormalMap ("NormalMap", 2D) = "white" {}
+		[NoScaleOffset] _NormalMap ("NormalMap", 2D) = "bump" {}
 		_BumpScale ("BumpScale", Float) = 1
 		_Height_Parallax ("Height/Parallax", Range(0.005, 0.08)) = 0.005
 		[NoScaleOffset] _OpacityMap ("OpacityMap", 2D) = "white" {}
@@ -50,12 +50,17 @@ Shader "Shader Graphs/URPLitOptimizedMaterialShader" {
     float4 _Tiling;
     float4 _Offset;
     float4 _EmissionColor;
+    float _BumpScale;
+    float _Occlusion_Strength;
+    float _Smoothness_Strength;
             CBUFFER_END
             TEXTURE2D(_ColorMap); SAMPLER(sampler__ColorMap);
 TEXTURE2D(_EmissionMap); SAMPLER(sampler__EmissionMap);
 TEXTURE2D(_OpacityMap); SAMPLER(sampler__OpacityMap);
-            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; };
+TEXTURE2D(_NormalMap); SAMPLER(sampler__NormalMap);
+TEXTURE2D(_MAOSMap); SAMPLER(sampler__MAOSMap);
+            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 tangentOS : TANGENT; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; float4 tangentWS : TEXCOORD4; };
             V vert(A v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
@@ -63,6 +68,7 @@ TEXTURE2D(_OpacityMap); SAMPLER(sampler__OpacityMap);
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+                o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
                 o.uv = v.uv;
                 o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
@@ -71,18 +77,29 @@ TEXTURE2D(_OpacityMap); SAMPLER(sampler__OpacityMap);
             {
     float2 uv = IN.uv * _Tiling.xy + _Offset.xy;
     half4 c = SAMPLE_TEXTURE2D(_ColorMap, sampler__ColorMap, uv) * _TintColor;
-    Light mainLight = GetMainLight(TransformWorldToShadowCoord(IN.positionWS));
-    half3 n = normalize(IN.normalWS);
-    half3 col = c.rgb * (SampleSH(n) + mainLight.color * (mainLight.distanceAttenuation * mainLight.shadowAttenuation * saturate(dot(n, mainLight.direction))));
-#if defined(_ADDITIONAL_LIGHTS)
-    uint count = GetAdditionalLightsCount();
-    for (uint li = 0u; li < count; ++li)
-    {
-        Light l = GetAdditionalLight(li, IN.positionWS, half4(1,1,1,1));
-        col += c.rgb * l.color * (l.distanceAttenuation * l.shadowAttenuation * saturate(dot(n, l.direction)));
-    }
-#endif
-    col += SAMPLE_TEXTURE2D(_EmissionMap, sampler__EmissionMap, uv).rgb * _EmissionColor.rgb;
+    half3 nTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalMap, sampler__NormalMap, uv), _BumpScale);
+    float3 bit = cross(IN.normalWS, IN.tangentWS.xyz) * IN.tangentWS.w;
+    half3 n = normalize(TransformTangentToWorld(nTS, half3x3(IN.tangentWS.xyz, bit, IN.normalWS)));
+    half4 maos = SAMPLE_TEXTURE2D(_MAOSMap, sampler__MAOSMap, uv);
+    float3 viewWS = GetWorldSpaceNormalizeViewDir(IN.positionWS);
+    InputData id = (InputData)0;
+    id.positionWS = IN.positionWS;
+    id.normalWS = n;
+    id.viewDirectionWS = viewWS;
+    id.shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
+    id.fogCoord = IN.fog;
+    id.bakedGI = SampleSH(n);
+    id.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(IN.positionCS);
+    id.shadowMask = half4(1,1,1,1);
+    SurfaceData sd = (SurfaceData)0;
+    sd.albedo = c.rgb;
+    sd.alpha = c.a;
+    sd.metallic = 0;  // no reflection probes in these scenes: metal would render near-black
+    sd.smoothness = maos.b * _Smoothness_Strength;
+    sd.occlusion = lerp(1.0h, maos.g, _Occlusion_Strength);
+    sd.normalTS = half3(0,0,1);
+    sd.emission = SAMPLE_TEXTURE2D(_EmissionMap, sampler__EmissionMap, uv).rgb * _EmissionColor.rgb;
+    half3 col = UniversalFragmentPBR(id, sd).rgb;
     col = MixFog(col, IN.fog);
     return half4(col, 1);
             }
@@ -105,10 +122,15 @@ TEXTURE2D(_OpacityMap); SAMPLER(sampler__OpacityMap);
     float4 _Tiling;
     float4 _Offset;
     float4 _EmissionColor;
+    float _BumpScale;
+    float _Occlusion_Strength;
+    float _Smoothness_Strength;
             CBUFFER_END
             TEXTURE2D(_ColorMap); SAMPLER(sampler__ColorMap);
 TEXTURE2D(_EmissionMap); SAMPLER(sampler__EmissionMap);
 TEXTURE2D(_OpacityMap); SAMPLER(sampler__OpacityMap);
+TEXTURE2D(_NormalMap); SAMPLER(sampler__NormalMap);
+TEXTURE2D(_MAOSMap); SAMPLER(sampler__MAOSMap);
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
             float3 _LightDirection;
             float3 _LightPosition;
@@ -154,10 +176,15 @@ TEXTURE2D(_OpacityMap); SAMPLER(sampler__OpacityMap);
     float4 _Tiling;
     float4 _Offset;
     float4 _EmissionColor;
+    float _BumpScale;
+    float _Occlusion_Strength;
+    float _Smoothness_Strength;
             CBUFFER_END
             TEXTURE2D(_ColorMap); SAMPLER(sampler__ColorMap);
 TEXTURE2D(_EmissionMap); SAMPLER(sampler__EmissionMap);
 TEXTURE2D(_OpacityMap); SAMPLER(sampler__OpacityMap);
+TEXTURE2D(_NormalMap); SAMPLER(sampler__NormalMap);
+TEXTURE2D(_MAOSMap); SAMPLER(sampler__MAOSMap);
             struct A { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct V { float4 positionCS : SV_POSITION; };
             V vert(A v) { UNITY_SETUP_INSTANCE_ID(v); V o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); return o; }

@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+[DefaultExecutionOrder(-1000)]
 public sealed class MobileTouchControls : MonoBehaviour
 {
 	public enum TouchAction
@@ -26,6 +27,13 @@ public sealed class MobileTouchControls : MonoBehaviour
 
 	public static bool LeftHeld => leftHeld;
 	public static bool RightHeld => rightHeld;
+
+	// One-frame press edges, sampled early each frame so every reader (MainManager, BookManagerUI)
+	// sees the same press exactly once. Keyboard A/D presses open the intro book and turn pages;
+	// without these the touch buttons could only "hold".
+	private static bool prevLeft, prevRight, leftPressedNow, rightPressedNow;
+	public static bool LeftPressedThisFrame => leftPressedNow;
+	public static bool RightPressedThisFrame => rightPressedNow;
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 	private static void CreateAtStartup()
@@ -57,6 +65,10 @@ public sealed class MobileTouchControls : MonoBehaviour
 
 	private void Update()
 	{
+		leftPressedNow = leftHeld && !prevLeft;
+		rightPressedNow = rightHeld && !prevRight;
+		prevLeft = leftHeld;
+		prevRight = rightHeld;
 		if (!appliedMobileControlMode && Data.saveFile != null)
 		{
 			Data.saveFile.controlMode = ControlMode.mouse;

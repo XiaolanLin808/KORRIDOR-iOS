@@ -43,7 +43,22 @@ jobs:
               -projectPath "$PWD" \
               -buildTarget iOS \
               -executeMethod CircleCIiOSBuild.Build \
-              -logFile /dev/stdout
+              -logFile /dev/stdout 2>&1 | tee unity-export.log
+      - run:
+          name: Check the export log for shader and script problems
+          when: always
+          command: |
+            set -uo pipefail
+            shader=$(grep -c "Shader error in" unity-export.log || true)
+            missing=$(grep -cE "referenced script .* is missing|Missing script" unity-export.log || true)
+            echo "shader errors: $shader, missing-script warnings: $missing"
+            grep -m 20 "Shader error in" unity-export.log || true
+            grep -m 20 -E "referenced script .* is missing|Missing script" unity-export.log || true
+            # Broken shaders are what produced the white screen on the phone: block the IPA.
+            [ "$shader" -eq 0 ]
+      - store_artifacts:
+          path: unity-export.log
+          destination: logs/unity-export.log
       - persist_to_workspace:
           root: .
           paths:

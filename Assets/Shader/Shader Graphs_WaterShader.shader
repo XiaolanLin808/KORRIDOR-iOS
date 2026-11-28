@@ -42,10 +42,11 @@ Shader "Shader Graphs/WaterShader" {
             CBUFFER_START(UnityPerMaterial)
     float4 _BaseColor;
     float _Alpha;
+    float _Smoothness;
             CBUFFER_END
             TEXTURE2D(_Texture); SAMPLER(sampler__Texture);
-            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
-            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; };
+            struct A { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 tangentOS : TANGENT; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 positionWS : TEXCOORD1; float3 normalWS : TEXCOORD2; float fog : TEXCOORD3; float4 tangentWS : TEXCOORD4; };
             V vert(A v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
@@ -53,6 +54,7 @@ Shader "Shader Graphs/WaterShader" {
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
+                o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
                 o.uv = v.uv;
                 o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
@@ -62,17 +64,27 @@ Shader "Shader Graphs/WaterShader" {
     float2 uv = IN.uv;
     half4 c = SAMPLE_TEXTURE2D(_Texture, sampler__Texture, uv) * _BaseColor;
     c.a *= _Alpha;
-    Light mainLight = GetMainLight(TransformWorldToShadowCoord(IN.positionWS));
     half3 n = normalize(IN.normalWS);
-    half3 col = c.rgb * (SampleSH(n) + mainLight.color * (mainLight.distanceAttenuation * mainLight.shadowAttenuation * saturate(dot(n, mainLight.direction))));
-#if defined(_ADDITIONAL_LIGHTS)
-    uint count = GetAdditionalLightsCount();
-    for (uint li = 0u; li < count; ++li)
-    {
-        Light l = GetAdditionalLight(li, IN.positionWS, half4(1,1,1,1));
-        col += c.rgb * l.color * (l.distanceAttenuation * l.shadowAttenuation * saturate(dot(n, l.direction)));
-    }
-#endif
+    half4 maos = half4(0,1,1,1);
+    float3 viewWS = GetWorldSpaceNormalizeViewDir(IN.positionWS);
+    InputData id = (InputData)0;
+    id.positionWS = IN.positionWS;
+    id.normalWS = n;
+    id.viewDirectionWS = viewWS;
+    id.shadowCoord = TransformWorldToShadowCoord(IN.positionWS);
+    id.fogCoord = IN.fog;
+    id.bakedGI = SampleSH(n);
+    id.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(IN.positionCS);
+    id.shadowMask = half4(1,1,1,1);
+    SurfaceData sd = (SurfaceData)0;
+    sd.albedo = c.rgb;
+    sd.alpha = c.a;
+    sd.metallic = 0;  // no reflection probes in these scenes: metal would render near-black
+    sd.smoothness = maos.b * _Smoothness;
+    sd.occlusion = 1.0h;
+    sd.normalTS = half3(0,0,1);
+    sd.emission = 0;
+    half3 col = UniversalFragmentPBR(id, sd).rgb;
     col = MixFog(col, IN.fog);
     return half4(col, c.a);
             }

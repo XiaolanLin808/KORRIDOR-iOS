@@ -64,7 +64,7 @@ public class TrollExplosion : FX
 		ApplyEffectToOpponentsInRange();
 		if (retrigger)
 		{
-			retriggerEffect.Play();
+			VfxCompat.Play(retriggerEffect);
 			StartCoroutine(RetriggerCoroutine());
 		}
 	}
@@ -72,7 +72,7 @@ public class TrollExplosion : FX
 	private IEnumerator RetriggerCoroutine()
 	{
 		yield return new WaitForSeconds(retriggerDelay);
-		vfx.Play();
+		VfxCompat.Play(vfx);
 		ApplyEffectToOpponentsInRange(retriggering: true);
 		ApplyEffetToPlayer();
 		if (soundPlayed != "")

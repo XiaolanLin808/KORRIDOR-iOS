@@ -15,7 +15,22 @@ public static class DiagWindowsBuild
         string[] args = Environment.GetCommandLineArgs();
         int i = Array.IndexOf(args, "-diagOut");
         string output = i >= 0 && i + 1 < args.Length ? args[i + 1] : "Builds/DiagWindows/KORRIDOR.exe";
+        BuildReport report = BuildTo(output);
+        if (report.summary.result != BuildResult.Succeeded)
+        {
+            EditorApplication.Exit(1);
+        }
+    }
 
+    // In-Editor entry (unity command script run / eval): never exits the Editor.
+    public static string BuildInEditor(string output)
+    {
+        BuildReport report = BuildTo(output);
+        return $"result={report.summary.result} errors={report.summary.totalErrors} seconds={report.summary.totalTime.TotalSeconds:F0} output={report.summary.outputPath}";
+    }
+
+    private static BuildReport BuildTo(string output)
+    {
         var options = new BuildPlayerOptions
         {
             scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
@@ -27,9 +42,6 @@ public static class DiagWindowsBuild
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
         UnityEngine.Debug.Log($"[DiagBuild] result={report.summary.result} errors={report.summary.totalErrors} output={report.summary.outputPath}");
-        if (report.summary.result != BuildResult.Succeeded)
-        {
-            EditorApplication.Exit(1);
-        }
+        return report;
     }
 }

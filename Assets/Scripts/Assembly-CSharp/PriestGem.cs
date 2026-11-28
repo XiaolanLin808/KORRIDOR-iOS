@@ -28,7 +28,7 @@ public class PriestGem : MonoBehaviour
 		taken = false;
 		GetComponent<PriestItemDisplay>().RefreshDisplay(itemID);
 		Color color = itemConfig.color;
-		vfx.SetVector4("Color", new Vector4(color.r, color.g, color.b, color.a));
+		VfxCompat.SetVector4(vfx, "Color", new Vector4(color.r, color.g, color.b, color.a));
 		movement.withCorridor = false;
 	}
 

@@ -771,7 +771,7 @@ public class PlayerDisplay : MonoBehaviour
 
 	public void BatHeal()
 	{
-		vfx_batHeal.Play();
+		VfxCompat.Play(vfx_batHeal);
 	}
 
 	public void ItemFeedback(string itemID)
@@ -785,14 +785,14 @@ public class PlayerDisplay : MonoBehaviour
 			itemFeedbackAnimator.transform.localScale = Vector3.one;
 			if (itemID.Contains("rune"))
 			{
-				vfx_rune.SetVector4("Color", new Vector4(itemConfig.color.r, itemConfig.color.g, itemConfig.color.b, 1f));
-				vfx_rune.SetTexture("RuneMask", itemConfig.mask);
-				vfx_rune.Play();
+				VfxCompat.SetVector4(vfx_rune, "Color", new Vector4(itemConfig.color.r, itemConfig.color.g, itemConfig.color.b, 1f));
+				VfxCompat.SetTexture(vfx_rune, "RuneMask", itemConfig.mask);
+				VfxCompat.Play(vfx_rune);
 			}
 			else if (itemID.Contains("gem"))
 			{
-				vfx_gem.SetVector4("Color", new Vector4(itemConfig.color.r, itemConfig.color.g, itemConfig.color.b, 1f));
-				vfx_gem.Play();
+				VfxCompat.SetVector4(vfx_gem, "Color", new Vector4(itemConfig.color.r, itemConfig.color.g, itemConfig.color.b, 1f));
+				VfxCompat.Play(vfx_gem);
 			}
 			else
 			{
@@ -828,10 +828,10 @@ public class PlayerDisplay : MonoBehaviour
 
 	public void HolyBash()
 	{
-		vfx_holybash.Play();
+		VfxCompat.Play(vfx_holybash);
 		if (Player.WiderHolyBash())
 		{
-			vfx_holybash_cross.Play();
+			VfxCompat.Play(vfx_holybash_cross);
 		}
 		if (Player.ShadowDamageMultiplier() > 0f)
 		{
@@ -879,7 +879,7 @@ public class PlayerDisplay : MonoBehaviour
 	public void LooseScrolls()
 	{
 		MessageUI.I.DisplayCatacombsMessage(R.TranslationFromKey("your scrolls are lost"));
-		scrollBurn.Play();
+		VfxCompat.Play(scrollBurn);
 	}
 
 	public void CatacombsGemFeedback(int gemID, int amount)
@@ -889,8 +889,8 @@ public class PlayerDisplay : MonoBehaviour
 		gemDisplay.gameObject.SetActive(value: true);
 		ItemConfig itemConfig = R.ItemConfigByID(itemId);
 		gemDisplay.Display(itemConfig);
-		vfx_gem.SetVector4("Color", new Vector4(itemConfig.color.r, itemConfig.color.g, itemConfig.color.b, 1f));
-		vfx_gem.Play();
+		VfxCompat.SetVector4(vfx_gem, "Color", new Vector4(itemConfig.color.r, itemConfig.color.g, itemConfig.color.b, 1f));
+		VfxCompat.Play(vfx_gem);
 		if (amount < 2)
 		{
 			SoundManager.PlaySound("CatacombsGemFeedback");

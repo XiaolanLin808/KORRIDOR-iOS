@@ -65,7 +65,7 @@ public class FX : MonoBehaviour
 		count = duration;
 		if ((bool)vfx)
 		{
-			vfx.Play();
+			VfxCompat.Play(vfx);
 		}
 	}
 
@@ -73,7 +73,7 @@ public class FX : MonoBehaviour
 	{
 		if ((bool)vfx)
 		{
-			vfx.Stop();
+			VfxCompat.Stop(vfx);
 		}
 		count = 0f;
 		followedParent = null;
