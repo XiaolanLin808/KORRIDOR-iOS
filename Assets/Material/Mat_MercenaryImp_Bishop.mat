@@ -37,7 +37,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _NormalMap:
-        m_Texture: {fileID: 2800000, guid: 46b7356bc6248e34f9172ea03db511af, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4915146f8b97f3c41a991ee9f59f9fc3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OpacityMap:

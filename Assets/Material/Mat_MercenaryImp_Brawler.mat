@@ -29,15 +29,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _EmissionMap:
-        m_Texture: {fileID: 2800000, guid: 2d141a4109d63344db1095d1723b16e2, type: 3}
+        m_Texture: {fileID: 2800000, guid: c17491835eeff254a8dcb0130d146fb0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MAOSMap:
-        m_Texture: {fileID: 2800000, guid: 3711667a8318cab489fd781771653d12, type: 3}
+        m_Texture: {fileID: 2800000, guid: 558a570f76da0b5489d769e4bc0004ff, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _NormalMap:
-        m_Texture: {fileID: 2800000, guid: 19962264d45a27f4fb29cab41d451d24, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3ef5835c9ebec104281c64cdfd013e4f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OpacityMap:
