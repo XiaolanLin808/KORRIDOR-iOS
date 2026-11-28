@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
+# Upload the signed IPA to a PRIVATE Cloudflare R2 bucket and produce a
+# short-lived, presigned OTA install link for personal installs only.
+# The bucket must NOT have public access enabled; every URL produced here is a
+# presigned GET URL that expires after R2_LINK_TTL_SECONDS (default 24h).
 set -euo pipefail
 
-required=(R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_PUBLIC_BASE_URL)
+required=(R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY)
 missing=()
 for name in "${required[@]}"; do
   if [[ -z "${!name:-}" ]]; then
@@ -9,8 +13,14 @@ for name in "${required[@]}"; do
   fi
 done
 if ((${#missing[@]})); then
-  echo "Skipping R2 publish; add these environment variables to CircleCI context korridor: ${missing[*]}"
+  echo "Skipping R2 upload; add these environment variables to CircleCI context korridor: ${missing[*]}"
   exit 0
+fi
+
+ttl="${R2_LINK_TTL_SECONDS:-86400}"
+if ! [[ "$ttl" =~ ^[0-9]+$ ]] || ((ttl < 60 || ttl > 604800)); then
+  echo "R2_LINK_TTL_SECONDS must be between 60 and 604800 (R2's 7-day presign limit)." >&2
+  exit 1
 fi
 
 ipa="artifacts/KORRIDOR-signed.ipa"
@@ -18,46 +28,6 @@ if [[ ! -f "$ipa" ]]; then
   echo "Signed IPA not found at $ipa" >&2
   exit 1
 fi
-
-public_base="${R2_PUBLIC_BASE_URL%/}"
-export R2_PUBLIC_BASE_URL="$public_base"
-python3 - "$ipa" <<'PY'
-import os
-import plistlib
-import sys
-import zipfile
-from pathlib import Path
-
-ipa = Path(sys.argv[1])
-with zipfile.ZipFile(ipa) as archive:
-    info_path = next(name for name in archive.namelist() if name.startswith("Payload/") and name.endswith(".app/Info.plist"))
-    info = plistlib.loads(archive.read(info_path))
-version = str(info.get("CFBundleShortVersionString", "1.0"))
-build = str(info.get("CFBundleVersion", "1"))
-base = os.environ["R2_PUBLIC_BASE_URL"]
-ipa_url = f"{base}/KORRIDOR-{version}-{build}.ipa"
-manifest = {
-    "items": [{
-        "assets": [{"kind": "software-package", "url": ipa_url}],
-        "metadata": {
-            "bundle-identifier": str(info["CFBundleIdentifier"]),
-            "bundle-version": build,
-            "kind": "software",
-            "title": "KORRIDOR",
-        },
-    }]
-}
-Path("artifacts/manifest.plist").write_bytes(plistlib.dumps(manifest, fmt=plistlib.FMT_XML, sort_keys=False))
-Path("artifacts/ipa-object-name").write_text(ipa_url.rsplit("/", 1)[1] + "\n", encoding="utf-8")
-html = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KORRIDOR iPhone install</title>
-<style>:root{{color-scheme:dark;font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111;color:#eee}}body{{margin:0;min-height:100vh;display:grid;place-items:center}}main{{width:min(88vw,420px);padding:32px;border:1px solid #383838;border-radius:20px;background:#1b1b1b;text-align:center}}p{{color:#bbb;line-height:1.5}}a{{display:block;margin-top:24px;padding:16px 20px;border-radius:12px;background:#2878ff;color:white;text-decoration:none;font-weight:700}}</style></head>
-<body><main><h1>KORRIDOR</h1><p>Tap below to install this signed build on your iPhone.</p>
-<a href="itms-services://?action=download-manifest&amp;url={base}/manifest.plist">Install on iPhone</a></main></body></html>'''
-Path("artifacts/index.html").write_text(html, encoding="utf-8")
-Path("artifacts/KORRIDOR-latest.ipa.url").write_text(ipa_url + "\n", encoding="utf-8")
-PY
 
 if ! command -v aws >/dev/null 2>&1; then
   if ! command -v brew >/dev/null 2>&1; then
@@ -71,9 +41,62 @@ export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
 export AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
 export AWS_DEFAULT_REGION=auto
 endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-ipa_object_name="$(cat artifacts/ipa-object-name)"
-aws s3 cp "$ipa" "s3://${R2_BUCKET}/${ipa_object_name}" --endpoint-url "$endpoint" --no-progress --cache-control 'public,max-age=31536000,immutable'
-aws s3 cp artifacts/manifest.plist "s3://${R2_BUCKET}/manifest.plist" --endpoint-url "$endpoint" --no-progress --content-type application/xml --cache-control 'no-cache,max-age=0,must-revalidate'
-aws s3 cp artifacts/index.html "s3://${R2_BUCKET}/index.html" --endpoint-url "$endpoint" --no-progress --content-type text/html --cache-control 'no-cache,max-age=0,must-revalidate'
+s3() { aws s3 "$@" --endpoint-url "$endpoint"; }
 
-echo "OTA install page published at ${R2_PUBLIC_BASE_URL}/"
+# Read version info from the IPA to build a per-build object prefix.
+read -r version build bundle_id < <(python3 - "$ipa" <<'PY'
+import plistlib, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    path = next(n for n in archive.namelist() if n.startswith("Payload/") and n.endswith(".app/Info.plist"))
+    info = plistlib.loads(archive.read(path))
+print(info.get("CFBundleShortVersionString", "1.0"), info.get("CFBundleVersion", "1"), info["CFBundleIdentifier"])
+PY
+)
+prefix="builds/${version}-${build}-${CIRCLE_BUILD_NUM:-local}"
+
+# 1. IPA (private object) -> presigned URL.
+s3 cp "$ipa" "s3://${R2_BUCKET}/${prefix}/KORRIDOR.ipa" --no-progress \
+  --content-type application/octet-stream
+ipa_url="$(s3 presign "s3://${R2_BUCKET}/${prefix}/KORRIDOR.ipa" --expires-in "$ttl")"
+
+# 2. Manifest pointing at the presigned IPA URL -> presigned URL.
+IPA_URL="$ipa_url" BUNDLE_ID="$bundle_id" BUILD="$build" python3 - <<'PY'
+import os, plistlib
+from pathlib import Path
+manifest = {"items": [{
+    "assets": [{"kind": "software-package", "url": os.environ["IPA_URL"]}],
+    "metadata": {
+        "bundle-identifier": os.environ["BUNDLE_ID"],
+        "bundle-version": os.environ["BUILD"],
+        "kind": "software",
+        "title": "KORRIDOR",
+    },
+}]}
+Path("artifacts/manifest.plist").write_bytes(plistlib.dumps(manifest, fmt=plistlib.FMT_XML, sort_keys=False))
+PY
+s3 cp artifacts/manifest.plist "s3://${R2_BUCKET}/${prefix}/manifest.plist" --no-progress \
+  --content-type application/xml --cache-control 'no-store'
+manifest_url="$(s3 presign "s3://${R2_BUCKET}/${prefix}/manifest.plist" --expires-in "$ttl")"
+
+# 3. Install page with the itms-services link -> presigned URL (the one link you open on the phone).
+MANIFEST_URL="$manifest_url" python3 - <<'PY'
+import html, os
+from pathlib import Path
+from urllib.parse import quote
+itms = "itms-services://?action=download-manifest&url=" + quote(os.environ["MANIFEST_URL"], safe="")
+page = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>KORRIDOR install</title>
+<style>:root{{color-scheme:dark;font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111;color:#eee}}body{{margin:0;min-height:100vh;display:grid;place-items:center}}main{{width:min(88vw,420px);padding:32px;border:1px solid #383838;border-radius:20px;background:#1b1b1b;text-align:center}}p{{color:#bbb;line-height:1.5}}a{{display:block;margin-top:24px;padding:16px 20px;border-radius:12px;background:#2878ff;color:white;text-decoration:none;font-weight:700}}</style></head>
+<body><main><h1>KORRIDOR</h1><p>Private build. This link expires.</p>
+<a href="{html.escape(itms, quote=True)}">Install on iPhone</a></main></body></html>'''
+Path("artifacts/index.html").write_text(page, encoding="utf-8")
+PY
+s3 cp artifacts/index.html "s3://${R2_BUCKET}/${prefix}/index.html" --no-progress \
+  --content-type 'text/html; charset=utf-8' --cache-control 'no-store'
+page_url="$(s3 presign "s3://${R2_BUCKET}/${prefix}/index.html" --expires-in "$ttl")"
+
+printf '%s\n' "$page_url" > artifacts/install-link.txt
+echo "Private install page (expires in $((ttl / 3600))h). Open on your iPhone in Safari:"
+echo "$page_url"

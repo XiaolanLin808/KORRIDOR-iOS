@@ -53,8 +53,12 @@ public class FixedTextTranslator_UI : MonoBehaviour
 		if (R.init)
 		{
 			Refresh();
-			SettingsUI.I.OnLanguageChanged.AddListener(Refresh);
-			SettingsUI.I.OnReadableChanged.AddListener(Refresh);
+			// SettingsUI is absent when the tutorial skips the Menu scene (same NRE in the shipped game).
+			if (SettingsUI.I != null)
+			{
+				SettingsUI.I.OnLanguageChanged.AddListener(Refresh);
+				SettingsUI.I.OnReadableChanged.AddListener(Refresh);
+			}
 		}
 	}
 

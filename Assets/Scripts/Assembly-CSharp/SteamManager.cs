@@ -46,20 +46,24 @@ public class SteamManager : MonoBehaviour
 
 	protected virtual void Awake()
 	{
-		if (Application.platform == RuntimePlatform.IPhonePlayer)
-		{
-			return;
-		}
-		if (!R.gs.useSteam)
-		{
-			return;
-		}
 		if (s_instance != null)
 		{
 			UnityEngine.Object.Destroy(base.gameObject);
 			return;
 		}
+		// Register before any early return: otherwise every SteamManager.Initialized read
+		// creates another SteamManager GameObject when Steam is unavailable (iOS).
 		s_instance = this;
+		bool steamUnavailable = Application.platform == RuntimePlatform.IPhonePlayer;
+#if KORRIDOR_DIAG
+		// Laptop test builds mimic the iPhone: no Steam.
+		steamUnavailable = true;
+#endif
+		if (steamUnavailable || !R.gs.useSteam)
+		{
+			UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
+			return;
+		}
 		if (s_EverInitialized)
 		{
 			throw new Exception("Tried to Initialize the SteamAPI twice in one session!");

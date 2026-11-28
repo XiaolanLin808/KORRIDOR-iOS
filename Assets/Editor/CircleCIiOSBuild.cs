@@ -34,7 +34,14 @@ public static class CircleCIiOSBuild
 
     internal static void SetIosSdkVersion(iOSSdkVersion sdkVersion)
     {
+        // PlayerSettings.iOS only exists when the iOS module is installed and iOS is the
+        // active target (CI runs with -buildTarget iOS). Guarding it lets editors without
+        // the iOS module (the Windows test machine) still compile the editor scripts.
+#if UNITY_IOS
         PlayerSettings.iOS.sdkVersion = sdkVersion;
+#else
+        throw new InvalidOperationException("iOS builds need the iOS module and -buildTarget iOS.");
+#endif
     }
 
     private static void BuildAndCheck(BuildPlayerOptions options, string label)
