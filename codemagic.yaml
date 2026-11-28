@@ -1,0 +1,66 @@
+# Codemagic: same pipeline as .circleci/config.yml, on Codemagic's free 500 macOS M2 minutes/month
+# (personal account). Start builds manually from the Codemagic UI.
+#
+# One-time setup in Codemagic (Team/App settings > Environment variables), group name "korridor",
+# all marked Secret. Copy the same values the CircleCI "korridor" context holds:
+#   UNITY_LICENSE        contents of the Unity Personal .ulf license file
+#   IOS_P12_BASE64       base64 of the signing .p12
+#   IOS_P12_PASSWORD     password of the .p12
+#   IOS_PROFILE_BASE64   base64 of the .mobileprovision
+#   R2_ACCOUNT_ID  R2_ACCESS_KEY_ID  R2_SECRET_ACCESS_KEY  R2_BUCKET   (R2_LINK_TTL_SECONDS optional)
+workflows:
+  korridor-ios:
+    name: KORRIDOR iOS (private install link)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      groups:
+        - korridor
+      xcode: latest
+      vars:
+        UNITY_VERSION: 6000.2.14f1
+        UNITY_CHANGESET: 589824c1fc31
+    scripts:
+      - name: Install Unity 6000.2.14f1 with iOS Build Support
+        script: |
+          set -euo pipefail
+          editor="/Applications/Unity/Hub/Editor/$UNITY_VERSION/Unity.app/Contents/MacOS/Unity"
+          if [ ! -x "$editor" ]; then
+            hub="/Applications/Unity Hub.app/Contents/MacOS/Unity Hub"
+            [ -x "$hub" ] || brew install --cask unity-hub
+            "$hub" -- --headless install --version "$UNITY_VERSION" --changeset "$UNITY_CHANGESET" --architecture arm64
+          fi
+          "/Applications/Unity Hub.app/Contents/MacOS/Unity Hub" -- --headless install-modules \
+            --version "$UNITY_VERSION" --module ios --childModules || true
+          [ -d "/Applications/Unity/Hub/Editor/$UNITY_VERSION/PlaybackEngines/iOSSupport" ]
+          echo "UNITY_EDITOR=$editor" >> "$CM_ENV"
+      - name: Activate the Unity Personal license
+        script: |
+          set -euo pipefail
+          # Personal licenses have no serial: install the .ulf the same way GameCI does.
+          sudo mkdir -p "/Library/Application Support/Unity"
+          printf '%s' "$UNITY_LICENSE" | sudo tee "/Library/Application Support/Unity/Unity_lic.ulf" >/dev/null
+      - name: Export device and simulator Xcode projects
+        script: |
+          set -euo pipefail
+          "$UNITY_EDITOR" -quit -batchmode -nographics -projectPath "$CM_BUILD_DIR" -buildTarget iOS \
+            -executeMethod CircleCIiOSBuild.Build -logFile - 2>&1 | tee unity-export.log
+      - name: Check the export log for shader problems
+        script: |
+          shader=$(grep -c "Shader error in" unity-export.log || true)
+          echo "shader errors: $shader"
+          grep -m 20 "Shader error in" unity-export.log || true
+          # Broken shaders are what produced the white screen on the phone: block the IPA.
+          [ "$shader" -eq 0 ]
+      - name: Sign IPA and launch the iOS Simulator smoke test
+        script: bash Builds/iOS/CircleCI/package-ios.sh
+      - name: Upload IPA to private R2 and create expiring install link
+        script: |
+          set -euo pipefail
+          command -v aws >/dev/null || brew install awscli
+          CIRCLE_BUILD_NUM="cm$BUILD_NUMBER" bash scripts/ci/upload-ota-r2.sh
+    artifacts:
+      - artifacts/KORRIDOR-signed.ipa
+      - artifacts/KORRIDOR-simulator.png
+      - artifacts/install-link.txt
+      - unity-export.log
