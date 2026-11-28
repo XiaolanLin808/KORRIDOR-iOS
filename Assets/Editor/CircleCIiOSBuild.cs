@@ -38,7 +38,8 @@ public static class CircleCIiOSBuild
         // active target (CI runs with -buildTarget iOS). Guarding it lets editors without
         // the iOS module (the Windows test machine) still compile the editor scripts.
 #if UNITY_IOS
-        PlayerSettings.iOS.sdkVersion = sdkVersion;
+        // Fully qualified: the game defines its own global PlayerSettings class.
+        UnityEditor.PlayerSettings.iOS.sdkVersion = sdkVersion;
 #else
         throw new InvalidOperationException("iOS builds need the iOS module and -buildTarget iOS.");
 #endif

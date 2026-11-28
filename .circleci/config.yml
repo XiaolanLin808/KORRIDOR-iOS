@@ -43,7 +43,7 @@ jobs:
               -projectPath "$PWD" \
               -buildTarget iOS \
               -executeMethod CircleCIiOSBuild.Build \
-              -logFile /dev/stdout 2>&1 | tee unity-export.log
+              -logFile - 2>&1 | tee unity-export.log
       - run:
           name: Check the export log for shader and script problems
           when: always
