@@ -27,6 +27,7 @@ jobs:
       UNITY_EDITOR_VERSION: 6000.2.14f1
       UNITY_CHANGESET: 589824c1fc31
       IOS_SIMULATOR: ${{ inputs.simulator && '1' || '0' }}
+      IOS_BUILD_NUMBER: ${{ github.run_number }}
 
     steps:
       - name: Check out private project

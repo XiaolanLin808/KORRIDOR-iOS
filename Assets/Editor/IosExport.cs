@@ -22,6 +22,12 @@ public static class IosExport
             options = BuildOptions.None
         };
 
+        // A new CFBundleVersion per build: iOS can silently ignore an over-the-air install whose
+        // version equals the copy already on the phone. IOS_BUILD_NUMBER is set by CI (run number).
+        string buildNumber = Environment.GetEnvironmentVariable("IOS_BUILD_NUMBER");
+        if (!string.IsNullOrEmpty(buildNumber) && int.TryParse(buildNumber, out _))
+            PlayerSettings.iOS.buildNumber = buildNumber;
+
         SetIosSdkVersion(iOSSdkVersion.DeviceSDK);
         BuildAndCheck(options, "iOS device");
 
