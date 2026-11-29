@@ -118,6 +118,23 @@ project.write_text(text)
 PY
 
 plutil -lint "$device_project/project.pbxproj"
+
+# Optional compile cache (USE_CCACHE=1 and ccache installed): most of the archive time is compiling
+# IL2CPP's generated C++, which is mostly identical between builds. Keep CCACHE_DIR across runs.
+compiler_settings=()
+if [[ "${USE_CCACHE:-0}" == 1 ]] && command -v ccache >/dev/null 2>&1; then
+  wrap_dir="$temp_dir/ccache-bin"
+  mkdir -p "$wrap_dir"
+  printf '#!/bin/sh\nexec ccache "%s" "$@"\n' "$(xcrun -f clang)" > "$wrap_dir/clang"
+  printf '#!/bin/sh\nexec ccache "%s" "$@"\n' "$(xcrun -f clang++)" > "$wrap_dir/clang++"
+  chmod +x "$wrap_dir/clang" "$wrap_dir/clang++"
+  export CCACHE_BASEDIR="$workspace" CCACHE_COMPILERCHECK=content CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-2G}"
+  export CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime,modules,clang_index_store,system_headers
+  ccache --zero-stats >/dev/null
+  compiler_settings=(CC="$wrap_dir/clang" CXX="$wrap_dir/clang++" LD="$(xcrun -f clang)" LDPLUSPLUS="$(xcrun -f clang++)")
+  echo "Using ccache ($(ccache --version | head -1)) in ${CCACHE_DIR:-the default directory}"
+fi
+
 xcodebuild \
   -project "$device_project" \
   -scheme "$scheme" \
@@ -127,7 +144,9 @@ xcodebuild \
   CODE_SIGN_STYLE=Manual \
   CODE_SIGN_IDENTITY='Apple Distribution' \
   DEVELOPMENT_TEAM="$team_id" \
+  ${compiler_settings[@]+"${compiler_settings[@]}"} \
   archive
+if ((${#compiler_settings[@]})); then ccache --show-stats | grep -iE "hits|misses|cache size" || true; fi
 
 python3 - "$options_path" "$team_id" "$profile_name" "$expected_bundle" <<'PY'
 import plistlib
