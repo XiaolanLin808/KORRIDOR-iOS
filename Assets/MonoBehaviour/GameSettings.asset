@@ -18,7 +18,7 @@ MonoBehaviour:
   gameMode: 0
   startingScene: Menu
   useSteam: 1
-  sendPlayerData: 1
+  sendPlayerData: 0
   playTutorial: 1
   doLoadingScreen: 1
   enableMusic: 1
