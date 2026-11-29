@@ -6,7 +6,7 @@ workspace="$(pwd)"
 app_name="${APP_NAME:-KORRIDOR}"
 expected_bundle="${IOS_BUNDLE_ID:-app.tomato7991.lime1486}"
 device_project="$(find Builds/iOS/Device -maxdepth 2 -name '*.xcodeproj' -print -quit)"
-simulator_project="$(find Builds/iOS/Simulator -maxdepth 2 -name '*.xcodeproj' -print -quit)"
+simulator_project="$(find Builds/iOS/Simulator -maxdepth 2 -name '*.xcodeproj' -print -quit 2>/dev/null || true)"
 if [[ -z "$device_project" ]]; then
   echo "Unity did not export the device Xcode project (Builds/iOS/Device)." >&2
   exit 1
