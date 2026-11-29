@@ -13,6 +13,7 @@ public sealed class VfxFallback : MonoBehaviour
 
     private ParticleSystem ps;
     private ParticleSystemRenderer psr;
+    private ParticleSystem layer;   // second layer (blood mist, holy ring) also driven by EmitAt
     private Preset preset;
     private Color tint = Color.white;
     private bool hasTint;
@@ -20,8 +21,11 @@ public sealed class VfxFallback : MonoBehaviour
     private static Material alphaMat, addMat;
     private static Texture2D dot;
 
+    private enum Style { Plain, Blood, Fire, Holy }
+
     private struct Preset
     {
+        public Style style;
         public Color color;
         public bool loop, additive, ring, world;
         public float rate, burst, speed, size, life, gravity, radius;
@@ -67,6 +71,11 @@ public sealed class VfxFallback : MonoBehaviour
             startSize = preset.size * Mathf.Max(0.5f, scale),
         };
         ps.Emit(ep, Mathf.Max(1, Mathf.RoundToInt(preset.burst * Mathf.Clamp(scale, 0.5f, 2f))));
+        if (layer != null)
+        {
+            var lp = new ParticleSystem.EmitParams { position = position, applyShapeToPosition = true };
+            layer.Emit(lp, Mathf.Max(1, Mathf.RoundToInt(layer.emission.GetBurst(0).count.constant * Mathf.Clamp(scale, 0.5f, 2f))));
+        }
     }
 
     private static Color Mix(Color basis, Color c) => new Color(c.r, c.g, c.b, basis.a);
@@ -120,7 +129,111 @@ public sealed class VfxFallback : MonoBehaviour
 
         psr.sharedMaterial = preset.additive ? AddMat() : AlphaMat();
         psr.renderMode = ParticleSystemRenderMode.Billboard;
+        Decorate();
     }
+
+    // Extra shaping for the effects seen most often. Only plain ParticleSystem modules:
+    // safe on every platform, no assets.
+    private void Decorate()
+    {
+        switch (preset.style)
+        {
+        case Style.Blood:
+        {
+            // droplets streak along their velocity and shrink; a dark mist puff underneath
+            psr.renderMode = ParticleSystemRenderMode.Stretch;
+            psr.velocityScale = 0.06f;
+            psr.lengthScale = 1.2f;
+            Shrink(ps, 1f, 0.3f);
+            layer = Layer("Mist", false, new Color(0.30f, 0.01f, 0.01f, 0.55f), 5, 0.7f, 0.55f, 0.8f, 0.2f, 0.15f);
+            Grow(layer, 0.5f, 1.4f);
+            break;
+        }
+        case Style.Fire:
+        {
+            // hot core fading to smoke, shrinking, with a little turbulence
+            var main = ps.main;
+            if (!hasTint) main.startColor = new Color(1f, 0.95f, 0.75f, 0.95f);
+            var col = ps.colorOverLifetime;
+            var g = new Gradient();
+            g.SetKeys(new[] { new GradientColorKey(new Color(1f, 0.9f, 0.5f), 0f), new GradientColorKey(new Color(1f, 0.45f, 0.08f), 0.35f),
+                              new GradientColorKey(new Color(0.6f, 0.1f, 0.03f), 0.7f), new GradientColorKey(new Color(0.15f, 0.12f, 0.12f), 1f) },
+                      new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.1f), new GradientAlphaKey(0.7f, 0.6f), new GradientAlphaKey(0f, 1f) });
+            col.color = g;
+            Shrink(ps, 1f, 0.35f);
+            var noise = ps.noise;
+            noise.enabled = true;
+            noise.strength = 0.35f;
+            noise.frequency = 1.2f;
+            noise.scrollSpeed = 0.6f;
+            break;
+        }
+        case Style.Holy:
+        {
+            // bright flash, a fast ring of sparks along the floor, then the rising motes (main)
+            var main = ps.main;
+            main.gravityModifier = -0.35f;
+            Shrink(ps, 1f, 0f);
+            var flash = Layer("Flash", true, new Color(1f, 0.95f, 0.75f, 0.9f), 1, 1.8f, 0.2f, 0f, 0f, 0f);
+            Grow(flash, 0.4f, 1.3f);
+            layer = Layer("Ring", true, new Color(1f, 0.85f, 0.45f, 1f), 40, 0.14f, 0.35f, 7f, 0f, 0.05f);
+            var shape = layer.shape;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.rotation = new Vector3(-90f, 0f, 0f);
+            shape.radiusThickness = 0f;
+            var r = layer.GetComponent<ParticleSystemRenderer>();
+            r.renderMode = ParticleSystemRenderMode.Stretch;
+            r.velocityScale = 0.04f;
+            r.lengthScale = 1f;
+            break;
+        }
+        }
+    }
+
+    // One-shot child system; plays and stops with the parent.
+    private ParticleSystem Layer(string n, bool additive, Color c, int burst, float size, float life, float speed, float gravity, float radius)
+    {
+        var go = new GameObject(n);
+        go.transform.SetParent(ps.transform, false);
+        var child = go.AddComponent<ParticleSystem>();
+        child.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = child.main;
+        main.playOnAwake = false;
+        main.loop = false;
+        main.duration = 0.5f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(life * 0.7f, life);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(speed * 0.6f, speed);
+        main.startSize = new ParticleSystem.MinMaxCurve(size * 0.7f, size);
+        main.startColor = c;
+        main.gravityModifier = gravity;
+        main.simulationSpace = preset.world ? ParticleSystemSimulationSpace.World : ParticleSystemSimulationSpace.Local;
+        main.maxParticles = 200;
+        var emission = child.emission;
+        emission.rateOverTime = 0f;
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)burst) });
+        var shape = child.shape;
+        shape.shapeType = ParticleSystemShapeType.Sphere;
+        shape.radius = Mathf.Max(0.01f, radius);
+        var col = child.colorOverLifetime;
+        col.enabled = true;
+        var g = new Gradient();
+        g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                  new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0f, 1f) });
+        col.color = g;
+        var r = go.GetComponent<ParticleSystemRenderer>();
+        r.sharedMaterial = additive ? AddMat() : AlphaMat();
+        r.renderMode = ParticleSystemRenderMode.Billboard;
+        return child;
+    }
+
+    private static void Shrink(ParticleSystem s, float from, float to)
+    {
+        var sol = s.sizeOverLifetime;
+        sol.enabled = true;
+        sol.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, from, 1f, to));
+    }
+
+    private static void Grow(ParticleSystem s, float from, float to) => Shrink(s, from, to);
 
     private static Texture2D Dot()
     {
@@ -142,20 +255,22 @@ public sealed class VfxFallback : MonoBehaviour
 
     private static Material MakeMat(bool additive)
     {
-        Shader sh = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Sprites/Default");
-        var m = new Material(sh) { name = additive ? "VfxFallbackAdd" : "VfxFallbackAlpha" };
-        m.mainTexture = Dot();
-        if (m.HasProperty("_BaseMap")) m.SetTexture("_BaseMap", Dot());
-        if (m.HasProperty("_Surface"))
+        string matName = additive ? "VfxFallbackAdd" : "VfxFallbackAlpha";
+        // Saved copies in Resources/VfxFallback guarantee the build ships this shader with its
+        // transparent variants (nothing else in the game uses them, so they could be stripped).
+        var saved = Resources.Load<Material>("VfxFallback/" + matName);
+        if (saved != null)
         {
-            m.SetFloat("_Surface", 1f);                        // transparent
-            m.SetFloat("_Blend", additive ? 2f : 0f);          // 2 = additive, 0 = alpha
-            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
-            m.SetFloat("_DstBlend", (float)(additive ? UnityEngine.Rendering.BlendMode.One : UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha));
-            m.SetFloat("_ZWrite", 0f);
-            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            var copy = new Material(saved) { name = matName };
+            copy.mainTexture = Dot();
+            return copy;
         }
+        // Built-in unlit particle shaders: URP draws them as-is (vertex colour x soft dot).
+        // URP's own Particles/Unlit built at runtime rendered as opaque untextured squares.
+        Shader sh = Shader.Find(additive ? "Legacy Shaders/Particles/Additive" : "Sprites/Default");
+        var m = new Material(sh) { name = matName };
+        m.mainTexture = Dot();
+        m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
         return m;
     }
 
@@ -174,11 +289,11 @@ public sealed class VfxFallback : MonoBehaviour
         var p = new Preset { color = Color.white, burst = 20, speed = 2f, size = 0.25f, life = 0.6f, radius = 0.2f, world = true, additive = true };
         bool persistent = Has(n, "Persistent", "Pool", "Ground", "Aura", "Fog", "Telegraph", "KillZone_Alert", "Range", "Shield", "Black_Hole", "Charge", "Portal");
         if (Has(n, "Blood", "Splat", "Gibblet", "Chunks", "Splurt", "MarkImp", "Bloodbat"))
-        { p.color = new Color(0.45f, 0.02f, 0.02f, 1f); p.additive = false; p.burst = 30; p.speed = 4f; p.size = 0.18f; p.gravity = 1.2f; p.life = 0.7f; }
+        { p.style = Style.Blood; p.color = new Color(0.45f, 0.02f, 0.02f, 1f); p.additive = false; p.burst = 30; p.speed = 4f; p.size = 0.18f; p.gravity = 1.2f; p.life = 0.7f; }
         else if (Has(n, "Fire", "Flame", "Ember", "Spit"))
-        { p.color = new Color(1f, 0.45f, 0.1f, 0.9f); p.speed = 1.5f; p.size = 0.4f; p.gravity = -0.3f; p.life = 0.8f; p.rate = 30; }
+        { p.style = Style.Fire; p.color = new Color(1f, 0.45f, 0.1f, 0.9f); p.speed = 1.5f; p.size = 0.4f; p.gravity = -0.3f; p.life = 0.8f; p.rate = 30; }
         else if (Has(n, "Holy", "Divine", "Cross", "Hammer", "Echo", "Revenge", "Collapse"))
-        { p.color = new Color(1f, 0.85f, 0.45f, 0.9f); p.burst = 35; p.speed = 3f; p.size = 0.3f; p.radius = 0.4f; }
+        { p.style = Style.Holy; p.color = new Color(1f, 0.85f, 0.45f, 0.9f); p.burst = 35; p.speed = 3f; p.size = 0.3f; p.radius = 0.4f; }
         else if (Has(n, "Plague", "Bile", "Vomit"))
         { p.color = new Color(0.35f, 0.6f, 0.1f, 0.85f); p.additive = false; p.speed = 0.8f; p.size = 0.35f; p.rate = 15; p.radius = 0.6f; }
         else if (Has(n, "Oil"))
@@ -200,9 +315,9 @@ public sealed class VfxFallback : MonoBehaviour
 
         if (Has(n, "Telegraph", "KillZone", "Range", "DamoclesSword_GroundCircle", "Circle"))
         {   // attack warnings: a red ring on the ground, kept until the game stops it
-            p.ring = true; p.radius = 1.2f; p.color = new Color(1f, 0.15f, 0.1f, 0.9f); p.speed = 0.05f; p.size = 0.25f; p.rate = 60; p.life = 0.5f; persistent = true;
+            p.style = Style.Plain; p.ring = true; p.radius = 1.2f; p.color = new Color(1f, 0.15f, 0.1f, 0.9f); p.speed = 0.05f; p.size = 0.25f; p.rate = 60; p.life = 0.5f; persistent = true;
         }
-        if (Has(n, "Aura", "Overlays")) { p.world = false; p.radius = 0.15f; p.rate = 30; p.size = 0.2f; p.life = 0.3f; persistent = true; }
+        if (Has(n, "Aura", "Overlays")) { p.style = Style.Plain; p.world = false; p.radius = 0.15f; p.rate = 30; p.size = 0.2f; p.life = 0.3f; persistent = true; }
         p.loop = persistent;
         if (p.loop && p.rate <= 0) p.rate = Mathf.Max(10, p.burst);
         return p;
