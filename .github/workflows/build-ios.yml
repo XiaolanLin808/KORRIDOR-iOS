@@ -119,6 +119,9 @@ jobs:
           mkdir -p ~/.ccache
           export CCACHE_DIR=~/.ccache
           bash scripts/ci/package-ios.sh
+          # What the compile-cache step will save (diagnostic: the IL2CPP folder has come out empty).
+          du -sh ~/.ccache Builds/iOS/Device/Il2CppTempDirArtifacts 2>&1 || true
+          find Builds/iOS/Device -maxdepth 2 -iname '*TempDir*' 2>/dev/null | head || true
 
       - name: Save compile caches
         if: always()
