@@ -2,6 +2,9 @@
 set -euo pipefail
 
 workspace="$(pwd)"
+# Per-game settings (defaults are KORRIDOR's). IOS_BUNDLE_ID must match the provisioning profile.
+app_name="${APP_NAME:-KORRIDOR}"
+expected_bundle="${IOS_BUNDLE_ID:-app.tomato7991.lime1486}"
 device_project="$(find Builds/iOS/Device -maxdepth 2 -name '*.xcodeproj' -print -quit)"
 simulator_project="$(find Builds/iOS/Simulator -maxdepth 2 -name '*.xcodeproj' -print -quit)"
 if [[ -z "$device_project" ]]; then
@@ -22,7 +25,6 @@ profile_uuid=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$signing_dir/profile.pl
 profile_name=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$signing_dir/profile.plist")
 profile_bundle=$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$signing_dir/profile.plist")
 profile_bundle="${profile_bundle#*.}"
-expected_bundle='app.tomato7991.lime1486'
 if [[ "$profile_bundle" != "$expected_bundle" ]]; then
   echo "The provisioning profile does not match the configured bundle identifier." >&2
   exit 1
@@ -42,7 +44,7 @@ security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain
 security list-keychains -d user -s "$keychain_path"
 
 scheme="$(basename "$device_project" .xcodeproj)"
-archive_path="$workspace/Builds/KORRIDOR.xcarchive"
+archive_path="$workspace/Builds/$app_name.xcarchive"
 export_path="$workspace/artifacts/signed-ipa"
 options_path="$temp_dir/export-options.plist"
 mkdir -p "$export_path"
@@ -127,16 +129,16 @@ xcodebuild \
   DEVELOPMENT_TEAM="$team_id" \
   archive
 
-python3 - "$options_path" "$team_id" "$profile_name" <<'PY'
+python3 - "$options_path" "$team_id" "$profile_name" "$expected_bundle" <<'PY'
 import plistlib
 import sys
 
-path, team_id, profile_name = sys.argv[1:]
+path, team_id, profile_name, bundle_id = sys.argv[1:]
 options = {
     "method": "ad-hoc",
     "signingStyle": "manual",
     "teamID": team_id,
-    "provisioningProfiles": {"app.tomato7991.lime1486": profile_name},
+    "provisioningProfiles": {bundle_id: profile_name},
     "stripSwiftSymbols": True,
 }
 with open(path, "wb") as output:
@@ -167,7 +169,7 @@ if [[ "$signed_bundle" != "$expected_bundle" || "$profile_bundle" != "$signed_bu
   echo "The signed app identifier does not match the embedded provisioning profile." >&2
   exit 1
 fi
-mv "$ipa_path" "$workspace/artifacts/KORRIDOR-signed.ipa"
+mv "$ipa_path" "$workspace/artifacts/$app_name-signed.ipa"
 
 if [[ -z "$simulator_project" ]]; then
   echo "No Simulator project exported: skipping the Simulator smoke test."
@@ -176,7 +178,7 @@ fi
 
 simulator_scheme="$(basename "$simulator_project" .xcodeproj)"
 simulator_udid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for group in d["devices"].values() for x in group if x["name"].startswith("iPhone")))')"
-derived_data="$temp_dir/korridor-simulator-build"
+derived_data="$temp_dir/$app_name-simulator-build"
 xcodebuild \
   -project "$simulator_project" \
   -scheme "$simulator_scheme" \
@@ -187,8 +189,8 @@ xcodebuild \
   CODE_SIGNING_ALLOWED=NO \
   build
 
-app_path="$derived_data/Build/Products/Release-iphonesimulator/KORRIDOR.app"
-if [[ ! -d "$app_path" ]]; then
+app_path="$(find "$derived_data/Build/Products/Release-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit 2>/dev/null || true)"
+if [[ -z "$app_path" || ! -d "$app_path" ]]; then
   echo "Xcode did not produce the simulator app bundle." >&2
   exit 1
 fi
@@ -197,4 +199,4 @@ xcrun simctl bootstatus "$simulator_udid" -b
 xcrun simctl install "$simulator_udid" "$app_path"
 xcrun simctl launch "$simulator_udid" "$expected_bundle"
 sleep 20
-xcrun simctl io "$simulator_udid" screenshot "$workspace/artifacts/KORRIDOR-simulator.png"
+xcrun simctl io "$simulator_udid" screenshot "$workspace/artifacts/$app_name-simulator.png"

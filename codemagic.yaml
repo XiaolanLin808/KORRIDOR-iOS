@@ -47,7 +47,7 @@ workflows:
           command -v aws >/dev/null || brew install awscli
           CIRCLE_BUILD_NUM="cm$BUILD_NUMBER" bash scripts/ci/upload-ota-r2.sh
     artifacts:
-      - artifacts/KORRIDOR-signed.ipa
-      - artifacts/KORRIDOR-simulator.png
+      - artifacts/*-signed.ipa
+      - artifacts/*-simulator.png
       - artifacts/install-link.txt
       - unity-export.log

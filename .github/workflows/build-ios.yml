@@ -90,7 +90,7 @@ jobs:
           # Show the install link and IPA size on the run page (private repo: only you can see it).
           {
             echo "## KORRIDOR iOS build"
-            echo "IPA size: $(du -h artifacts/KORRIDOR-signed.ipa | cut -f1)"
+            echo "IPA size: $(du -h artifacts/*-signed.ipa | cut -f1)"
             echo
             echo "Install link (open on the iPhone; expires): $(cat artifacts/install-link.txt)"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -106,5 +106,5 @@ jobs:
           if-no-files-found: ignore
           path: |
             artifacts/install-link.txt
-            artifacts/KORRIDOR-simulator.png
+            artifacts/*-simulator.png
             unity-export.log

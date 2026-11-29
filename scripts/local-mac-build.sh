@@ -5,7 +5,7 @@
 #
 # Needs: Unity 6000.2.14f1 with iOS Build Support (Unity Hub), Xcode.
 # Asks for the .p12 password once; it is never written to disk.
-# Output: artifacts/KORRIDOR-signed.ipa (+ a Simulator screenshot).
+# Output: artifacts/<APP_NAME>-signed.ipa (+ a Simulator screenshot).
 # Re-runs are fast: Unity keeps its import cache in Library/ between builds.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -38,6 +38,6 @@ while IFS= read -r k; do k="${k//\"/}"; k="${k#"${k%%[![:space:]]*}"}"; [ -n "$k
 trap 'security list-keychains -d user -s "${saved_keychains[@]}"' EXIT
 bash scripts/ci/package-ios.sh
 
-ls -lh artifacts/KORRIDOR-signed.ipa
+ls -lh artifacts/*-signed.ipa
 echo "Install: drag the IPA onto your iPhone in Finder (or Apple Configurator), or upload it with"
 echo "scripts/ci/upload-ota-r2.sh for an expiring install link."
