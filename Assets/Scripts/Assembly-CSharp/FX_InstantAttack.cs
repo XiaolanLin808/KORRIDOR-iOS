@@ -48,6 +48,8 @@ public class FX_InstantAttack : FX
 		{
 			VfxCompat.Play(vfx_telegraph);
 		}
+		// Port: the VFX Graph warnings are gone; draw the hit area as a red box where nothing else shows it.
+		TelegraphBox.Show(telegraphParent, base.transform, size, length, telegraphDuration);
 		t = 0f;
 	}
 
