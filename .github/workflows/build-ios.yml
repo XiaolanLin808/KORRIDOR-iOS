@@ -79,6 +79,15 @@ jobs:
           path: Library
           key: unity-library-ios-${{ env.UNITY_EDITOR_VERSION }}-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
 
+      # Drop the previous Library copy right away, so the caches saved later in this run fit in 10 GB
+      # without GitHub evicting the editor cache.
+      - name: Prune the previous Unity import cache
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache list --repo "$GITHUB_REPOSITORY" --key unity-library-ios- --sort created_at --order desc --limit 50 --json id --jq '.[1:][].id' |
+            xargs -r -n1 gh cache delete --repo "$GITHUB_REPOSITORY" || true
+
       - name: Check the export log for shader problems
         run: |
           shader=$(grep -c "Shader error in" unity-export.log || true)
@@ -87,13 +96,17 @@ jobs:
           # Broken shaders are what produced the white screen on the phone: block the IPA.
           [ "$shader" -eq 0 ]
 
-      # Compile cache for the Xcode archive (IL2CPP's generated C++ barely changes between builds).
-      - name: Restore compile cache
+      # Compile caches. Most of the archive time is IL2CPP compiling the game's generated C++ with its own
+      # builder (Bee), which skips unchanged files when its artifacts folder survives from the last build.
+      # ccache covers the ~50 Objective-C/C++ files Xcode compiles itself.
+      - name: Restore compile caches
         uses: actions/cache/restore@v4
         with:
-          path: ~/.ccache
-          key: ccache-ios-${{ github.sha }}
-          restore-keys: ccache-ios-
+          path: |
+            ~/.ccache
+            Builds/iOS/Device/Il2CppTempDirArtifacts
+          key: compile-ios-${{ github.sha }}
+          restore-keys: compile-ios-
 
       - name: Sign the IPA (and Simulator smoke test if requested)
         env:
@@ -107,12 +120,14 @@ jobs:
           export CCACHE_DIR=~/.ccache
           bash scripts/ci/package-ios.sh
 
-      - name: Save compile cache
+      - name: Save compile caches
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: ~/.ccache
-          key: ccache-ios-${{ github.sha }}
+          path: |
+            ~/.ccache
+            Builds/iOS/Device/Il2CppTempDirArtifacts
+          key: compile-ios-${{ github.sha }}
 
       - name: Upload IPA to private R2 and create expiring install link
         env:
@@ -154,7 +169,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for prefix in unity-library-ios- ccache-ios-; do
+          for prefix in unity-library-ios- compile-ios- ccache-ios-; do
             gh cache list --repo "$GITHUB_REPOSITORY" --key "$prefix" --sort created_at --order desc --limit 50 --json id --jq '.[1:][].id' |
               while read -r id; do gh cache delete "$id" --repo "$GITHUB_REPOSITORY" && echo "deleted cache $id ($prefix)"; done
           done
