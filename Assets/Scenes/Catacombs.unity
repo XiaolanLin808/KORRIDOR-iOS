@@ -140075,7 +140075,6 @@ GameObject:
   m_Component:
   - component: {fileID: 26282}
   - component: {fileID: 28058}
-  - component: {fileID: 27930}
   m_Layer: 5
   m_Name: ItemPickerButton
   m_TagString: Untagged
@@ -671874,18 +671873,6 @@ MonoBehaviour:
   goldenParent: {fileID: 8981}
   rerollParent: {fileID: 3971}
   requiredTrivia: S4
---- !u!114 &27930
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8741}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &27931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -676019,7 +676006,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 27930}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ItemPickerButtonUI, Assembly-CSharp
         m_MethodName: Click
         m_Mode: 1
