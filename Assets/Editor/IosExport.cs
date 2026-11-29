@@ -26,7 +26,7 @@ public static class IosExport
         // version equals the copy already on the phone. IOS_BUILD_NUMBER is set by CI (run number).
         string buildNumber = Environment.GetEnvironmentVariable("IOS_BUILD_NUMBER");
         if (!string.IsNullOrEmpty(buildNumber) && int.TryParse(buildNumber, out _))
-            PlayerSettings.iOS.buildNumber = buildNumber;
+            UnityEditor.PlayerSettings.iOS.buildNumber = buildNumber;  // qualified: the game has its own PlayerSettings class
 
         SetIosSdkVersion(iOSSdkVersion.DeviceSDK);
         BuildAndCheck(options, "iOS device");
