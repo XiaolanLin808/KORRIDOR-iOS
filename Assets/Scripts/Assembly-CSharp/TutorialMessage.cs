@@ -20,11 +20,7 @@ public class TutorialMessage : MonoBehaviour
 		}
 		if (movementTutorial)
 		{
-			if (Application.isMobilePlatform)
-			{
-				MessageUI.I.DisplayTutorialMessage("hold LEFT and RIGHT to move");
-			}
-			else 			if (Data.saveFile.controlMode == ControlMode.mouse)
+			if (Data.saveFile.controlMode == ControlMode.mouse)
 			{
 				MessageUI.I.DisplayTutorialMessage("press A and D to move");
 			}

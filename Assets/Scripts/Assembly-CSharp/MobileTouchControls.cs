@@ -84,7 +84,8 @@ public sealed class MobileTouchControls : MonoBehaviour
 	private void Start()
 	{
 		EnsureEventSystem();
-		CreateControls();
+		// No on-screen buttons: the game's mouse mode plays with tap and drag (a touch is the
+		// mouse). CreateControls() is kept for a later opt-in.
 	}
 
 	private void Update()
