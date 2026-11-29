@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# A second build of the same branch cancels the first instead of burning minutes twice.
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-ios:
     name: Build and sign KORRIDOR for iPhone
@@ -74,7 +79,15 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           CIRCLE_BUILD_NUM: gh${{ github.run_number }}
-        run: bash scripts/ci/upload-ota-r2.sh
+        run: |
+          bash scripts/ci/upload-ota-r2.sh
+          # Show the install link and IPA size on the run page (private repo: only you can see it).
+          {
+            echo "## KORRIDOR iOS build"
+            echo "IPA size: $(du -h artifacts/KORRIDOR-signed.ipa | cut -f1)"
+            echo
+            echo "Install link (open on the iPhone; expires): $(cat artifacts/install-link.txt)"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # The IPA itself is not uploaded here: the free plan's 500 MB artifact storage cannot hold it.
       # It is on R2; the install link is below.
