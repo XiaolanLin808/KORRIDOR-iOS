@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -38,7 +39,7 @@ public sealed class MobileTouchControls : MonoBehaviour
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 	private static void CreateAtStartup()
 	{
-		if (!Application.isMobilePlatform)
+		if (!Application.isMobilePlatform && !PreviewRequested())
 		{
 			return;
 		}
@@ -46,6 +47,29 @@ public sealed class MobileTouchControls : MonoBehaviour
 		GameObject host = new GameObject("MobileTouchControls");
 		DontDestroyOnLoad(host);
 		host.AddComponent<MobileTouchControls>();
+	}
+
+	// Laptop preview: the Windows test build shows the touch controls with -touchui.
+	private static bool PreviewRequested()
+	{
+#if KORRIDOR_DIAG
+		return System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-touchui") >= 0;
+#else
+		return false;
+#endif
+	}
+
+#if UNITY_IOS && !UNITY_EDITOR
+	[DllImport("__Internal")]
+	private static extern void KorridorHapticTap(int style);
+#endif
+
+	// Light haptic tick on iPhone (Assets/Plugins/iOS/KorridorHaptics.mm); no-op elsewhere.
+	public static void Haptic(int style)
+	{
+#if UNITY_IOS && !UNITY_EDITOR
+		KorridorHapticTap(style);
+#endif
 	}
 
 	private void Awake()
@@ -77,8 +101,11 @@ public sealed class MobileTouchControls : MonoBehaviour
 
 		if (controlsPanel != null)
 		{
+			// birthStage: 0 = intro book waiting for a LEFT/RIGHT press (buttons needed),
+			// 1..2 = intro cutscene (no input: hide), -1 = normal play.
 			bool inGame = MainManager.I != null &&
-				(MainManager.I.gameState == GameState.play || MainManager.I.gameState == GameState.boss);
+				(MainManager.I.gameState == GameState.play || MainManager.I.gameState == GameState.boss) &&
+				MainManager.I.birthStage <= 0;
 			controlsPanel.SetActive(inGame);
 		}
 
@@ -118,45 +145,124 @@ public sealed class MobileTouchControls : MonoBehaviour
 		controlsPanel = new GameObject("GameplayControls", typeof(RectTransform));
 		controlsPanel.transform.SetParent(safeArea, false);
 
-		CreateButton("MoveLeft", "LEFT", TouchAction.Left, new Vector2(155f, 135f), new Vector2(205f, 150f), new Color(0.11f, 0.09f, 0.14f, 0.68f));
-		CreateButton("MoveRight", "RIGHT", TouchAction.Right, new Vector2(385f, 135f), new Vector2(205f, 150f), new Color(0.11f, 0.09f, 0.14f, 0.68f));
-		CreateButton("Holy", "HOLY", TouchAction.Holy, new Vector2(-155f, 145f), new Vector2(220f, 170f), new Color(0.35f, 0.12f, 0.12f, 0.78f));
+		Color stone = new Color(0.10f, 0.08f, 0.12f, 0.72f);
+		CreateButton("MoveLeft", null, TouchAction.Left, new Vector2(110f, 100f), new Vector2(250f, 200f), stone);
+		CreateButton("MoveRight", null, TouchAction.Right, new Vector2(400f, 100f), new Vector2(250f, 200f), stone);
+		CreateButton("Holy", "HOLY", TouchAction.Holy, new Vector2(-110f, 110f), new Vector2(260f, 210f), new Color(0.42f, 0.13f, 0.10f, 0.80f));
 		ApplySafeArea();
 	}
 
+	// Invisible hit area around each visible button: a thumb that lands slightly off still counts.
+	private const float HitPadding = 40f;
+
 	private void CreateButton(string objectName, string label, TouchAction action, Vector2 position, Vector2 size, Color color)
 	{
-		GameObject buttonObject = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(MobileTouchButton));
-		buttonObject.transform.SetParent(controlsPanel.transform, false);
-		RectTransform rect = buttonObject.GetComponent<RectTransform>();
-		rect.anchorMin = action == TouchAction.Holy ? new Vector2(1f, 0f) : Vector2.zero;
-		rect.anchorMax = action == TouchAction.Holy ? new Vector2(1f, 0f) : Vector2.zero;
-		rect.pivot = new Vector2(action == TouchAction.Holy ? 1f : 0f, 0f);
-		rect.anchoredPosition = position;
-		rect.sizeDelta = size;
-
-		Image image = buttonObject.GetComponent<Image>();
-		image.color = color;
-		image.raycastTarget = true;
-		MobileTouchButton touchButton = buttonObject.GetComponent<MobileTouchButton>();
-		touchButton.Configure(action, image);
+		bool right = action == TouchAction.Holy;
+		GameObject hitObject = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(MobileTouchButton));
+		hitObject.transform.SetParent(controlsPanel.transform, false);
+		RectTransform rect = hitObject.GetComponent<RectTransform>();
+		rect.anchorMin = rect.anchorMax = right ? new Vector2(1f, 0f) : Vector2.zero;
+		rect.pivot = new Vector2(right ? 1f : 0f, 0f);
+		rect.anchoredPosition = position + new Vector2(right ? HitPadding : -HitPadding, -HitPadding);
+		rect.sizeDelta = size + Vector2.one * (2f * HitPadding);
+		Image hit = hitObject.GetComponent<Image>();
+		hit.color = new Color(0f, 0f, 0f, 0f);   // invisible, still receives touches
+		hit.raycastTarget = true;
 		controlRects.Add(rect);
 
-		GameObject textObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
-		textObject.transform.SetParent(buttonObject.transform, false);
-		RectTransform textRect = textObject.GetComponent<RectTransform>();
-		textRect.anchorMin = Vector2.zero;
-		textRect.anchorMax = Vector2.one;
-		textRect.offsetMin = new Vector2(8f, 4f);
-		textRect.offsetMax = new Vector2(-8f, -4f);
-		Text text = textObject.GetComponent<Text>();
-		text.text = label;
-		text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-		text.fontSize = action == TouchAction.Holy ? 34 : 30;
-		text.fontStyle = FontStyle.Bold;
-		text.alignment = TextAnchor.MiddleCenter;
-		text.color = Color.white;
-		text.raycastTarget = false;
+		GameObject faceObject = new GameObject("Face", typeof(RectTransform), typeof(Image));
+		faceObject.transform.SetParent(hitObject.transform, false);
+		RectTransform faceRect = faceObject.GetComponent<RectTransform>();
+		faceRect.anchorMin = Vector2.zero;
+		faceRect.anchorMax = Vector2.one;
+		faceRect.offsetMin = Vector2.one * HitPadding;
+		faceRect.offsetMax = -Vector2.one * HitPadding;
+		Image face = faceObject.GetComponent<Image>();
+		face.sprite = RoundedSprite();
+		face.type = Image.Type.Sliced;
+		face.color = color;
+		face.raycastTarget = false;
+
+		if (label == null)
+		{
+			GameObject iconObject = new GameObject("Arrow", typeof(RectTransform), typeof(Image));
+			iconObject.transform.SetParent(faceObject.transform, false);
+			RectTransform iconRect = iconObject.GetComponent<RectTransform>();
+			iconRect.sizeDelta = new Vector2(96f, 96f);
+			iconRect.localScale = new Vector3(action == TouchAction.Left ? -1f : 1f, 1f, 1f);
+			Image icon = iconObject.GetComponent<Image>();
+			icon.sprite = ArrowSprite();
+			icon.color = new Color(0.93f, 0.86f, 0.72f, 0.95f);
+			icon.raycastTarget = false;
+		}
+		else
+		{
+			GameObject textObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
+			textObject.transform.SetParent(faceObject.transform, false);
+			RectTransform textRect = textObject.GetComponent<RectTransform>();
+			textRect.anchorMin = Vector2.zero;
+			textRect.anchorMax = Vector2.one;
+			textRect.offsetMin = new Vector2(8f, 4f);
+			textRect.offsetMax = new Vector2(-8f, -4f);
+			Text text = textObject.GetComponent<Text>();
+			text.text = label;
+			text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+			text.fontSize = 40;
+			text.fontStyle = FontStyle.Bold;
+			text.alignment = TextAnchor.MiddleCenter;
+			text.color = new Color(1f, 0.93f, 0.78f, 1f);
+			text.raycastTarget = false;
+		}
+
+		hitObject.GetComponent<MobileTouchButton>().Configure(action, face);
+	}
+
+	private static Sprite roundedSprite, arrowSprite;
+
+	// 9-sliced rounded panel with a lighter rim, generated once (no art assets needed).
+	private static Sprite RoundedSprite()
+	{
+		if (roundedSprite != null) return roundedSprite;
+		const int n = 96, r = 28;
+		var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "TouchButtonRounded" };
+		var px = new Color32[n * n];
+		for (int y = 0; y < n; y++)
+		for (int x = 0; x < n; x++)
+		{
+			float cx = Mathf.Clamp(x + 0.5f, r, n - r), cy = Mathf.Clamp(y + 0.5f, r, n - r);
+			float d = Mathf.Sqrt((x + 0.5f - cx) * (x + 0.5f - cx) + (y + 0.5f - cy) * (y + 0.5f - cy));
+			float inside = Mathf.Clamp01(r - d);                                // anti-aliased edge
+			float rim = Mathf.Clamp01(1f - Mathf.Abs(d - (r - 3f)) / 2f);       // lighter border ring
+			byte v = (byte)(255 * Mathf.Lerp(0.78f, 1f, rim));
+			px[y * n + x] = new Color32(v, v, v, (byte)(255 * inside));
+		}
+		tex.SetPixels32(px);
+		tex.Apply();
+		roundedSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(r + 4, r + 4, r + 4, r + 4));
+		return roundedSprite;
+	}
+
+	// Right-pointing triangle; mirrored for LEFT.
+	private static Sprite ArrowSprite()
+	{
+		if (arrowSprite != null) return arrowSprite;
+		const int n = 96;
+		var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "TouchButtonArrow" };
+		var px = new Color32[n * n];
+		for (int y = 0; y < n; y++)
+		for (int x = 0; x < n; x++)
+		{
+			float u = (x + 0.5f) / n, v = (y + 0.5f) / n;
+			// tip at (0.82, 0.5); base edge at u = 0.22 spanning v 0.12..0.88
+			float halfHeight = 0.38f * (0.82f - u) / 0.60f;
+			float a = (u >= 0.22f && u <= 0.82f) ? Mathf.Clamp01((halfHeight - Mathf.Abs(v - 0.5f)) * n) : 0f;
+			a *= Mathf.Clamp01((u - 0.22f) * n);
+			px[y * n + x] = new Color32(255, 255, 255, (byte)(255 * a));
+		}
+		tex.SetPixels32(px);
+		tex.Apply();
+		arrowSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));
+		return arrowSprite;
 	}
 
 	private void ApplySafeArea()
@@ -290,9 +396,11 @@ public sealed class MobileTouchButton : MonoBehaviour, IPointerDownHandler, IPoi
 	{
 		activePointerId = eventData.pointerId;
 		MobileTouchControls.SetButtonState(action, true);
+		MobileTouchControls.Haptic(action == MobileTouchControls.TouchAction.Holy ? 1 : 0);
 		if (image != null)
 		{
 			image.color = Color.Lerp(normalColor, Color.white, 0.3f);
+			image.rectTransform.localScale = Vector3.one * 0.94f;
 		}
 	}
 
@@ -323,6 +431,7 @@ public sealed class MobileTouchButton : MonoBehaviour, IPointerDownHandler, IPoi
 		if (image != null)
 		{
 			image.color = normalColor;
+			image.rectTransform.localScale = Vector3.one;
 		}
 	}
 }
