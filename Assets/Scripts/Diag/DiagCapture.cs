@@ -39,7 +39,7 @@ public class DiagCapture : MonoBehaviour
         StartCoroutine(Shots());
     }
 
-    private bool clickedIntro;
+    private bool clickedIntro, openedSettings;
 
     private void LateUpdate()
     {
@@ -49,6 +49,14 @@ public class DiagCapture : MonoBehaviour
             clickedIntro = true;
             Debug.Log($"[Diag] auto-click intro book t={Time.realtimeSinceStartup:F1}");
             MainManager.I.ClickIntroBook();
+        }
+        // -diagSettings: open the settings screen at ~40 s so a screenshot shows it.
+        if (!openedSettings && Time.realtimeSinceStartup > 40f && SettingsUI.I != null &&
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-diagSettings") >= 0)
+        {
+            openedSettings = true;
+            Debug.Log("[Diag] opening settings");
+            SettingsUI.I.Display(animate: false);
         }
         if (noUI)
         {

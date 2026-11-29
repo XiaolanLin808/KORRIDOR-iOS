@@ -29,6 +29,10 @@ public class SegmentGateBonusPanelDisplay : MonoBehaviour
 		if (itemID.Contains("rune"))
 		{
 			tm.text = itemConfig.ItemNameTranslated();
+			if (Data.saveFile.alwaysShowRuneDescriptions)
+			{
+				tm.text += "\n<size=55%>" + R.ItemDescription(itemID) + "</size>";
+			}
 			diegeticItemDisplay.spinning = false;
 		}
 		else
