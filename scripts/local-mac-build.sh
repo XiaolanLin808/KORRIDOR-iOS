@@ -20,9 +20,10 @@ export IOS_P12_PASSWORD
 export IOS_P12_BASE64="$(base64 < "$p12")"
 export IOS_PROFILE_BASE64="$(base64 < "$profile")"
 
+export IOS_SIMULATOR="${IOS_SIMULATOR:-1}"   # local minutes are free: keep the smoke test
 echo "== Exporting Xcode projects (first run imports every asset: ~30 min; later runs: minutes)"
 "$editor" -quit -batchmode -nographics -projectPath "$PWD" -buildTarget iOS \
-  -executeMethod CircleCIiOSBuild.Build -logFile - 2>&1 | tee unity-export.log
+  -executeMethod IosExport.Build -logFile - 2>&1 | tee unity-export.log
 if grep -q "Shader error in" unity-export.log; then
   echo "Shader errors in the export (would render white on the phone):"; grep -m 20 "Shader error in" unity-export.log
   exit 1
@@ -35,7 +36,7 @@ saved_keychains=()
 while IFS= read -r k; do k="${k//\"/}"; k="${k#"${k%%[![:space:]]*}"}"; [ -n "$k" ] && saved_keychains+=("$k"); done \
   < <(security list-keychains -d user)
 trap 'security list-keychains -d user -s "${saved_keychains[@]}"' EXIT
-bash Builds/iOS/CircleCI/package-ios.sh
+bash scripts/ci/package-ios.sh
 
 ls -lh artifacts/KORRIDOR-signed.ipa
 echo "Install: drag the IPA onto your iPhone in Finder (or Apple Configurator), or upload it with"

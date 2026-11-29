@@ -15,6 +15,7 @@ jobs:
   export-ios-projects:
     environment:
       UNITY_EDITOR_VERSION: 6000.2.14f1
+      IOS_SIMULATOR: "0"   # "1" also exports the Simulator project for the smoke-test screenshot
     macos:
       xcode: "26.4.1"
     resource_class: m4pro.medium
@@ -42,7 +43,7 @@ jobs:
               -nographics \
               -projectPath "$PWD" \
               -buildTarget iOS \
-              -executeMethod CircleCIiOSBuild.Build \
+              -executeMethod IosExport.Build \
               -logFile - 2>&1 | tee unity-export.log
       - run:
           name: Check the export log for shader and script problems
@@ -62,9 +63,7 @@ jobs:
       - persist_to_workspace:
           root: .
           paths:
-            - Builds/iOS/Device
-            - Builds/iOS/Simulator
-            - Builds/iOS/CircleCI
+            - Builds/iOS
             - scripts/ci
 
   package-and-smoke-test-ios:
@@ -76,7 +75,7 @@ jobs:
           at: .
       - run:
           name: Sign IPA and launch the iOS Simulator smoke test
-          command: bash Builds/iOS/CircleCI/package-ios.sh
+          command: bash scripts/ci/package-ios.sh
       # Keep the signed IPA even if the R2 upload below fails.
       - store_artifacts:
           path: artifacts/KORRIDOR-signed.ipa

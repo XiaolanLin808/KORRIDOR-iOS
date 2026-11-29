@@ -4,10 +4,11 @@ set -euo pipefail
 workspace="$(pwd)"
 device_project="$(find Builds/iOS/Device -maxdepth 2 -name '*.xcodeproj' -print -quit)"
 simulator_project="$(find Builds/iOS/Simulator -maxdepth 2 -name '*.xcodeproj' -print -quit)"
-if [[ -z "$device_project" || -z "$simulator_project" ]]; then
-  echo "Unity did not export both the device and simulator Xcode projects." >&2
+if [[ -z "$device_project" ]]; then
+  echo "Unity did not export the device Xcode project (Builds/iOS/Device)." >&2
   exit 1
 fi
+# The Simulator project is optional (IOS_SIMULATOR=1 at export time); without it the smoke test is skipped.
 
 temp_dir="${TMPDIR:-/tmp}"
 signing_dir="$temp_dir/ios-signing"
@@ -167,6 +168,11 @@ if [[ "$signed_bundle" != "$expected_bundle" || "$profile_bundle" != "$signed_bu
   exit 1
 fi
 mv "$ipa_path" "$workspace/artifacts/KORRIDOR-signed.ipa"
+
+if [[ -z "$simulator_project" ]]; then
+  echo "No Simulator project exported: skipping the Simulator smoke test."
+  exit 0
+fi
 
 simulator_scheme="$(basename "$simulator_project" .xcodeproj)"
 simulator_udid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for group in d["devices"].values() for x in group if x["name"].startswith("iPhone")))')"

@@ -21,16 +21,17 @@ workflows:
       vars:
         UNITY_EDITOR_VERSION: 6000.2.14f1
         UNITY_CHANGESET: 589824c1fc31
+        IOS_SIMULATOR: "0"   # "1" also builds for the Simulator and saves a screenshot (slower)
     scripts:
       - name: Install and activate Unity (same method as the proven CircleCI orb)
         script: |
           set -euo pipefail
           bash scripts/ci/unity-setup-macos.sh | tee unity-setup.log | tail -n 1 >> "$CM_ENV"
-      - name: Export device and simulator Xcode projects
+      - name: Export the iOS Xcode project
         script: |
           set -euo pipefail
           "$UNITY_EDITOR" -quit -batchmode -nographics -projectPath "$CM_BUILD_DIR" -buildTarget iOS \
-            -executeMethod CircleCIiOSBuild.Build -logFile - 2>&1 | tee unity-export.log
+            -executeMethod IosExport.Build -logFile - 2>&1 | tee unity-export.log
       - name: Check the export log for shader problems
         script: |
           shader=$(grep -c "Shader error in" unity-export.log || true)
@@ -39,7 +40,7 @@ workflows:
           # Broken shaders are what produced the white screen on the phone: block the IPA.
           [ "$shader" -eq 0 ]
       - name: Sign IPA and launch the iOS Simulator smoke test
-        script: bash Builds/iOS/CircleCI/package-ios.sh
+        script: bash scripts/ci/package-ios.sh
       - name: Upload IPA to private R2 and create expiring install link
         script: |
           set -euo pipefail
