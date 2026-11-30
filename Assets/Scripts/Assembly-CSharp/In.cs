@@ -117,11 +117,29 @@ public static class In
 		{
 			return true;
 		}
-		if (Data.saveFile.controlMode == ControlMode.mouse && Input.GetMouseButtonDown(1))
+		if (RightClickPressed())
 		{
 			return true;
 		}
 		return KeyPressedInArray(R.gs.holyKeys);
+	}
+
+	public static bool RightClickPressed()
+	{
+		if (Input.GetMouseButtonDown(1))
+		{
+			return true;
+		}
+		return KeyPressedInArray(R.gs.rightClickKeys);
+	}
+
+	public static bool RightClickHeld()
+	{
+		if (Input.GetMouseButton(1))
+		{
+			return true;
+		}
+		return KeyHeldInArray(R.gs.rightClickKeys);
 	}
 
 	public static bool ToggleAutoFervorPressed()

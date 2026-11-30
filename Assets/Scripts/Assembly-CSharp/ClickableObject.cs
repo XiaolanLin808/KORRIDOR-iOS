@@ -44,7 +44,7 @@ public class ClickableObject : MonoBehaviour
 			return;
 		}
 		Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-		if (Input.GetMouseButton(1))
+		if (In.RightClickHeld())
 		{
 			if (Physics.Raycast(ray, out var hitInfo) && hitInfo.collider == col)
 			{

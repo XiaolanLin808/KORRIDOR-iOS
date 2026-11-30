@@ -95,6 +95,8 @@ public class GameSettings : ScriptableObject
 
 	public KeyCode[] holyKeys;
 
+	public KeyCode[] rightClickKeys;
+
 	public KeyCode[] toggleAutoHolyKeys;
 
 	public KeyCode[] enterKeys;

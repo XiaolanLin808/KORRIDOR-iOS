@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31276b65418f0e9b7e94b20d51c007e4, type: 3}
   m_Name: GameSettings
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   version: 1
   majorPatch: 0
   minorPatch: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4ca07c2e841783447bc53430c6e77450, type: 2}
   - {fileID: 11400000, guid: 2f72b8813689d7041be4772fcf399175, type: 2}
   - {fileID: 11400000, guid: 5ec5643e24dfc6045b96c1af2aa5f23f, type: 2}
-  priestGem: {fileID: 1709254077376921, guid: fc51266e384ca0a4789e6b5ac4151613, type: 2}
+  priestGem: {fileID: 1709254077376921, guid: fc51266e384ca0a4789e6b5ac4151613, type: 3}
   bonusTypeConfigs:
   - {fileID: 11400000, guid: 5e031911d4b06554d9ac6ee84116bf79, type: 2}
   - {fileID: 11400000, guid: 406b7ad202cc6a64ca9157cac9e8024b, type: 2}
@@ -174,6 +174,7 @@ MonoBehaviour:
   leftKeys: 140100007100000061000000
   rightKeys: 1301000064000000
   holyKeys: 65000000110100007a00000077000000
+  rightClickKeys: 20000000720000006600000044010000
   toggleAutoHolyKeys: 7400000012010000
   enterKeys: 0d000000
   pauseKeys: 1b000000200000000d000000
@@ -221,12 +222,13 @@ MonoBehaviour:
     killGoal: 50
     triviaName: M4
   - dataName: Imp_Mercenary_Burner
-    opponentName: Brabançon Imp
+    opponentName: "Braban\xE7on Imp"
     latinName: scelus brabantinum
     goldValue: 0
     opponentSprite: {fileID: 21300000, guid: eb90da99c5ea3894fa58525eead37679, type: 2}
     opponentSprite_line: {fileID: 21300000, guid: 812c4721338667d42b95679d137c433f, type: 2}
-    opponentDescription: Gives you temporary fire, pierce, and makes enemies combust when killed
+    opponentDescription: Gives you temporary fire, pierce, and makes enemies combust
+      when killed
     positionOnPage: {x: 175.73, y: -7.6}
     killGoal: 50
     triviaName: M5
@@ -236,7 +238,8 @@ MonoBehaviour:
     goldValue: 0
     opponentSprite: {fileID: 21300000, guid: dcd111a2805a4d94483d4da12f16fcc6, type: 2}
     opponentSprite_line: {fileID: 21300000, guid: 3386d3f389bffbe49bf8f299cca34e00, type: 2}
-    opponentDescription: Gives you temporary size, movement speed and regen when killed
+    opponentDescription: Gives you temporary size, movement speed and regen when
+      killed
     positionOnPage: {x: 370.61, y: -7.6}
     killGoal: 50
     triviaName: M6
