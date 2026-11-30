@@ -97,7 +97,8 @@ public sealed class MobileTouchControls : MonoBehaviour
 		EnsureEventSystem();
 		if (Application.isMobilePlatform || PreviewRequested())
 		{
-			CreateControls();
+			// CreateControls() disabled: no on-screen buttons
+			// Touch input still works via long-press / two-finger gestures
 		}
 	}
 
@@ -111,16 +112,6 @@ public sealed class MobileTouchControls : MonoBehaviour
 		{
 			Data.saveFile.controlMode = ControlMode.mouse;
 			appliedMobileControlMode = true;
-		}
-
-		if (controlsPanel != null)
-		{
-			// birthStage: 0 = intro book waiting for a LEFT/RIGHT press (buttons needed),
-			// 1..2 = intro cutscene (no input: hide), -1 = normal play.
-			bool inGame = MainManager.I != null &&
-				(MainManager.I.gameState == GameState.play || MainManager.I.gameState == GameState.boss) &&
-				MainManager.I.birthStage <= 0;
-			controlsPanel.SetActive(inGame);
 		}
 
 		// Handle long-press / two-finger gestures for right-click equivalents
