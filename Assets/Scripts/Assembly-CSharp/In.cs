@@ -139,6 +139,10 @@ public static class In
 		{
 			return true;
 		}
+		if (Application.isMobilePlatform && MobileTouchControls.RightClickHeld)
+		{
+			return true;
+		}
 		return KeyHeldInArray(R.gs.rightClickKeys);
 	}
 

@@ -29,12 +29,23 @@ public sealed class MobileTouchControls : MonoBehaviour
 	public static bool LeftHeld => leftHeld;
 	public static bool RightHeld => rightHeld;
 
+	// Touch equivalent of right-click hold (long-press on non-control area)
+	public static bool RightClickHeld => rightDragActive;
+
 	// One-frame press edges, sampled early each frame so every reader (MainManager, BookManagerUI)
 	// sees the same press exactly once. Keyboard A/D presses open the intro book and turn pages;
 	// without these the touch buttons could only "hold".
 	private static bool prevLeft, prevRight, leftPressedNow, rightPressedNow;
 	public static bool LeftPressedThisFrame => leftPressedNow;
 	public static bool RightPressedThisFrame => rightPressedNow;
+
+	// Long-press / two-finger detection for right-click equivalents
+	private static float rightDragHoldTimer;
+	private static Vector2 rightDragStartPos;
+	private static bool rightDragActive;
+	private static int rightDragFingerId = -1;
+	private const float RightDragHoldTime = 0.35f;
+	private const float RightDragMoveThreshold = 20f;
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 	private static void CreateAtStartup()
@@ -84,8 +95,10 @@ public sealed class MobileTouchControls : MonoBehaviour
 	private void Start()
 	{
 		EnsureEventSystem();
-		// No on-screen buttons: the game's mouse mode plays with tap and drag (a touch is the
-		// mouse). CreateControls() is kept for a later opt-in.
+		if (Application.isMobilePlatform || PreviewRequested())
+		{
+			CreateControls();
+		}
 	}
 
 	private void Update()
@@ -108,6 +121,83 @@ public sealed class MobileTouchControls : MonoBehaviour
 				(MainManager.I.gameState == GameState.play || MainManager.I.gameState == GameState.boss) &&
 				MainManager.I.birthStage <= 0;
 			controlsPanel.SetActive(inGame);
+		}
+
+		// Handle long-press / two-finger gestures for right-click equivalents
+		if (Application.isMobilePlatform && Touchscreen.current != null)
+		{
+			var touches = Touchscreen.current.touches;
+			int touchCount = 0;
+			for (int i = 0; i < touches.Count; i++)
+			{
+				if (touches[i].press.isPressed)
+				{
+					touchCount++;
+				}
+			}
+
+			// Two-finger tap = Holy (right-click)
+			if (touchCount >= 2)
+			{
+				for (int i = 0; i < touches.Count; i++)
+				{
+					if (touches[i].press.wasPressedThisFrame)
+					{
+						// Check if both touches started at roughly same time
+						bool simultaneous = true;
+						for (int j = 0; j < touches.Count; j++)
+						{
+							if (i != j && touches[j].press.isPressed && !touches[j].press.wasPressedThisFrame)
+							{
+								simultaneous = false;
+								break;
+							}
+						}
+						if (simultaneous)
+						{
+							MobileTouchControls.SetButtonState(TouchAction.Holy, true);
+							Haptic(1);
+						}
+					}
+				}
+			}
+
+			// Long-press (hold) on non-control area = RightDrag for ClickableObjects
+			for (int i = 0; i < touches.Count; i++)
+			{
+				if (!touches[i].press.isPressed)
+					continue;
+
+				Vector2 pos = touches[i].position.ReadValue();
+				if (IsControlArea(pos))
+					continue;
+
+				if (touches[i].press.wasPressedThisFrame)
+				{
+					rightDragStartPos = pos;
+					rightDragHoldTimer = 0f;
+					rightDragFingerId = touches[i].touchId.ReadValue();
+					rightDragActive = false;
+				}
+				else if (touches[i].touchId.ReadValue() == rightDragFingerId)
+				{
+					rightDragHoldTimer += Time.deltaTime;
+					float moveDist = Vector2.Distance(pos, rightDragStartPos);
+
+					if (!rightDragActive && rightDragHoldTimer >= RightDragHoldTime && moveDist < RightDragMoveThreshold)
+					{
+						rightDragActive = true;
+						Haptic(0); // Light haptic when long-press triggers
+					}
+				}
+			}
+
+			// Check for touch release
+			if (touchCount == 0)
+			{
+				rightDragFingerId = -1;
+				rightDragActive = false;
+			}
 		}
 
 		ApplySafeArea();
