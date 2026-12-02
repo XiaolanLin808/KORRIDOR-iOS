@@ -6,6 +6,12 @@ on:
 permissions:
   contents: read
 
+# Each manual build is its own group and is never cancelled, so two people
+# building at the same time do not cancel each other's build.
+concurrency:
+  group: build-ios-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   build-ios:
     name: Build and sign KORRIDOR for iPhone
@@ -14,10 +20,10 @@ jobs:
 
     steps:
       - name: Check out private project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Cache Unity imports
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: Library
           key: unity-library-ios-6000.2.14f1-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
@@ -270,7 +276,7 @@ jobs:
           xcrun simctl io "$simulator_udid" screenshot "$GITHUB_WORKSPACE/build/KORRIDOR-simulator.png"
 
       - name: Upload simulator screenshot
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: KORRIDOR-simulator-smoke-${{ github.run_number }}
           path: build/KORRIDOR-simulator.png
@@ -278,7 +284,7 @@ jobs:
           retention-days: 7
 
       - name: Upload signed IPA
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: KORRIDOR-signed-ipa-${{ github.run_number }}
           path: build/KORRIDOR-signed.ipa
