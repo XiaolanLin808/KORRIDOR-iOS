@@ -168,7 +168,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.1
   androidMinAspectRatio: 1
   applicationIdentifier:
-    iPhone: app.tomato7991.lime1486
+    iPhone: com.apps.epid
   buildNumber:
     Standalone: 0
     VisionOS: 0

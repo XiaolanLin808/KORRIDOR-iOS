@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class BanPage : MonoBehaviour
@@ -75,6 +77,41 @@ public class BanPage : MonoBehaviour
 
 	private bool sequencePlaying;
 
+	// Phone gesture: swipe left on the page to ban the skill, swipe right to favor it.
+	// The mouse version (hold the left/right button) is still available on desktop.
+	// The thresholds are a fraction of the screen width, so they feel the same on every phone.
+	private const float SwipePreviewFraction = 0.03f;
+
+	private const float SwipeCommitFraction = 0.065f;
+
+	private static readonly List<GestureTouch> gestureTouches = new List<GestureTouch>();
+
+	private bool swipeTracking;
+
+	private int swipeTouchId = -1;
+
+	private Vector2 swipeStartPosition;
+
+	private int swipeDirection;
+
+	private Collider pageCollider;
+
+	private struct GestureTouch
+	{
+		public int id;
+
+		public Vector2 position;
+
+		public bool began;
+
+		public bool held;
+	}
+
+	private void Awake()
+	{
+		pageCollider = GetComponent<Collider>();
+	}
+
 	public void SetConfig(ItemConfig config)
 	{
 		currentConfig = config;
@@ -84,8 +121,16 @@ public class BanPage : MonoBehaviour
 		sr_icon_banned.sprite = currentConfig.sprite;
 		sr_icon_banned.gameObject.SetActive(value: false);
 		tm_description.text = R.ItemDescription(config.ItemId);
-		tm_favor.text = R.TranslationFromKey("hold right to favor");
-		tm_ban.text = R.TranslationFromKey("hold left to ban");
+		if (Application.isMobilePlatform)
+		{
+			tm_favor.text = R.TranslationFromKey("swipe right to favor");
+			tm_ban.text = R.TranslationFromKey("swipe left to ban");
+		}
+		else
+		{
+			tm_favor.text = R.TranslationFromKey("hold right to favor");
+			tm_ban.text = R.TranslationFromKey("hold left to ban");
+		}
 		tm_name.text = "";
 		tm_result.gameObject.SetActive(value: false);
 		stage = 0;
@@ -134,6 +179,206 @@ public class BanPage : MonoBehaviour
 			{
 				RightDrag();
 			}
+		}
+		UpdateTouchSwipe();
+	}
+
+	// Swipe gesture for touch screens: drag left to ban, drag right to favor.
+	// The swipe has to start on the page itself, so walking around (which also uses
+	// horizontal drags) never bans or favors a skill by accident.
+	private void UpdateTouchSwipe()
+	{
+		if (!Application.isMobilePlatform || stage != 1 || sequencePlaying)
+		{
+			swipeTracking = false;
+			swipeTouchId = -1;
+			swipeDirection = 0;
+			return;
+		}
+		CollectTouches();
+		if (!swipeTracking)
+		{
+			for (int i = 0; i < gestureTouches.Count; i++)
+			{
+				if (!gestureTouches[i].began || !TouchInsidePage(gestureTouches[i].position))
+				{
+					continue;
+				}
+				swipeTracking = true;
+				swipeTouchId = gestureTouches[i].id;
+				swipeStartPosition = gestureTouches[i].position;
+				swipeDirection = 0;
+			}
+			return;
+		}
+		for (int i = 0; i < gestureTouches.Count; i++)
+		{
+			if (gestureTouches[i].id != swipeTouchId)
+			{
+				continue;
+			}
+			float previewPixels = Screen.width * SwipePreviewFraction;
+			float commitPixels = Screen.width * SwipeCommitFraction;
+			float deltaX = gestureTouches[i].position.x - swipeStartPosition.x;
+			float deltaY = gestureTouches[i].position.y - swipeStartPosition.y;
+			if (swipeDirection == 0 && Mathf.Abs(deltaX) >= previewPixels && Mathf.Abs(deltaX) > Mathf.Abs(deltaY))
+			{
+				swipeDirection = deltaX > 0f ? 1 : -1;
+				ShowSwipePreview(swipeDirection);
+			}
+			if (swipeDirection != 0)
+			{
+				float progress = Mathf.Clamp01(Mathf.Abs(deltaX) / commitPixels) * 1.6f;
+				if (swipeDirection > 0)
+				{
+					favorT = progress;
+					banT = 0f;
+				}
+				else
+				{
+					banT = progress;
+					favorT = 0f;
+				}
+			}
+			if (gestureTouches[i].held)
+			{
+				if (swipeDirection != 0 && Mathf.Abs(deltaX) >= commitPixels)
+				{
+					CommitSwipe();
+				}
+				return;
+			}
+			CommitSwipe();
+			return;
+		}
+		CancelSwipe();
+	}
+
+	private void CommitSwipe()
+	{
+		int direction = swipeDirection;
+		swipeTracking = false;
+		swipeTouchId = -1;
+		swipeDirection = 0;
+		if (direction > 0)
+		{
+			Favor();
+		}
+		else if (direction < 0)
+		{
+			Ban();
+		}
+		else
+		{
+			RestoreSwipePreview();
+		}
+	}
+
+	private void CancelSwipe()
+	{
+		swipeTracking = false;
+		swipeTouchId = -1;
+		if (swipeDirection != 0)
+		{
+			swipeDirection = 0;
+			RestoreSwipePreview();
+		}
+	}
+
+	private void ShowSwipePreview(int direction)
+	{
+		if (direction > 0)
+		{
+			tm_action.text = R.TranslationFromKey("favoring...");
+			sr_icon.color = Color.white;
+			instructions_favor.SetActive(value: false);
+			instructions_ban.SetActive(value: false);
+			object_ban.SetActive(value: false);
+			object_favor.SetActive(value: true);
+			anim.SetBool("erasing", value: false);
+			anim.SetBool("drawing", value: true);
+			SoundManager.PlaySound("Draw_Fast");
+		}
+		else
+		{
+			tm_action.text = R.TranslationFromKey("banning...");
+			instructions_favor.SetActive(value: false);
+			instructions_ban.SetActive(value: false);
+			object_ban.SetActive(value: true);
+			object_favor.SetActive(value: false);
+			anim.SetBool("erasing", value: true);
+			anim.SetBool("drawing", value: false);
+			sr_icon_banned.gameObject.SetActive(value: true);
+			SoundManager.PlaySound("Erase");
+		}
+	}
+
+	private void RestoreSwipePreview()
+	{
+		favorT = 0f;
+		banT = 0f;
+		tm_action.text = "";
+		instructions_favor.SetActive(value: true);
+		instructions_ban.SetActive(value: true);
+		object_ban.SetActive(value: true);
+		object_favor.SetActive(value: true);
+		anim.SetBool("erasing", value: false);
+		anim.SetBool("drawing", value: false);
+		sr_icon.color = new Color(1f, 1f, 1f, 0.4f);
+		sr_icon_banned.gameObject.SetActive(value: false);
+	}
+
+	// The page's collider projected onto the screen: touches inside it belong to the page.
+	private bool TouchInsidePage(Vector2 screenPosition)
+	{
+		Camera cam = Camera.main;
+		if (cam == null || pageCollider == null)
+		{
+			return false;
+		}
+		Bounds bounds = pageCollider.bounds;
+		Vector3 corner1 = cam.WorldToScreenPoint(bounds.min);
+		Vector3 corner2 = cam.WorldToScreenPoint(bounds.max);
+		if (corner1.z < 0f || corner2.z < 0f)
+		{
+			return false;
+		}
+		float minX = Mathf.Min(corner1.x, corner2.x);
+		float maxX = Mathf.Max(corner1.x, corner2.x);
+		float minY = Mathf.Min(corner1.y, corner2.y);
+		float maxY = Mathf.Max(corner1.y, corner2.y);
+		return screenPosition.x >= minX && screenPosition.x <= maxX && screenPosition.y >= minY && screenPosition.y <= maxY;
+	}
+
+	// The new input system first, the legacy one as a fallback (the project runs with both).
+	private static void CollectTouches()
+	{
+		gestureTouches.Clear();
+		if (Touchscreen.current != null)
+		{
+			var touches = Touchscreen.current.touches;
+			for (int i = 0; i < touches.Count; i++)
+			{
+				gestureTouches.Add(new GestureTouch
+				{
+					id = touches[i].touchId.ReadValue(),
+					position = touches[i].position.ReadValue(),
+					began = touches[i].press.wasPressedThisFrame,
+					held = touches[i].press.isPressed
+				});
+			}
+			return;
+		}
+		for (int i = 0; i < Input.touchCount; i++)
+		{
+			Touch touch = Input.touches[i];
+			gestureTouches.Add(new GestureTouch
+			{
+				id = touch.fingerId,
+				position = touch.position,
+				began = touch.phase == UnityEngine.TouchPhase.Began,
+				held = touch.phase != UnityEngine.TouchPhase.Ended && touch.phase != UnityEngine.TouchPhase.Canceled
+			});
 		}
 	}
 
@@ -216,6 +461,10 @@ public class BanPage : MonoBehaviour
 
 	public void Drag()
 	{
+		if (swipeTracking)
+		{
+			return;
+		}
 		if (stage == 1 && !sequencePlaying)
 		{
 			favorT = 0f;
@@ -237,6 +486,10 @@ public class BanPage : MonoBehaviour
 
 	public void RightDrag()
 	{
+		if (swipeTracking)
+		{
+			return;
+		}
 		if (stage == 1 && !sequencePlaying)
 		{
 			banT = 0f;

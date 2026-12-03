@@ -16,6 +16,7 @@ jobs:
     environment:
       UNITY_EDITOR_VERSION: 6000.2.14f1
       IOS_SIMULATOR: "0"   # "1" also exports the Simulator project for the smoke-test screenshot
+      IOS_BUNDLE_ID: com.apps.epid   # must match the bundle id in the provisioning profile
     macos:
       xcode: "26.4.1"
     resource_class: m4pro.medium

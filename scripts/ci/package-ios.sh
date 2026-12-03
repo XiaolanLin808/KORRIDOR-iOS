@@ -4,7 +4,7 @@ set -euo pipefail
 workspace="$(pwd)"
 # Per-game settings (defaults are KORRIDOR's). IOS_BUNDLE_ID must match the provisioning profile.
 app_name="${APP_NAME:-KORRIDOR}"
-expected_bundle="${IOS_BUNDLE_ID:-app.tomato7991.lime1486}"
+expected_bundle="${IOS_BUNDLE_ID:-com.apps.epid}"
 device_project="$(find Builds/iOS/Device -maxdepth 2 -name '*.xcodeproj' -print -quit)"
 simulator_project="$(find Builds/iOS/Simulator -maxdepth 2 -name '*.xcodeproj' -print -quit 2>/dev/null || true)"
 if [[ -z "$device_project" ]]; then
@@ -32,6 +32,15 @@ fi
 /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$signing_dir/profile.plist" >/dev/null
 cp "$signing_dir/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$profile_uuid.mobileprovision"
 
+# How the app is distributed decides the export method Xcode has to use:
+# enterprise profiles (ProvisionsAllDevices) export as "enterprise", profiles with a device
+# list as "ad-hoc", store profiles as "app-store".
+export_method="ad-hoc"
+if /usr/libexec/PlistBuddy -c 'Print :ProvisionsAllDevices' "$signing_dir/profile.plist" >/dev/null 2>&1; then
+  export_method="enterprise"
+fi
+echo "Export method: $export_method"
+
 keychain_path="$temp_dir/ios-signing.keychain-db"
 keychain_password="$(openssl rand -hex 24)"
 cleanup() { security delete-keychain "$keychain_path" >/dev/null 2>&1 || true; }
@@ -43,13 +52,22 @@ security import "$signing_dir/signing.p12" -k "$keychain_path" -P "$IOS_P12_PASS
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain_path"
 security list-keychains -d user -s "$keychain_path"
 
+# The exact name of the certificate in the p12 ("iPhone Distribution: ..." or "Apple Distribution: ...").
+# Xcode matches signing identities by name, so use whatever this certificate is called.
+signing_identity=$(security find-identity -v -p codesigning "$keychain_path" | sed -n 's/.*"\(.*\)".*/\1/p' | head -1)
+if [[ -z "$signing_identity" ]]; then
+  echo "The signing certificate in the p12 is not usable for code signing." >&2
+  exit 1
+fi
+echo "Signing identity: $signing_identity"
+
 scheme="$(basename "$device_project" .xcodeproj)"
 archive_path="$workspace/Builds/$app_name.xcarchive"
 export_path="$workspace/artifacts/signed-ipa"
 options_path="$temp_dir/export-options.plist"
 mkdir -p "$export_path"
 
-PROJECT_PATH="$device_project" IOS_TEAM_ID="$team_id" IOS_PROFILE_NAME="$profile_name" python3 <<'PY'
+PROJECT_PATH="$device_project" IOS_TEAM_ID="$team_id" IOS_PROFILE_NAME="$profile_name" IOS_SIGN_IDENTITY="$signing_identity" python3 <<'PY'
 import os
 import re
 from pathlib import Path
@@ -95,7 +113,7 @@ if not config_ids:
 
 updates = {
     "CODE_SIGN_STYLE": "Manual",
-    "CODE_SIGN_IDENTITY": "Apple Distribution",
+    "CODE_SIGN_IDENTITY": os.environ["IOS_SIGN_IDENTITY"],
     "DEVELOPMENT_TEAM": os.environ["IOS_TEAM_ID"],
     "PROVISIONING_PROFILE_SPECIFIER": os.environ["IOS_PROFILE_NAME"],
 }
@@ -142,19 +160,19 @@ xcodebuild \
   -destination 'generic/platform=iOS' \
   -archivePath "$archive_path" \
   CODE_SIGN_STYLE=Manual \
-  CODE_SIGN_IDENTITY='Apple Distribution' \
+  CODE_SIGN_IDENTITY="$signing_identity" \
   DEVELOPMENT_TEAM="$team_id" \
   ${compiler_settings[@]+"${compiler_settings[@]}"} \
   archive
 if ((${#compiler_settings[@]})); then ccache --show-stats | grep -iE "hits|misses|cache size" || true; fi
 
-python3 - "$options_path" "$team_id" "$profile_name" "$expected_bundle" <<'PY'
+python3 - "$options_path" "$team_id" "$profile_name" "$expected_bundle" "$export_method" <<'PY'
 import plistlib
 import sys
 
-path, team_id, profile_name, bundle_id = sys.argv[1:]
+path, team_id, profile_name, bundle_id, method = sys.argv[1:]
 options = {
-    "method": "ad-hoc",
+    "method": method,
     "signingStyle": "manual",
     "teamID": team_id,
     "provisioningProfiles": {bundle_id: profile_name},

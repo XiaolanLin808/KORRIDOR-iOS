@@ -28,6 +28,8 @@ jobs:
       UNITY_CHANGESET: 589824c1fc31
       IOS_SIMULATOR: ${{ inputs.simulator && '1' || '0' }}
       IOS_BUILD_NUMBER: ${{ github.run_number }}
+      # Must match the bundle id in the provisioning profile (secrets.IOS_PROFILE_BASE64).
+      IOS_BUNDLE_ID: com.apps.epid
 
     steps:
       - name: Check out private project
