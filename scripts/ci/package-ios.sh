@@ -29,15 +29,17 @@ if [[ "$profile_bundle" != "$expected_bundle" ]]; then
   echo "The provisioning profile does not match the configured bundle identifier." >&2
   exit 1
 fi
-/usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$signing_dir/profile.plist" >/dev/null
+/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$signing_dir/profile.plist" >/dev/null
 cp "$signing_dir/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$profile_uuid.mobileprovision"
 
 # How the app is distributed decides the export method Xcode has to use:
 # enterprise profiles (ProvisionsAllDevices) export as "enterprise", profiles with a device
 # list as "ad-hoc", store profiles as "app-store".
-export_method="ad-hoc"
+export_method="app-store"
 if /usr/libexec/PlistBuddy -c 'Print :ProvisionsAllDevices' "$signing_dir/profile.plist" >/dev/null 2>&1; then
   export_method="enterprise"
+elif /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$signing_dir/profile.plist" >/dev/null 2>&1; then
+  export_method="ad-hoc"
 fi
 echo "Export method: $export_method"
 
