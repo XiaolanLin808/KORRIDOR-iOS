@@ -50,18 +50,55 @@ trap cleanup EXIT
 security create-keychain -p "$keychain_password" "$keychain_path"
 security set-keychain-settings -lut 21600 "$keychain_path"
 security unlock-keychain -p "$keychain_password" "$keychain_path"
-security import "$signing_dir/signing.p12" -k "$keychain_path" -P "$IOS_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+
+# macOS' `security import` cannot read PKCS#12 files whose MacData digest algorithm it
+# does not know; it fails with the misleading
+#   security: SecKeychainItemImport: MAC verification failed during PKCS12 import (wrong password?)
+# even when the password is correct. Splitting the p12 with OpenSSL and importing the PEM
+# parts skips the PKCS#12 MAC check completely.
+ossl=""
+if command -v openssl >/dev/null 2>&1; then
+  ossl="openssl"
+fi
+split_p12() {
+  local tool="$1"
+  "$tool" pkcs12 -in "$signing_dir/signing.p12" -passin "pass:$IOS_P12_PASSWORD" -clcerts -nokeys -out "$signing_dir/cert.crt" 2>/dev/null &&
+  "$tool" pkcs12 -in "$signing_dir/signing.p12" -passin "pass:$IOS_P12_PASSWORD" -nocerts -nodes -out "$signing_dir/key.pem" 2>/dev/null
+}
+if [ -n "$ossl" ] && ! split_p12 "$ossl"; then
+  echo "System openssl could not read the p12, trying Homebrew openssl@3 ..."
+  ossl=""
+fi
+if [ -z "$ossl" ]; then
+  brew install openssl@3 >/dev/null 2>&1 || true
+  ossl="$(brew --prefix openssl@3 2>/dev/null || echo /opt/homebrew/opt/openssl@3)/bin/openssl"
+  if ! split_p12 "$ossl"; then
+    echo "Could not split the signing p12 with openssl." >&2
+    exit 1
+  fi
+fi
+echo "Split the signing p12 with $ossl"
+"$ossl" x509 -in "$signing_dir/cert.crt" -out "$signing_dir/cert.pem"
+security import "$signing_dir/cert.pem" -k "$keychain_path" -T /usr/bin/codesign -T /usr/bin/security
+security import "$signing_dir/key.pem" -k "$keychain_path" -T /usr/bin/codesign -T /usr/bin/security
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain_path"
 security list-keychains -d user -s "$keychain_path"
 
 # The exact name of the certificate in the p12 ("iPhone Distribution: ..." or "Apple Distribution: ...").
 # Xcode matches signing identities by name, so use whatever this certificate is called.
-signing_identity=$(security find-identity -v -p codesigning "$keychain_path" | sed -n 's/.*"\(.*\)".*/\1/p' | head -1)
-if [[ -z "$signing_identity" ]]; then
+identity_line=$(security find-identity -v -p codesigning "$keychain_path" | grep -Eo '[0-9A-F]{40} "[^"]+"' | head -1)
+if [[ -z "$identity_line" ]]; then
+  # Some Apple-issued enterprise certificates are not offered under the codesigning policy
+  # filter; fall back to listing every identity in the keychain.
+  identity_line=$(security find-identity -v "$keychain_path" | grep -Eo '[0-9A-F]{40} "[^"]+"' | head -1)
+fi
+if [[ -z "$identity_line" ]]; then
   echo "The signing certificate in the p12 is not usable for code signing." >&2
   exit 1
 fi
-echo "Signing identity: $signing_identity"
+signing_identity=$(printf '%s' "$identity_line" | sed -n 's/.*"\(.*\)"/\1/p')
+signing_hash=$(printf '%s' "$identity_line" | grep -Eo '^[0-9A-F]{40}')
+echo "Signing identity: $signing_identity ($signing_hash)"
 
 scheme="$(basename "$device_project" .xcodeproj)"
 archive_path="$workspace/Builds/$app_name.xcarchive"
@@ -184,7 +221,36 @@ with open(path, "wb") as output:
     plistlib.dump(options, output)
 PY
 
-xcodebuild -exportArchive -archivePath "$archive_path" -exportPath "$export_path" -exportOptionsPlist "$options_path"
+# Xcode's exportArchive is the normal path. It refuses some enterprise/ad-hoc profile
+# combinations though, so keep the archive around and fall back to signing the app bundle
+# by hand (the same procedure the ipa-web-signer uses for the published builds).
+if ! xcodebuild -exportArchive -archivePath "$archive_path" -exportPath "$export_path" -exportOptionsPlist "$options_path"; then
+  echo "xcodebuild -exportArchive failed; signing the archived app bundle directly." >&2
+  manual_export_path="$temp_dir/manual-ipa"
+  rm -rf "$manual_export_path"
+  mkdir -p "$manual_export_path/Payload"
+  archived_app="$(find "$archive_path/Products/Applications" -maxdepth 1 -name '*.app' -print -quit 2>/dev/null || true)"
+  if [[ -z "$archived_app" ]]; then
+    echo "The archive does not contain an app bundle to sign." >&2
+    exit 1
+  fi
+  cp -R "$archived_app" "$manual_export_path/Payload/"
+  manual_app="$manual_export_path/Payload/$(basename "$archived_app")"
+  cp "$signing_dir/profile.mobileprovision" "$manual_app/embedded.mobileprovision"
+  # The signature's entitlements must match the embedded profile, so reuse the profile's.
+  plutil -extract Entitlements xml1 -o "$signing_dir/entitlements.plist" "$signing_dir/profile.plist"
+  # Nested frameworks and dylibs have to carry the same identity, deepest first.
+  while IFS= read -r item; do
+    codesign --force --sign "$signing_hash" --timestamp=none "$item"
+  done < <(find "$manual_app" \( -name '*.framework' -o -name '*.dylib' \) -print 2>/dev/null | sort -r)
+  codesign --force --sign "$signing_hash" --entitlements "$signing_dir/entitlements.plist" --timestamp=none "$manual_app"
+  codesign --verify --deep --strict "$manual_app"
+  rm -f "$manual_export_path/app.ipa"
+  (cd "$manual_export_path" && zip -qry app.ipa Payload)
+  mkdir -p "$export_path"
+  mv "$manual_export_path/app.ipa" "$export_path/$app_name.ipa"
+fi
+
 ipa_path="$(find "$export_path" -maxdepth 1 -name '*.ipa' -print -quit)"
 if [[ -z "$ipa_path" ]]; then
   echo "Xcode did not produce a signed IPA." >&2
