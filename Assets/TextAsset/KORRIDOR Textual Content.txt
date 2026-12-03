@@ -465,6 +465,8 @@ found!,found!,trouvée!,achei!,bulundu!,找到了！,発見！,발견!,найд�
 click to uncover,click to uncover,cliquez pour découvrir,clique p/ revelar,ortaya çıkarmak için tıkla,点击揭开,クリックで開示,클릭하여 공개,нажмите‚ чтобы раскрыть
 hold left to ban,hold left to ban,maintenir à gauche pour bannir,segure p/ esquerda p/ banir,yasaklamak için sol tuşa basılı tut,按住左键禁用,左長押しで追放,왼쪽 버튼을 길게 눌러 금지,зажмите ЛКМ: запретить
 hold right to favor,hold right to favor,maintenir à droite pour favoriser,segure p/ direita p/ favoritar,favorilere eklemek için sağ tuşu basılı tut,按住右键设为最爱,右長押しでお気に入り登録,오른쪽 버튼을 길게 눌러 즐겨찾기,зажмите ПКМ: предпочесть
+swipe left to ban,swipe left to ban,balayez à gauche pour bannir,arraste para a esquerda para banir,sol'a kaydırarak yasakla,向左划动禁用,左にスワイプして追放,왼쪽으로 쓸어 금지,смахните влево‚ чтобы запретить
+swipe right to favor,swipe right to favor,balayez à droite pour favoriser,arraste para a direita para favoritar,solağa kaydırarak favorilere ekle,向右划动设为最爱,右にスワイプしてお気に入り登録,오른쪽으로 쓸어 즐겨찾기,смахните вправо‚ чтобы предпочесть
 banning...,banning...,bannissement...,banindo...,yasaklanıyor...,禁用中……,追放中…,금지하는 중...,запрет…
 favoring...,favoring...,favorisation...,favorecendo...,favorilere ekleniyor...,设为最爱中……,お気に入り登録中…,즐겨찾기 중...,предпочтение…
 Rune unlocked!,Rune unlocked!,Rune débloquée!,Runa desbloqueada!,Rün açıldı!,符文已解锁！,ルーン解放！,룬을 해금했습니다!,Руна открыта!

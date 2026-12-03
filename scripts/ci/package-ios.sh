@@ -101,82 +101,10 @@ signing_hash=$(printf '%s' "$identity_line" | grep -Eo '^[0-9A-F]{40}')
 echo "Signing identity: $signing_identity ($signing_hash)"
 
 scheme="$(basename "$device_project" .xcodeproj)"
-archive_path="$workspace/Builds/$app_name.xcarchive"
 export_path="$workspace/artifacts/signed-ipa"
-options_path="$temp_dir/export-options.plist"
 mkdir -p "$export_path"
 
-PROJECT_PATH="$device_project" IOS_TEAM_ID="$team_id" IOS_PROFILE_NAME="$profile_name" IOS_SIGN_IDENTITY="$signing_identity" python3 <<'PY'
-import os
-import re
-from pathlib import Path
-
-project = Path(os.environ["PROJECT_PATH"]) / "project.pbxproj"
-text = project.read_text()
-
-def object_block(object_id):
-    match = re.search(rf"(?m)^\s*{re.escape(object_id)} /\*.*?\*/ = \{{", text)
-    if not match:
-        raise SystemExit(f"Could not find Xcode project object {object_id}")
-    start = match.end() - 1
-    depth = 0
-    for index in range(start, len(text)):
-        if text[index] == "{":
-            depth += 1
-        elif text[index] == "}":
-            depth -= 1
-            if depth == 0:
-                return match.start(), index + 1, text[match.start():index + 1]
-    raise SystemExit(f"Unclosed Xcode project object {object_id}")
-
-target_id = None
-for candidate in re.finditer(r"(?m)^\s*([A-F0-9]{24}) /\* Unity-iPhone \*/ = \{", text):
-    _, _, block = object_block(candidate.group(1))
-    if "isa = PBXNativeTarget;" in block:
-        target_id = candidate.group(1)
-        break
-if not target_id:
-    raise SystemExit("Could not find the Unity-iPhone application target")
-
-_, _, target = object_block(target_id)
-config_match = re.search(r"buildConfigurationList = ([A-F0-9]{24})", target)
-if not config_match:
-    raise SystemExit("Could not find Unity-iPhone build configurations")
-_, _, config_list = object_block(config_match.group(1))
-list_match = re.search(r"buildConfigurations = \((.*?)\);", config_list, re.S)
-if not list_match:
-    raise SystemExit("Could not read Unity-iPhone build configuration IDs")
-config_ids = re.findall(r"[A-F0-9]{24}", list_match.group(1))
-if not config_ids:
-    raise SystemExit("Unity-iPhone has no build configurations")
-
-updates = {
-    "CODE_SIGN_STYLE": "Manual",
-    "CODE_SIGN_IDENTITY": os.environ["IOS_SIGN_IDENTITY"],
-    "DEVELOPMENT_TEAM": os.environ["IOS_TEAM_ID"],
-    "PROVISIONING_PROFILE_SPECIFIER": os.environ["IOS_PROFILE_NAME"],
-}
-for config_id in config_ids:
-    start, end, block = object_block(config_id)
-    settings_match = re.search(r"buildSettings = \{(.*?)\n\s*\};", block, re.S)
-    if not settings_match:
-        raise SystemExit(f"Could not find build settings for {config_id}")
-    settings = settings_match.group(1)
-    for key, value in updates.items():
-        pattern = rf"(?m)^\s*{re.escape(key)} = .*?;\s*$"
-        line = f'\t\t\t\t{key} = "{value}";'
-        if re.search(pattern, settings):
-            settings = re.sub(pattern, line, settings)
-        else:
-            settings += "\n" + line
-    block = block[:settings_match.start(1)] + settings + block[settings_match.end(1):]
-    text = text[:start] + block + text[end:]
-project.write_text(text)
-PY
-
-plutil -lint "$device_project/project.pbxproj"
-
-# Optional compile cache (USE_CCACHE=1 and ccache installed): most of the archive time is compiling
+# Optional compile cache (USE_CCACHE=1 and ccache installed): most of the build time is compiling
 # IL2CPP's generated C++, which is mostly identical between builds. Keep CCACHE_DIR across runs.
 compiler_settings=()
 if [[ "${USE_CCACHE:-0}" == 1 ]] && command -v ccache >/dev/null 2>&1; then
@@ -192,68 +120,72 @@ if [[ "${USE_CCACHE:-0}" == 1 ]] && command -v ccache >/dev/null 2>&1; then
   echo "Using ccache ($(ccache --version | head -1)) in ${CCACHE_DIR:-the default directory}"
 fi
 
+# Build the app without signing it.
+#
+# Xcode's own packaging step refuses to sign with some enterprise distribution
+# certificates ("Signing certificate is invalid", even though `codesign` accepts the
+# same certificate and the provisioning profile). The published KORRIDOR builds are
+# signed with plain codesign instead, so build unsigned here and sign below.
+unsigned_build_dir="$temp_dir/unsigned-build"
+rm -rf "$unsigned_build_dir"
 xcodebuild \
   -project "$device_project" \
   -scheme "$scheme" \
   -configuration Release \
   -destination 'generic/platform=iOS' \
-  -archivePath "$archive_path" \
-  CODE_SIGN_STYLE=Manual \
-  CODE_SIGN_IDENTITY="$signing_identity" \
-  DEVELOPMENT_TEAM="$team_id" \
+  -derivedDataPath "$unsigned_build_dir" \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGN_IDENTITY="" \
   ${compiler_settings[@]+"${compiler_settings[@]}"} \
-  archive
+  build
 if ((${#compiler_settings[@]})); then ccache --show-stats | grep -iE "hits|misses|cache size" || true; fi
 
-python3 - "$options_path" "$team_id" "$profile_name" "$expected_bundle" "$export_method" <<'PY'
-import plistlib
-import sys
-
-path, team_id, profile_name, bundle_id, method = sys.argv[1:]
-options = {
-    "method": method,
-    "signingStyle": "manual",
-    "teamID": team_id,
-    "provisioningProfiles": {bundle_id: profile_name},
-    "stripSwiftSymbols": True,
-}
-with open(path, "wb") as output:
-    plistlib.dump(options, output)
-PY
-
-# Xcode's exportArchive is the normal path. It refuses some enterprise/ad-hoc profile
-# combinations though, so keep the archive around and fall back to signing the app bundle
-# by hand (the same procedure the ipa-web-signer uses for the published builds).
-if ! xcodebuild -exportArchive -archivePath "$archive_path" -exportPath "$export_path" -exportOptionsPlist "$options_path"; then
-  echo "xcodebuild -exportArchive failed; signing the archived app bundle directly." >&2
-  manual_export_path="$temp_dir/manual-ipa"
-  rm -rf "$manual_export_path"
-  mkdir -p "$manual_export_path/Payload"
-  archived_app="$(find "$archive_path/Products/Applications" -maxdepth 1 -name '*.app' -print -quit 2>/dev/null || true)"
-  if [[ -z "$archived_app" ]]; then
-    echo "The archive does not contain an app bundle to sign." >&2
-    exit 1
-  fi
-  cp -R "$archived_app" "$manual_export_path/Payload/"
-  manual_app="$manual_export_path/Payload/$(basename "$archived_app")"
-  cp "$signing_dir/profile.mobileprovision" "$manual_app/embedded.mobileprovision"
-  # The signature's entitlements must match the embedded profile, so reuse the profile's.
-  plutil -extract Entitlements xml1 -o "$signing_dir/entitlements.plist" "$signing_dir/profile.plist"
-  # Nested frameworks and dylibs have to carry the same identity, deepest first.
-  while IFS= read -r item; do
-    codesign --force --sign "$signing_hash" --timestamp=none "$item"
-  done < <(find "$manual_app" \( -name '*.framework' -o -name '*.dylib' \) -print 2>/dev/null | sort -r)
-  codesign --force --sign "$signing_hash" --entitlements "$signing_dir/entitlements.plist" --timestamp=none "$manual_app"
-  codesign --verify --deep --strict "$manual_app"
-  rm -f "$manual_export_path/app.ipa"
-  (cd "$manual_export_path" && zip -qry app.ipa Payload)
-  mkdir -p "$export_path"
-  mv "$manual_export_path/app.ipa" "$export_path/$app_name.ipa"
+unsigned_app="$(find "$unsigned_build_dir/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' -print -quit 2>/dev/null || true)"
+if [[ -z "$unsigned_app" ]]; then
+  echo "Xcode did not produce an unsigned app bundle." >&2
+  exit 1
 fi
+echo "Built unsigned app: $unsigned_app"
+
+# Sign it the way the published builds are signed: the profile's entitlements go into
+# the signature, the profile itself into the app, and nested frameworks and dylibs
+# are re-signed with the same identity first (iOS rejects a bundle whose nested code
+# still carries another team's signature).
+manual_export_path="$temp_dir/manual-ipa"
+rm -rf "$manual_export_path"
+mkdir -p "$manual_export_path/Payload"
+cp -R "$unsigned_app" "$manual_export_path/Payload/"
+manual_app="$manual_export_path/Payload/$(basename "$unsigned_app")"
+
+# The app id and build number have to match the profile (and the copy already on the
+# phone), otherwise iOS refuses to install it.
+bundle_from_app=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$manual_app/Info.plist")
+if [[ "$bundle_from_app" != "$expected_bundle" ]]; then
+  /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $expected_bundle" "$manual_app/Info.plist"
+  echo "Set CFBundleIdentifier to $expected_bundle (was $bundle_from_app)"
+fi
+if [[ -n "${IOS_BUILD_NUMBER:-}" ]]; then
+  /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $IOS_BUILD_NUMBER" "$manual_app/Info.plist"
+fi
+
+cp "$signing_dir/profile.mobileprovision" "$manual_app/embedded.mobileprovision"
+plutil -extract Entitlements xml1 -o "$signing_dir/entitlements.plist" "$signing_dir/profile.plist"
+
+while IFS= read -r item; do
+  codesign --force --sign "$signing_hash" --timestamp=none "$item"
+done < <(find "$manual_app" \( -name '*.framework' -o -name '*.dylib' \) -print 2>/dev/null | sort -r)
+codesign --force --sign "$signing_hash" --entitlements "$signing_dir/entitlements.plist" --timestamp=none "$manual_app"
+codesign --verify --deep --strict "$manual_app"
+
+rm -f "$manual_export_path/app.ipa"
+(cd "$manual_export_path" && zip -qry app.ipa Payload)
+mkdir -p "$export_path"
+mv "$manual_export_path/app.ipa" "$export_path/$app_name.ipa"
 
 ipa_path="$(find "$export_path" -maxdepth 1 -name '*.ipa' -print -quit)"
 if [[ -z "$ipa_path" ]]; then
-  echo "Xcode did not produce a signed IPA." >&2
+  echo "Signing did not produce an IPA." >&2
   exit 1
 fi
 
