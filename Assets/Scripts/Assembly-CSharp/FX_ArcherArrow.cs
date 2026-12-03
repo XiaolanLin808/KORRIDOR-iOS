@@ -58,7 +58,7 @@ public class FX_ArcherArrow : FX
 		duration = pool.data.duration;
 		count = duration;
 		t = strikeTime + telegraphTime;
-		vfx.Play();
+		VfxCompat.Play(vfx);
 	}
 
 	public override void UpdateFX()

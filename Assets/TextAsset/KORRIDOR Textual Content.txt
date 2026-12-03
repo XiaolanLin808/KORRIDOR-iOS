@@ -525,6 +525,7 @@ to unlock this memory,to unlock this memory,pour accéder à cette mémoire,para
 You do not know how to unlock this yet,You do not know how to unlock this yet,Vous ne savez pas encore comment accéder à cette mémoire,Você ainda não sabe como desbloquear isso,Bunu nasıl açacağını henüz bilmiyorsun,你还不知道如何解锁,解放方法はまだ不明だ,아직 해금 방법을 모릅니다.,Вы пока не знаете‚ как это открыть
 This painting is lost in the Catacombs,This painting is lost in the Catacombs,Ce tableau est perdu dans les Catacombes,Esta pintura está perdida nas Catacumbas,Bu tablo Yeraltı Mezarları'nda kayıp,这幅画遗失在地下墓穴中,この絵画はカタコンベで失われている,이 그림은 카타콤에서 사라졌습니다.,Эта картина затерялась в Катакомбах
 always display inventory,always display inventory,inventaire toujours visible,sempre exibir inventário,envanteri her zaman göster,始终显示物品栏,常にインベントリを表示,인벤토리 항상 표시,всегда показывать инвентарь
+rune descriptions,rune descriptions,descriptions des runes,descrições das runas,rün açıklamaları,符文说明,ルーンの説明,룬 설명,описания рун
 READABLE FONT,READABLE FONT,POLICE LISIBLE,FONTE LEGÍVEL,OKUNAKLI YAZI TİPİ,易读字体,読みやすいフォント,읽기 쉬운 글꼴,ЧИТАЕМЫЙ ШРИФТ
 Next,Next,Suivant,PRÓXIMO,İleri,下一步,次へ,다음,Далее
 BANNED,BANNED,BANNI,BANIU,YASAKLANDI,已禁用,追放済み,금지됨,ЗАПРЕЩЕНО

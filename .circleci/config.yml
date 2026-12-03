@@ -15,6 +15,7 @@ jobs:
   export-ios-projects:
     environment:
       UNITY_EDITOR_VERSION: 6000.2.14f1
+      IOS_SIMULATOR: "0"   # "1" also exports the Simulator project for the smoke-test screenshot
     macos:
       xcode: "26.4.1"
     resource_class: m4pro.medium
@@ -30,6 +31,9 @@ jobs:
           command: unity install-modules -e 6000.2.14f1 -m ios
       - run:
           name: Export device and simulator Xcode projects
+          # First import of the full asset set prints nothing for a long time;
+          # CircleCI's default 10m no-output limit killed earlier runs here.
+          no_output_timeout: 90m
           command: |
             set -euo pipefail
             editor="/Applications/Unity/Hub/Editor/6000.2.14f1/Unity.app/Contents/MacOS/Unity"
@@ -39,14 +43,28 @@ jobs:
               -nographics \
               -projectPath "$PWD" \
               -buildTarget iOS \
-              -executeMethod CircleCIiOSBuild.Build \
-              -logFile /dev/stdout
+              -executeMethod IosExport.Build \
+              -logFile - 2>&1 | tee unity-export.log
+      - run:
+          name: Check the export log for shader and script problems
+          when: always
+          command: |
+            set -uo pipefail
+            shader=$(grep -c "Shader error in" unity-export.log || true)
+            missing=$(grep -cE "referenced script .* is missing|Missing script" unity-export.log || true)
+            echo "shader errors: $shader, missing-script warnings: $missing"
+            grep -m 20 "Shader error in" unity-export.log || true
+            grep -m 20 -E "referenced script .* is missing|Missing script" unity-export.log || true
+            # Broken shaders are what produced the white screen on the phone: block the IPA.
+            [ "$shader" -eq 0 ]
+      - store_artifacts:
+          path: unity-export.log
+          destination: logs/unity-export.log
       - persist_to_workspace:
           root: .
           paths:
-            - Builds/iOS/Device
-            - Builds/iOS/Simulator
-            - Builds/iOS/CircleCI
+            - Builds/iOS
+            - scripts/ci
 
   package-and-smoke-test-ios:
     macos:
@@ -57,19 +75,23 @@ jobs:
           at: .
       - run:
           name: Sign IPA and launch the iOS Simulator smoke test
-          command: bash Builds/iOS/CircleCI/package-ios.sh
-      - setup-aws:
-          with:
-            use-brew: true
-      - run:
-          name: Publish OTA install page and IPA to Cloudflare R2
-          command: bash scripts/ci/upload-ota-r2.sh
+          command: bash scripts/ci/package-ios.sh
+      # Keep the signed IPA even if the R2 upload below fails.
       - store_artifacts:
           path: artifacts/KORRIDOR-signed.ipa
           destination: KORRIDOR-signed.ipa
       - store_artifacts:
           path: artifacts/KORRIDOR-simulator.png
           destination: KORRIDOR-simulator.png
+      - setup-aws:
+          with:
+            use-brew: true
+      - run:
+          name: Upload IPA to private R2 and create expiring install link
+          command: bash scripts/ci/upload-ota-r2.sh
+      - store_artifacts:
+          path: artifacts/install-link.txt
+          destination: install-link.txt
 
 workflows:
   build-and-smoke-test-ios:

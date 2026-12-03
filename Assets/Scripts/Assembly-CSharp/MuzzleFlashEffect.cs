@@ -28,6 +28,6 @@ public class MuzzleFlashEffect : MonoBehaviour
 
 	private void Play()
 	{
-		vfx.Play();
+		VfxCompat.Play(vfx);
 	}
 }

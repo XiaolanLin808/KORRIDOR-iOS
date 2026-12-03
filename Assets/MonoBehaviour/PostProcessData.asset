@@ -9,26 +9,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 304953222, guid: c88ab7b37c4f350242674d2efd621c19, type: 3}
+  m_Script: {fileID: 11500000, guid: 572910c10080c0945a0ef731ccedc739, type: 3}
   m_Name: PostProcessData
   m_EditorClassIdentifier:
   shaders:
-    stopNanPS: {fileID: 4800000, guid: 5af5434c2091464478284b03cd59ee55, type: 3}
-    subpixelMorphologicalAntialiasingPS: {fileID: 4800000, guid: 352eff04fc60f034b8c26157fb30d0f1, type: 3}
-    gaussianDepthOfFieldPS: {fileID: 4800000, guid: ddb8352fd6a0ac54c81c0d44399a4fc5, type: 3}
-    bokehDepthOfFieldPS: {fileID: 4800000, guid: b5e044dc9544921438ed219bc30d1194, type: 3}
-    cameraMotionBlurPS: {fileID: 4800000, guid: 3c757d5176ae2cd49842587dc07ddc62, type: 3}
-    paniniProjectionPS: {fileID: 4800000, guid: 4fdbab410d7f29843a144f0ad2116800, type: 3}
-    lutBuilderLdrPS: {fileID: 4800000, guid: 943bfec2a143daa4cbb88055917fd216, type: 3}
-    lutBuilderHdrPS: {fileID: 4800000, guid: bd8b08c266011c34f97f5a115955e799, type: 3}
-    bloomPS: {fileID: 4800000, guid: e2c6fad042219404683fb043bd44d983, type: 3}
-    temporalAntialiasingPS: {fileID: 4800000, guid: d9461c4b4e736494eb49ec2722410cd4, type: 3}
-    LensFlareDataDrivenPS: {fileID: 4800000, guid: 99607b776a0661d4a8d765d1a7131b97, type: 3}
-    LensFlareScreenSpacePS: {fileID: 4800000, guid: 7093190fce6cbfd4e96d33427a9c591d, type: 3}
-    scalingSetupPS: {fileID: 4800000, guid: 89ceb80d35f8f214d9d3e6a6ace75d09, type: 3}
-    easuPS: {fileID: 4800000, guid: 3c46fe408fa60fe4ab45c4e1a1aa988b, type: 3}
-    uberPostPS: {fileID: 4800000, guid: eccd55ac60e10a94e81bde267154010c, type: 3}
-    finalPostPassPS: {fileID: 4800000, guid: 9c4a2e730a9466645bc207ac52eb5374, type: 3}
+    stopNanPS: {fileID: 4800000, guid: 1121bb4e615ca3c48b214e79e841e823, type: 3}
+    subpixelMorphologicalAntialiasingPS: {fileID: 4800000, guid: 63eaba0ebfb82cc43bde059b4a8c65f6, type: 3}
+    gaussianDepthOfFieldPS: {fileID: 4800000, guid: 5e7134d6e63e0bc47a1dd2669cedb379, type: 3}
+    bokehDepthOfFieldPS: {fileID: 4800000, guid: 2aed67ad60045d54ba3a00c91e2d2631, type: 3}
+    cameraMotionBlurPS: {fileID: 4800000, guid: 1edcd131364091c46a17cbff0b1de97a, type: 3}
+    paniniProjectionPS: {fileID: 4800000, guid: a15b78cf8ca26ca4fb2090293153c62c, type: 3}
+    lutBuilderLdrPS: {fileID: 4800000, guid: 65df88701913c224d95fc554db28381a, type: 3}
+    lutBuilderHdrPS: {fileID: 4800000, guid: ec9fec698a3456d4fb18cf8bacb7a2bc, type: 3}
+    bloomPS: {fileID: 4800000, guid: 5f1864addb451f54bae8c86d230f736e, type: 3}
+    temporalAntialiasingPS: {fileID: 4800000, guid: 9c70c1a35ff15f340b38ea84842358bf, type: 3}
+    LensFlareDataDrivenPS: {fileID: 4800000, guid: 6cda457ac28612740adb23da5d39ea92, type: 3}
+    LensFlareScreenSpacePS: {fileID: 4800000, guid: 701880fecb344ea4c9cd0db3407ab287, type: 3}
+    scalingSetupPS: {fileID: 4800000, guid: e8ee25143a34b8c4388709ea947055d1, type: 3}
+    easuPS: {fileID: 4800000, guid: 562b7ae4f629f144aa97780546fce7c6, type: 3}
+    uberPostPS: {fileID: 4800000, guid: e7857e9d0c934dc4f83f270f8447b006, type: 3}
+    finalPostPassPS: {fileID: 4800000, guid: c49e63ed1bbcb334780a3bd19dfed403, type: 3}
     m_ShaderResourcesVersion: 0
   textures:
     blueNoise16LTex:

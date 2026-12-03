@@ -112,7 +112,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1709254077376921}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: -455843761, guid: 57c9a3e5193e26c4b968cc86e528416d, type: 3}
+  m_Script: {fileID: 11500000, guid: 76db615e524a19c4990482d75a475543, type: 3}
   m_Name:
   m_EditorClassIdentifier:
   panelPrefab: {fileID: 224002669891404536, guid: c62a9557b73d77647a99a21b532874a1, type: 2}

@@ -74,6 +74,10 @@ public static class In
 
 	public static bool LeftPressed()
 	{
+		if (MobileTouchControls.LeftPressedThisFrame)
+		{
+			return true;
+		}
 		if (Data.saveFile.controlMode == ControlMode.gamepad && DetectingGamePad() && Gamepad.current.buttonWest.wasPressedThisFrame)
 		{
 			return true;
@@ -92,6 +96,10 @@ public static class In
 
 	public static bool RightPressed()
 	{
+		if (MobileTouchControls.RightPressedThisFrame)
+		{
+			return true;
+		}
 		if (Data.saveFile.controlMode == ControlMode.gamepad && DetectingGamePad() && Gamepad.current.buttonEast.wasPressedThisFrame)
 		{
 			return true;
@@ -109,11 +117,33 @@ public static class In
 		{
 			return true;
 		}
-		if (Data.saveFile.controlMode == ControlMode.mouse && Input.GetMouseButtonDown(1))
+		if (RightClickPressed())
 		{
 			return true;
 		}
 		return KeyPressedInArray(R.gs.holyKeys);
+	}
+
+	public static bool RightClickPressed()
+	{
+		if (Input.GetMouseButtonDown(1))
+		{
+			return true;
+		}
+		return KeyPressedInArray(R.gs.rightClickKeys);
+	}
+
+	public static bool RightClickHeld()
+	{
+		if (Input.GetMouseButton(1))
+		{
+			return true;
+		}
+		if (Application.isMobilePlatform && MobileTouchControls.RightClickHeld)
+		{
+			return true;
+		}
+		return KeyHeldInArray(R.gs.rightClickKeys);
 	}
 
 	public static bool ToggleAutoFervorPressed()

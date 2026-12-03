@@ -496,7 +496,7 @@ public class BossSpawner : MonoBehaviour
 	{
 		yield return new WaitForSeconds(0.2f);
 		vfx_bossAbility.gameObject.SetActive(value: true);
-		vfx_bossAbility.Play();
+		VfxCompat.Play(vfx_bossAbility);
 	}
 
 	private IEnumerator SimonStrikeCoroutine(int spot)
@@ -536,14 +536,14 @@ public class BossSpawner : MonoBehaviour
 		FXManager.PlayFX("SpawnCloud_Grunt", new Vector3(pos, 0f, PlayerMovement.I.transform.position.z));
 		yield return new WaitForSeconds(0.5f);
 		vfx_bossAbility.gameObject.SetActive(value: true);
-		vfx_bossAbility.Play();
+		VfxCompat.Play(vfx_bossAbility);
 		FXManager.PlayFX("FireGround_SmallSimon", new Vector3(pos, 0f, PlayerMovement.I.transform.position.z));
 	}
 
 	private IEnumerator JoanVomitCoroutine()
 	{
 		vfx_bossAbility.gameObject.SetActive(value: true);
-		vfx_bossAbility.Play();
+		VfxCompat.Play(vfx_bossAbility);
 		Vector3 pos = new Vector3(R.SpawnSlotXPos(1), 0f, PlayerMovement.I.transform.position.z);
 		for (int i = 1; i < 5; i++)
 		{

@@ -46,8 +46,10 @@ public class FX_InstantAttack : FX
 		damageParent.SetActive(value: false);
 		if ((bool)vfx_telegraph)
 		{
-			vfx_telegraph.Play();
+			VfxCompat.Play(vfx_telegraph);
 		}
+		// Port: the VFX Graph warnings are gone; draw the hit area as a red box where nothing else shows it.
+		TelegraphBox.Show(telegraphParent, base.transform, size, length, telegraphDuration);
 		t = 0f;
 	}
 
@@ -80,7 +82,7 @@ public class FX_InstantAttack : FX
 			{
 				if ((bool)vfx_telegraph)
 				{
-					vfx_telegraph.Stop();
+					VfxCompat.Stop(vfx_telegraph);
 				}
 				telegraph = false;
 				t = 0f;
@@ -122,7 +124,7 @@ public class FX_InstantAttack : FX
 	{
 		if ((bool)vfx_telegraph)
 		{
-			vfx_telegraph.Stop();
+			VfxCompat.Stop(vfx_telegraph);
 		}
 		base.Repool();
 	}

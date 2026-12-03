@@ -85,7 +85,7 @@ public class PlayerCannon : MonoBehaviour
 		bulletBehavior.Setup(side);
 		if (!Player.ShootsFromPortals())
 		{
-			ps_fire.Play();
+			VfxCompat.Play(ps_fire);
 			if (bulletBehavior.holy)
 			{
 				ps_holy.Play();

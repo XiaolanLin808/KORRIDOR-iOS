@@ -152,8 +152,47 @@ public class SettingsUI : MonoBehaviour
 		Hide(animate: false);
 	}
 
+	private Toggle toggle_runeDescriptions;
+
+	// Port addition: a copy of the "always display inventory" row, placed below "screenshakes".
+	private void AddRuneDescriptionsToggle()
+	{
+		Transform inventoryRow = toggle_inventory.transform.parent;
+		GameObject row = UnityEngine.Object.Instantiate(inventoryRow.gameObject, inventoryRow.parent);
+		row.name = "RuneDescriptions";
+		RectTransform rt = (RectTransform)row.transform;
+		// Four rows instead of three in that column: 52 apart instead of ~62, starting a little higher,
+		// so the new row clears the quality buttons below.
+		Vector2 top = ((RectTransform)inventoryRow).anchoredPosition + new Vector2(0f, 11.5f);
+		string[] rows = { inventoryRow.name, "ReadableFont", "Screenshakes" };
+		for (int r = 0; r < rows.Length; r++)
+		{
+			Transform t = inventoryRow.parent.Find(rows[r]);
+			if (t != null) ((RectTransform)t).anchoredPosition = top + new Vector2(0f, -52f * r);
+		}
+		rt.anchoredPosition = top + new Vector2(0f, -52f * rows.Length);
+		const string key = "rune descriptions";
+		TextMeshProUGUI label = row.GetComponentInChildren<TextMeshProUGUI>(true);
+		label.text = key;
+		FixedTextTranslator_UI translator = label.GetComponent<FixedTextTranslator_UI>();
+		if (translator != null && translator.tm != null)
+		{
+			translator.key = key;   // already initialised from the copied text
+			translator.Refresh();
+		}
+		toggle_runeDescriptions = row.GetComponentInChildren<Toggle>(true);
+		toggle_runeDescriptions.onValueChanged = new Toggle.ToggleEvent();   // drop the copied inventory handler
+		toggle_runeDescriptions.SetIsOnWithoutNotify(Data.saveFile.alwaysShowRuneDescriptions);
+		toggle_runeDescriptions.onValueChanged.AddListener(delegate(bool isOn)
+		{
+			Data.saveFile.alwaysShowRuneDescriptions = isOn;
+			Data.Save();
+		});
+	}
+
 	private void Start()
 	{
+		AddRuneDescriptionsToggle();
 		int i;
 		UnityAction unityAction = default;
 		for (i = 0; i < Enum.GetNames(typeof(Language)).Length; i++)
@@ -610,6 +649,10 @@ public class SettingsUI : MonoBehaviour
 		toggle_postprocessing.isOn = Data.saveFile.postProcessing;
 		toggle_hdr.isOn = Data.saveFile.hdr;
 		toggle_inventory.isOn = Data.saveFile.alwaysDisplayInventory;
+		if (toggle_runeDescriptions != null)
+		{
+			toggle_runeDescriptions.SetIsOnWithoutNotify(Data.saveFile.alwaysShowRuneDescriptions);
+		}
 		toggle_readablefont.isOn = Data.saveFile.readableFont;
 		toggle_screenshakes.isOn = Data.saveFile.screenshakes;
 		brightnessSlider.value = Data.saveFile.brightness;

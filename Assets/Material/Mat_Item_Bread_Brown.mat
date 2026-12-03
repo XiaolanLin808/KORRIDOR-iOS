@@ -33,11 +33,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _MAOSMap:
-        m_Texture: {fileID: 2800000, guid: 2bc2c50b6743c3f4e8eba245f7274003, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9e0e2bc9e2dd9724b9c64c540b039423, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _NormalMap:
-        m_Texture: {fileID: 2800000, guid: be97e4f61ffe947428ab349497e4f51e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 5ec77681eaed73d4da61008ee1799896, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
       _OpacityMap:

@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
-public class ClickableObject : MonoBehaviour
+public class ClickableObject : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, IDragHandler
 {
 	public UnityEvent event_click;
 
@@ -44,7 +45,7 @@ public class ClickableObject : MonoBehaviour
 			return;
 		}
 		Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-		if (Input.GetMouseButton(1))
+		if (In.RightClickHeld())
 		{
 			if (Physics.Raycast(ray, out var hitInfo) && hitInfo.collider == col)
 			{
@@ -98,6 +99,44 @@ public class ClickableObject : MonoBehaviour
 		if ((!PauseUI.I || !PauseUI.I.parent.activeInHierarchy) && (!BookManagerUI.I || !BookManagerUI.I.parent.activeInHierarchy) && (!SettingsUI.I || !SettingsUI.I.parent.activeInHierarchy))
 		{
 			event_mouseUp.Invoke();
+		}
+	}
+
+	// Touch/mobile support via EventSystem
+	public void OnPointerEnter(PointerEventData eventData)
+	{
+		if ((!PauseUI.I || !PauseUI.I.parent.activeInHierarchy) && (!BookManagerUI.I || !BookManagerUI.I.parent.activeInHierarchy) && (!SettingsUI.I || !SettingsUI.I.parent.activeInHierarchy))
+		{
+			event_enter.Invoke();
+		}
+	}
+
+	public void OnPointerExit(PointerEventData eventData)
+	{
+		event_exit.Invoke();
+	}
+
+	public void OnPointerDown(PointerEventData eventData)
+	{
+		if ((!PauseUI.I || !PauseUI.I.parent.activeInHierarchy) && (!SettingsUI.I || !SettingsUI.I.parent.activeInHierarchy) && (!BookManagerUI.I || !BookManagerUI.I.parent.activeInHierarchy))
+		{
+			event_click.Invoke();
+		}
+	}
+
+	public void OnPointerUp(PointerEventData eventData)
+	{
+		if ((!PauseUI.I || !PauseUI.I.parent.activeInHierarchy) && (!BookManagerUI.I || !BookManagerUI.I.parent.activeInHierarchy) && (!SettingsUI.I || !SettingsUI.I.parent.activeInHierarchy))
+		{
+			event_mouseUp.Invoke();
+		}
+	}
+
+	public void OnDrag(PointerEventData eventData)
+	{
+		if ((!PauseUI.I || !PauseUI.I.parent.activeInHierarchy) && (!BookManagerUI.I || !BookManagerUI.I.parent.activeInHierarchy) && (!SettingsUI.I || !SettingsUI.I.parent.activeInHierarchy))
+		{
+			event_drag.Invoke();
 		}
 	}
 }

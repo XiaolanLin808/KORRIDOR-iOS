@@ -1,0 +1,53 @@
+# Codemagic: same pipeline as .circleci/config.yml, on Codemagic's free 500 macOS M2 minutes/month
+# (personal account). Start builds manually from the Codemagic UI.
+#
+# One-time setup in Codemagic (Team/App settings > Environment variables), group name "korridor",
+# all marked Secret. Copy the same values the CircleCI "korridor" context holds:
+#   UNITY_LICENSE        contents of the Unity Personal .ulf license file
+#   UNITY_EMAIL  UNITY_PASSWORD   Unity account login (activation)
+#   IOS_P12_BASE64       base64 of the signing .p12
+#   IOS_P12_PASSWORD     password of the .p12
+#   IOS_PROFILE_BASE64   base64 of the .mobileprovision
+#   R2_ACCOUNT_ID  R2_ACCESS_KEY_ID  R2_SECRET_ACCESS_KEY  R2_BUCKET   (R2_LINK_TTL_SECONDS optional)
+workflows:
+  korridor-ios:
+    name: KORRIDOR iOS (private install link)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      groups:
+        - korridor
+      xcode: latest
+      vars:
+        UNITY_EDITOR_VERSION: 6000.2.14f1
+        UNITY_CHANGESET: 589824c1fc31
+        IOS_SIMULATOR: "0"   # "1" also builds for the Simulator and saves a screenshot (slower)
+    scripts:
+      - name: Install and activate Unity (same method as the proven CircleCI orb)
+        script: |
+          set -euo pipefail
+          bash scripts/ci/unity-setup-macos.sh | tee unity-setup.log | tail -n 1 >> "$CM_ENV"
+      - name: Export the iOS Xcode project
+        script: |
+          set -euo pipefail
+          "$UNITY_EDITOR" -quit -batchmode -nographics -projectPath "$CM_BUILD_DIR" -buildTarget iOS \
+            -executeMethod IosExport.Build -logFile - 2>&1 | tee unity-export.log
+      - name: Check the export log for shader problems
+        script: |
+          shader=$(grep -c "Shader error in" unity-export.log || true)
+          echo "shader errors: $shader"
+          grep -m 20 "Shader error in" unity-export.log || true
+          # Broken shaders are what produced the white screen on the phone: block the IPA.
+          [ "$shader" -eq 0 ]
+      - name: Sign IPA and launch the iOS Simulator smoke test
+        script: bash scripts/ci/package-ios.sh
+      - name: Upload IPA to private R2 and create expiring install link
+        script: |
+          set -euo pipefail
+          command -v aws >/dev/null || brew install awscli
+          CIRCLE_BUILD_NUM="cm$BUILD_NUMBER" bash scripts/ci/upload-ota-r2.sh
+    artifacts:
+      - artifacts/*-signed.ipa
+      - artifacts/*-simulator.png
+      - artifacts/install-link.txt
+      - unity-export.log

@@ -3,6 +3,6 @@ public class FX_ChunkyBlood : FX
 	public override void Play()
 	{
 		base.Play();
-		vfx.SetFloat("GroundSpeed", MainManager.I.ScrollSpeed() * R.gs.corridorScrollSpeedMultiplier);
+		VfxCompat.SetFloat(vfx, "GroundSpeed", MainManager.I.ScrollSpeed() * R.gs.corridorScrollSpeedMultiplier);
 	}
 }

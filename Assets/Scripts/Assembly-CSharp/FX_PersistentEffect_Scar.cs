@@ -17,7 +17,7 @@ public class FX_PersistentEffect_Scar : FX_PersistentEffect
 	public override void Play()
 	{
 		base.Play();
-		extra.Play();
+		VfxCompat.Play(extra);
 	}
 
 	public override void UpdateFX()
@@ -35,7 +35,7 @@ public class FX_PersistentEffect_Scar : FX_PersistentEffect
 
 	public override void Repool()
 	{
-		extra.Stop();
+		VfxCompat.Stop(extra);
 		base.Repool();
 	}
 }

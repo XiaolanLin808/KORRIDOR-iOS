@@ -105,6 +105,10 @@ public class SaveFile
 
 	public bool alwaysDisplayInventory = true;
 
+	// Port addition: rune gates also show the rune's description under its name.
+	// Missing in older saves -> JsonUtility keeps this default.
+	public bool alwaysShowRuneDescriptions = true;
+
 	public bool readableFont;
 
 	public bool screenshakes = true;
